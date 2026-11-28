@@ -14,15 +14,15 @@
  * Day-6 / Day-14: processFollowups() — add a time-driven trigger (see SETUP.md)
  *
  * PRODUCT RULE: thank-you / EPUB never depend on email. After a successful Sheet
- * append, doPost always returns ok:true + epub_url. Day-0/6/14 MailApp is
+ * append, doPost always returns ok:true + epub_url. Day-0/6/14 mail is
  * best-effort (sent_d0=false + mail_note + warn:true on failure). Yahoo often
- * silently drops Apps Script mail even when MailApp returns success.
+ * silently drops Apps Script MailApp even when the API returns success.
  *
- * Mail: sendMail_() uses MailApp first (required for Yahoo / non-Gmail Google
- * logins where Gmail service is disabled), then GmailApp only if MailApp fails.
- * Authorize Mail via Run → testSendEmail → Allow. Optional later: Resend /
- * SendGrid, or a real Gmail Execute-as account for better deliverability.
- * Limits: MailApp ~100 / Gmail ~100 recipients/day (consumer). Test: testSendEmail.
+ * Mail: sendMail_() prefers Resend HTTP API when Script property RESEND_API_KEY
+ * is set (reliable delivery; free tier → signup email / verified domain).
+ * Optional RESEND_FROM (default: Harbor Light ARC <onboarding@resend.dev>).
+ * Fallback: MailApp, then GmailApp. Set key via Project Settings → Script
+ * properties, or Run setResendKey_("re_xxx"). Test: testSendEmail → via:Resend.
  *
  * After any change to this file: Redeploy the Web app (Manage deployments → Edit → New version).
  *
@@ -496,10 +496,25 @@ function patchSignupRow_(rowNum, fields) {
 }
 
 /**
- * MailApp primary (works for Yahoo / non-Gmail Google logins where Gmail service
- * is disabled). GmailApp secondary only if MailApp fails AND Gmail might exist.
- * Returns transport label for mail_note ("MailApp" or "GmailApp").
- * Throws only if BOTH paths fail — callers record mail_note / sent_d0=false.
+ * Store Resend API key in Script Properties (never commit the key).
+ * Run once from the editor: setResendKey_("re_xxxxxxxx")
+ * Or: Project Settings → Script properties → RESEND_API_KEY = re_xxx
+ */
+function setResendKey_(key) {
+  var k = String(key || "").trim();
+  if (!k || k.indexOf("re_") !== 0) {
+    throw new Error('setResendKey_: expected a Resend key starting with "re_"');
+  }
+  PropertiesService.getScriptProperties().setProperty("RESEND_API_KEY", k);
+  Logger.log("RESEND_API_KEY saved (len=" + k.length + "). Run testSendEmail next.");
+  return "ok";
+}
+
+/**
+ * Primary: Resend HTTP API when RESEND_API_KEY is set (UrlFetchApp).
+ * Fallback: MailApp, then GmailApp (Yahoo Google logins often lack Gmail service).
+ * Returns transport label for mail_note ("Resend" | "MailApp" | "GmailApp").
+ * Throws only if all configured paths fail — callers record mail_note / sent_d0=false.
  */
 function sendMail_(opts) {
   var to = String(opts.to || "").trim();
@@ -508,9 +523,23 @@ function sendMail_(opts) {
   }
   var subject = String(opts.subject || "");
   var body = String(opts.body || "");
-  var options = {
-    name: opts.name || "Picu Bianca-Maria",
-  };
+  var displayName = opts.name || "Picu Bianca-Maria";
+  var props = PropertiesService.getScriptProperties();
+  var resendKey = String(props.getProperty("RESEND_API_KEY") || "").trim();
+
+  // Key set → Resend only (no silent MailApp fallback — Yahoo drops those).
+  if (resendKey) {
+    return sendMailResend_(resendKey, {
+      to: to,
+      subject: subject,
+      body: body,
+      name: displayName,
+      replyTo: opts.replyTo,
+      fromOverride: props.getProperty("RESEND_FROM"),
+    });
+  }
+
+  var options = { name: displayName };
   if (opts.replyTo) options.replyTo = String(opts.replyTo);
 
   var mailErr = "";
@@ -527,7 +556,7 @@ function sendMail_(opts) {
     return "GmailApp";
   } catch (err2) {
     throw new Error(
-      "MailApp+GmailApp failed → " +
+      "mail failed → " +
         to +
         ": MailApp: " +
         mailErr +
@@ -535,6 +564,42 @@ function sendMail_(opts) {
         String(err2 && err2.message ? err2.message : err2)
     );
   }
+}
+
+/**
+ * POST https://api.resend.com/emails — Bearer RESEND_API_KEY.
+ * Free tier: from onboarding@resend.dev can only send TO the Resend account
+ * email until a custom domain (e.g. picubiancamaria.com) is verified.
+ */
+function sendMailResend_(apiKey, opts) {
+  var fromProp = String(opts.fromOverride || "").trim();
+  var from =
+    fromProp ||
+    (opts.name || "Harbor Light ARC") + " <onboarding@resend.dev>";
+  var payload = {
+    from: from,
+    to: [opts.to],
+    subject: opts.subject,
+    text: opts.body,
+  };
+  if (opts.replyTo) {
+    payload.reply_to = String(opts.replyTo);
+  }
+
+  var resp = UrlFetchApp.fetch("https://api.resend.com/emails", {
+    method: "post",
+    contentType: "application/json",
+    headers: { Authorization: "Bearer " + apiKey },
+    payload: JSON.stringify(payload),
+    muteHttpExceptions: true,
+  });
+  var code = resp.getResponseCode();
+  var raw = resp.getContentText() || "";
+  if (code < 200 || code >= 300) {
+    throw new Error("Resend HTTP " + code + ": " + raw.slice(0, 400));
+  }
+  Logger.log("Resend OK → " + opts.to + " from:" + from);
+  return "Resend";
 }
 
 function buildReaderBody_(opts, kind) {
@@ -586,7 +651,7 @@ function buildReaderBody_(opts, kind) {
   return lines.join("\n");
 }
 
-/** @returns {string} transport used ("MailApp" | "GmailApp") */
+/** @returns {string} transport used ("Resend" | "MailApp" | "GmailApp") */
 function sendReaderEmail_(opts) {
   var t = EMAIL_I18N[opts.lang] || EMAIL_I18N.en;
   var kind = opts.kind || "d0";
@@ -653,9 +718,9 @@ function sendOwnerEmail_(opts) {
 
 /**
  * Manual smoke test — Run from Apps Script editor (select testSendEmail → Run).
- * Uses the same MailApp → GmailApp fallback as production.
- * After Run: authorize Mail if prompted (Advanced → Go to … → Allow),
- * then check Yahoo Inbox + Spam. Logger shows via:MailApp (or via:GmailApp).
+ * Same path as production: Resend (if RESEND_API_KEY) → MailApp → GmailApp.
+ * Expect Logger: via:Resend when key is set. Then check Yahoo Inbox + Spam.
+ * First Run may ask for UrlFetch / Mail OAuth (Advanced → Go to … → Allow).
  */
 function testSendEmail() {
   var owner = OWNER_EMAIL;
@@ -665,18 +730,22 @@ function testSendEmail() {
   } catch (ignore) {
     /* optional */
   }
+  var hasResend = !!String(
+    PropertiesService.getScriptProperties().getProperty("RESEND_API_KEY") || ""
+  ).trim();
   var stamp = new Date().toISOString();
   var body = [
     "Harbor Light ARC — testSendEmail OK",
     "",
-    "If you see this, sendMail_ can deliver from this Apps Script project",
-    "(MailApp primary; GmailApp only if MailApp fails).",
+    "If you see this, sendMail_ can deliver from this Apps Script project.",
+    "Transport order: Resend (if RESEND_API_KEY) → MailApp → GmailApp.",
+    "RESEND_API_KEY set: " + (hasResend ? "yes" : "no"),
     "Timestamp: " + stamp,
     "Execute-as / active: " + (active || "(unavailable)"),
     "OWNER_EMAIL: " + owner,
     "",
     "Day 0 subject example: " + EMAIL_I18N.en.subject_d0,
-    "Search Yahoo for: ARC  OR  Harbor  OR  from:script.google.com",
+    "Search Yahoo for: ARC  OR  Harbor  OR  from:resend.dev",
   ].join("\n");
 
   var viaOwner = sendMail_({

@@ -18,7 +18,9 @@ Owner: `ing.biancaciuciulea@yahoo.com` (sau emailul Google activ)
    - **Who has access:** Oricine (Anyone)
 4. **Deploy** → autorizează → **copiază URL-ul `/exec`** și trimite-l (îl legăm pe site după)
 
-Gata. Nu umple Script properties. Nu edita ID-ul. Nu edita emailul.
+Gata. Nu edita ID-ul. Nu edita emailul în cod.
+
+**Email delivery (important):** setează `RESEND_API_KEY` în Script properties (vezi secțiunea Resend mai jos). Fără cheie, scriptul cade pe MailApp — Yahoo o dropă silent.
 
 ### Redeploy după update-uri
 
@@ -77,43 +79,64 @@ Opțional dual Formspree: `ARC_FORM_DUAL_FORMSPREE = True`.
 
 1. https://picubiancamaria.com/arc/book1-en.html  
 2. Trimite cu un email pe care îl controlezi  
-3. Verifică: panel thank-you + EPUB pe pagină + rând în Sheet (tab **`ARC Signups`**). Email Day 0 = bonus (Yahoo poate dropa silent).  
+3. Verifică: panel thank-you + EPUB pe pagină + rând în Sheet (tab **`ARC Signups`**). Email Day 0 ar trebui să ajungă via **Resend** (dacă e setat `RESEND_API_KEY`).
 
 ---
 
-## Limite gratuite Google + deliverability
+## Resend (recomandat) — email care ajunge în Yahoo
 
-`sendMail_()` folosește **`MailApp`** întâi (obligatoriu pentru login Google pe Yahoo, unde Gmail service e dezactivat), apoi **`GmailApp`** doar dacă MailApp eșuează. From name: `Picu Bianca-Maria` (cititor) / `Harbor Light ARC` (owner). Reply-to: `OWNER_EMAIL`. Subject Day 0: prefix **`[Harbor Light ARC]`** (ușor de căutat).
+Yahoo **dropă silent** `MailApp` din Apps Script (logul spune OK, Inbox+Spam goale). Soluția: **Resend** HTTP API.
 
-### Product rule (important)
+### Product rule (unchanged)
 
-**Thank-you + EPUB pe pagină NU depind de email.** După append reușit în Sheet, API returnează mereu `ok:true` + `epub_url`. Day 0 / 6 / 14 rămân best-effort via MailApp; la eșec hard: `sent_d0=false` + `mail_note` + `warn:true` — formularul tot arată thank-you.
+**Thank-you + EPUB pe pagină NU depind de email.** După append reușit în Sheet, API returnează mereu `ok:true` + `epub_url`. Day 0 / 6 / 14 = best-effort; la eșec hard: `sent_d0=false` + `mail_note` + `warn:true`.
 
-### Yahoo dropă silent Apps Script mail
+### Click-path RO (5 minute)
 
-Cont Google pe Yahoo + `MailApp`: logul spune OK (`via:MailApp` / `sent_d0=yes`), dar **Inbox + Spam pot rămâne goale**. Yahoo filtrează adesea mail transactional Apps Script fără bounce. Asta **nu** e un fail de deploy.
+1. Deschide **https://resend.com** → **Sign up** (gratuit) — folosește **același Yahoo** pe care îl verifici (`ing.biancaciuciulea@yahoo.com` sau emailul tău).
+2. Dashboard → **API Keys** → **Create API Key** → nume ex. `Harbor Light ARC` → copiază cheia `re_…` (apare o singură dată).
+3. Google Sheet → **Extensions → Apps Script** → stânga: **Project Settings** (⚙️) → scroll la **Script properties** → **Add script property**:
+   - Property: `RESEND_API_KEY`
+   - Value: `re_…` (cheia copiată)
+   - **Save script properties**
+   - Opțional: `RESEND_FROM` = `Harbor Light ARC <onboarding@resend.dev>` (default dacă lipsește)
+4. Lipeste din nou `ops/ARC_PASTE_ME.js` în `Cod.gs` → **Save** → **Deploy → Manage deployments → Edit → New version → Deploy**
+5. Editor → selectează **`testSendEmail`** → **Run** → autorizează UrlFetch/Mail dacă cere → **Advanced → Go to … → Allow**
+6. Execution log: trebuie **`via:Resend`** (nu `via:MailApp`)
+7. Verifică **Yahoo Inbox + Spam** — de la `onboarding@resend.dev`
 
-- Cititorii iau EPUB-ul din panelul thank-you pe site — emailul e bonus.
-- Opțional mai târziu: **Resend / SendGrid**, sau un cont **Gmail real** ca Execute-as (deliverability mai bună decât Yahoo+MailApp).
-- Cont consumer: ~100 destinatari/zi — suficient pentru ARC indie.
-- Autorizează Mail la `testSendEmail` (obligatoriu o dată după paste).
-- Coloane Sheet: `sent_d0` = `yes` / `false` / gol; `mail_note` = `via:MailApp` / `via:GmailApp` sau eroare + „owner notify skipped”.
+**Limită free fără domeniu:** Resend trimite doar **către emailul contului Resend** (signup). Pentru cititori ARC (orice adresă): **Domains → Add** `picubiancamaria.com` → DNS (SPF/DKIM) → apoi setează `RESEND_FROM` = `Harbor Light ARC <arc@picubiancamaria.com>` (sau adresa verificată).
 
-### Obligatoriu după paste: autorizează OAuth + New version
+**Helper din editor (alternativă la Script properties UI):** rulează `setResendKey_("re_xxx")` o dată — **nu** lăsa cheia în `Cod.gs`.
 
-Workflow-ul e paste-in-editor (nu clasp). `ops/appsscript.json` e doar referință de scopes.
+### EN quick path
 
-1. Lipeste din nou `ARC_PASTE_ME.js` → **Save** → **Deploy → Manage deployments → Edit → New version** → Deploy
-2. Apps Script Editor → selectează **`testSendEmail`** → **Run**
-3. Când Google cere permisiuni: **Review permissions** → alege contul Google Execute-as
-4. Ecran „Google hasn’t verified this app” → **Advanced** → **Go to … (unsafe)** → **Allow** (Mail / Send email)
-5. Execution log: `via:MailApp` = API OK (nu garantează inbox Yahoo)
-6. Verifică Yahoo Inbox + Spam — dacă e gol, e filtrul Yahoo, nu scriptul
-7. Reîncearcă formularul ARC pe site → trebuie să vezi thank-you + EPUB indiferent de mail
+1. https://resend.com → free account (same Yahoo you read)  
+2. API Keys → Create → copy `re_…`  
+3. Apps Script → Project Settings → Script properties → `RESEND_API_KEY` = `re_…`  
+4. Re-paste `ARC_PASTE_ME.js` → Save → Deploy New version  
+5. Run `testSendEmail` → log must show `via:Resend` → check Yahoo  
+
+### Alternative fără Resend: Gmail real ca Execute-as
+
+Creează un Gmail gratuit → mută ownership Apps Script / **Execute as** pe acel Gmail → `GmailApp` livrează mai bine decât Yahoo+MailApp. Totuși **Resend rămâne preferat** pentru transactional ARC.
+
+### Transport + Sheet notes
+
+`sendMail_()`: **Resend** dacă există `RESEND_API_KEY`, altfel **MailApp** → **GmailApp**.  
+`mail_note`: `via:Resend` / `via:MailApp` / `via:GmailApp` sau eroare.  
+Subject Day 0: prefix **`[Harbor Light ARC]`**. Reply-to: `OWNER_EMAIL`.
+
+### Obligatoriu după paste: New version + test
+
+1. Lipeste `ARC_PASTE_ME.js` → **Save** → **Deploy → Manage deployments → Edit → New version** → Deploy  
+2. Confirmă `RESEND_API_KEY` în Script properties  
+3. Run **`testSendEmail`** → log **`via:Resend`** → Yahoo Inbox  
+4. Formular ARC pe site → thank-you + EPUB indiferent de mail  
 
 ## Nu cumpăra Formspree Gold pentru asta
 
-Autoresponse pe Free rămâne blocat. GAS acoperă Sheet + email best-effort; EPUB e pe thank-you.
+Autoresponse pe Free rămâne blocat. GAS + Resend = Sheet + email; EPUB e pe thank-you.
 
 ---
 
