@@ -11,7 +11,7 @@
  *   4. Deploy → authorize → copy the /exec URL (wire into site ARC_FORM_ENDPOINT)
  *
  * Day-0: Sheet row + localized reader email + owner notify
- * Day-6 / Day-14: processFollowups_() — add a time-driven trigger (see SETUP.md)
+ * Day-6 / Day-14: processFollowups() — add a time-driven trigger (see SETUP.md)
  *
  * After any change to this file: Redeploy the Web app (Manage deployments → Edit → New version).
  */
@@ -501,12 +501,17 @@ function sendOwnerEmail_(opts) {
 }
 
 /**
- * Time-driven trigger entrypoint.
+ * Time-driven trigger entry (public — no trailing underscore).
+ * Apps Script hides trailing-underscore names from the trigger/run UI.
  * Apps Script → Triggers → Add trigger:
- *   Function: processFollowups_
+ *   Function: processFollowups
  *   Event source: Time-driven
  *   Type: Day timer · once a day (any hour)
  */
+function processFollowups() {
+  return processFollowups_();
+}
+
 function processFollowups_() {
   var sh = getSheet_();
   var lastRow = sh.getLastRow();

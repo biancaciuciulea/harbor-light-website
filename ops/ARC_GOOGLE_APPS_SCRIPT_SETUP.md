@@ -33,7 +33,7 @@ Fără New version, site-ul rămâne pe scriptul vechi.
 |---------|--------|
 | Rând automat în Google Sheet | ✅ |
 | Email cititor Day 0 EN/DE/FR/ES/IT (EPUB + Kindle 3-step + review + Goodreads dacă există + Gumroad dacă există + timeline + reply support) | ✅ |
-| Follow-up Day 6 + Day 14 (`processFollowups_`) | ✅ (necesită trigger) |
+| Follow-up Day 6 + Day 14 (`processFollowups`) | ✅ (necesită trigger) |
 | Email notify owner | ✅ |
 | Thank-you pe pagină (site) | ✅ deja live |
 
@@ -49,7 +49,7 @@ Fără New version, site-ul rămâne pe scriptul vechi.
 
 | Câmp | Valoare |
 |------|---------|
-| Function | `processFollowups_` |
+| Function | `processFollowups` (nu `processFollowups_` — underscore = privat, nu apare în dropdown) |
 | Deployment | Head |
 | Event source | Time-driven |
 | Type of time based trigger | Day timer |
@@ -57,7 +57,7 @@ Fără New version, site-ul rămâne pe scriptul vechi.
 
 Salvează → autorizează dacă cere. Rulează o dată pe zi; marchează `sent_d6` / `sent_d14` ca să nu retrimită.
 
-Test manual: rulează `processFollowups_` din editor (selectează funcția → Run).
+Test manual: rulează `processFollowups` din editor (selectează funcția → Run).
 
 ---
 
