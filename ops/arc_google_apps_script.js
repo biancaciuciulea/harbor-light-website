@@ -14,9 +14,17 @@
  * Day-6 / Day-14: processFollowups() — add a time-driven trigger (see SETUP.md)
  *
  * After any change to this file: Redeploy the Web app (Manage deployments → Edit → New version).
+ *
+ * SPREADSHEET_ID is character-exact — paste from this repo file only (do not retype).
+ *   …MLbEdo…  = capital L (L), NOT lowercase l / capital i
+ *   …SAizGs…  = lowercase i (i), NOT capital i
+ *   …1NW-Cxp… = digit one (1), NOT lowercase L
+ * getSheet_() opens this workbook and uses/creates tab SHEET_NAME ("ARC Signups").
+ * Default locale tabs (e.g. Foaie1) are left alone — no rename required.
+ * Execute-as account must be able to open the Sheet (owner or Editor share).
  */
 
-var SPREADSHEET_ID = "1eA69Bg56IS4YS22htq4AlEUfVQgiv8IWXmW6HvrPfuw";
+var SPREADSHEET_ID = "14yESfAgMLbEdo2SMbBU_SAizGsKXrxXO1NW-Cxp8bFA";
 var OWNER_EMAIL = "ing.biancaciuciulea@yahoo.com";
 var SHEET_NAME = "ARC Signups";
 var SITE_BASE = "https://picubiancamaria.com";

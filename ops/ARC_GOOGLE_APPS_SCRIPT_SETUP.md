@@ -1,8 +1,11 @@
 # ARC — Google Apps Script (GRATUIT): Sheet + email automat
 
 Cod gata de lipit (nimic de completat): [`ops/arc_google_apps_script.js`](arc_google_apps_script.js)  
-Sheet ID deja în script: `1eA69Bg56IS4YS22htq4AlEUfVQgiv8IWXmW6HvrPfuw`  
+Sheet ID deja în script: `14yESfAgMLbEdo2SMbBU_SAizGsKXrxXO1NW-Cxp8bFA`  
+Sheet live: https://docs.google.com/spreadsheets/d/14yESfAgMLbEdo2SMbBU_SAizGsKXrxXO1NW-Cxp8bFA/edit  
 Owner: `ing.biancaciuciulea@yahoo.com` (sau emailul Google activ)
+
+**Tab:** scriptul folosește / creează automat foaia **`ARC Signups`**. Tab-ul implicit (`Foaie1` / `Sheet1`) poate rămâne — **nu e nevoie să-l redenumești**.
 
 ---
 
@@ -74,7 +77,7 @@ Opțional dual Formspree: `ARC_FORM_DUAL_FORMSPREE = True`.
 
 1. https://picubiancamaria.com/arc/book1-en.html  
 2. Trimite cu un email pe care îl controlezi  
-3. Verifică: panel thank-you + email cititor Day 0 + email owner + rând în Sheet  
+3. Verifică: panel thank-you + email cititor Day 0 + email owner + rând în Sheet (tab **`ARC Signups`**)  
 
 ---
 
@@ -85,3 +88,57 @@ MailApp ~100 emailuri/zi (cont consumer). Suficient pentru ARC indie.
 ## Nu cumpăra Formspree Gold pentru asta
 
 Autoresponse pe Free rămâne blocat. GAS acoperă email-ul cititorului + Sheet fără cost.
+
+---
+
+## Troubleshooting: `Illegal spreadsheet id or key`
+
+ID corect (copiază exact, nu reintroduce de mână — `I` / `l` / `1` / `L` se confundă ușor):
+
+```
+14yESfAgMLbEdo2SMbBU_SAizGsKXrxXO1NW-Cxp8bFA
+```
+
+- `MLb` = **L** majusculă (nu `l`, nu `I`)
+- `SAiz` = **i** minusculă (nu `I`)
+- `1NW` = cifra **1** (nu `l`)
+
+Dacă ID-ul din Apps Script nu e identic → șterge `Cod.gs`, lipește din nou `ops/arc_google_apps_script.js` → Save → **Deploy → Manage deployments → Edit → New version**.
+
+Dacă ID-ul din script e deja corect și tot eșuează: contul care rulează Web App (**Execute as: Me**) trebuie să poată deschide Sheet-ul. Loghează-te ca `ing.biancaciuciulea@yahoo.com` (sau contul Google care deține scriptul), deschide Sheet-ul, iar dacă e pe alt cont → **Share → Editor** pentru contul care execută Apps Script.
+
+---
+
+## Troubleshooting: „Fișierul solicitat nu există” / File not found
+
+### Calea A — verifică Sheet-ul live
+
+1. Loghează-te ca **`ing.biancaciuciulea@yahoo.com`** (același cont ca Apps Script).
+2. Deschide **exact** (copiază, nu reintroduce):
+
+```
+https://docs.google.com/spreadsheets/d/14yESfAgMLbEdo2SMbBU_SAizGsKXrxXO1NW-Cxp8bFA/edit
+```
+
+3. Dacă tot „nu există”: în Drive → Search **`ARC`** / **`Harbor Light ARC`**.
+
+### Calea B — Sheet lipsă: creează unul nou
+
+Nu inventăm că vechiul Sheet există. Dacă Calea A eșuează:
+
+1. Drive (contul `ing.biancaciuciulea@yahoo.com`) → **New → Google Sheets**.
+2. Redenumește: **`Harbor Light ARC Signups`**.
+3. Copiază ID-ul din URL: între `/d/` și `/edit`  
+   Exemplu: `https://docs.google.com/spreadsheets/d/`**`ID_NOU_AICI`**`/edit`
+4. Trimite ID-ul în chat → actualizăm `SPREADSHEET_ID` în repo (`ops/arc_google_apps_script.js`) **și** în `Cod.gs` (paste + Save + Redeploy New version).
+5. **Headers:** scriptul le creează singur la primul write (`ensureHeaders_` → sheet tab **`ARC Signups`**). Nu e nevoie de rând manual și **nu trebuie redenumit** `Foaie1` — scriptul creează tab-ul corect dacă lipsește. Lista exactă din `HEADERS`:
+
+```
+timestamp, email, first_name, lang, book_id, book_title, asin,
+review_url, goodreads_url, audiobook_gumroad_url, epub_url,
+sendtokindle_url, delivery_format, arc_commitment,
+utm_source, utm_medium, utm_campaign, utm_content,
+form_type, subject, sent_d0, sent_d6, sent_d14
+```
+
+6. Apoi: Extensions → Apps Script → paste din `ops/arc_google_apps_script.js` (cu ID nou) → Deploy New version.
