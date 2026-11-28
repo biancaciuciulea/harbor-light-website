@@ -13,6 +13,11 @@
  * Day-0: Sheet row + localized reader email + owner notify
  * Day-6 / Day-14: processFollowups() — add a time-driven trigger (see SETUP.md)
  *
+ * Mail: GmailApp.sendEmail (not MailApp). Yahoo often silently drops MailApp /
+ * apps-script-noreply paths; GmailApp uses the Execute-as Google mailbox + Sent.
+ * Yahoo still may filter cold transactional mail — check Spam + "All Mail".
+ * Limits: Gmail ~100 recipients/day (consumer). Test: Run → testSendEmail.
+ *
  * After any change to this file: Redeploy the Web app (Manage deployments → Edit → New version).
  *
  * SPREADSHEET_ID is character-exact — paste from this repo file only (do not retype).
@@ -53,6 +58,7 @@ var HEADERS = [
   "sent_d0",
   "sent_d6",
   "sent_d14",
+  "mail_note",
 ];
 
 var EMAIL_I18N = {
@@ -242,7 +248,8 @@ function doPost(e) {
       content: String(data.utm_content || "").trim(),
     };
 
-    appendSignupRow_({
+    // Write the row first with sent_d0 empty — only mark "yes" after a real send.
+    var sheetRow = appendSignupRow_({
       email: email,
       first_name: firstName,
       lang: lang,
@@ -262,43 +269,97 @@ function doPost(e) {
       utm_content: utm.content,
       form_type: formType,
       subject: subject,
-      sent_d0: epubUrl ? "yes" : "",
+      sent_d0: "",
       sent_d6: "",
       sent_d14: "",
+      mail_note: "",
     });
 
+    var d0Status = "";
+    var mailNote = "";
+    var readerSent = false;
+
     if (epubUrl) {
-      sendReaderEmail_({
-        to: email,
-        first_name: firstName,
-        lang: lang,
-        book_title: bookTitle,
-        book_id: bookId,
-        epub_url: epubUrl,
-        sendtokindle_url: sendtokindle,
-        review_url: reviewUrl,
-        goodreads_url: goodreadsUrl,
-        audiobook_gumroad_url: gumroadUrl,
-        asin: asin,
-        kind: "d0",
+      try {
+        sendReaderEmail_({
+          to: email,
+          first_name: firstName,
+          lang: lang,
+          book_title: bookTitle,
+          book_id: bookId,
+          epub_url: epubUrl,
+          sendtokindle_url: sendtokindle,
+          review_url: reviewUrl,
+          goodreads_url: goodreadsUrl,
+          audiobook_gumroad_url: gumroadUrl,
+          asin: asin,
+          kind: "d0",
+        });
+        d0Status = "yes";
+        readerSent = true;
+      } catch (mailErr) {
+        d0Status = "false";
+        mailNote = "d0 fail: " + String(mailErr && mailErr.message ? mailErr.message : mailErr);
+        Logger.log(mailNote);
+      }
+    } else {
+      mailNote = "d0 skipped: no epub_url";
+    }
+
+    patchSignupRow_(sheetRow, { sent_d0: d0Status, mail_note: mailNote });
+
+    // Owner notify — skip only when reader address === actual owner destination
+    // (would be a duplicate inbox). OWNER_EMAIL constant alone is not enough:
+    // ownerEmail_() often resolves to the Google Execute-as Gmail, while the
+    // reader may be Yahoo — both should still receive mail.
+    var ownerDest = ownerEmail_();
+    var sameAsOwner = emailsEqual_(email, ownerDest);
+    var ownerNote = "";
+    if (!sameAsOwner) {
+      try {
+        sendOwnerEmail_({
+          email: email,
+          first_name: firstName,
+          lang: lang,
+          book_id: bookId,
+          book_title: bookTitle,
+          asin: asin,
+          review_url: reviewUrl,
+          goodreads_url: goodreadsUrl,
+          audiobook_gumroad_url: gumroadUrl,
+          epub_url: epubUrl,
+          utm: utm,
+          reader_sent: readerSent,
+        });
+      } catch (ownerErr) {
+        ownerNote =
+          "owner fail: " +
+          String(ownerErr && ownerErr.message ? ownerErr.message : ownerErr);
+        Logger.log(ownerNote);
+        mailNote = mailNote ? mailNote + " | " + ownerNote : ownerNote;
+        patchSignupRow_(sheetRow, { mail_note: mailNote });
+      }
+    } else {
+      ownerNote = "owner notify skipped (reader === owner)";
+      Logger.log(ownerNote);
+      mailNote = mailNote ? mailNote + " | " + ownerNote : ownerNote;
+      patchSignupRow_(sheetRow, { mail_note: mailNote });
+    }
+
+    if (epubUrl && d0Status === "false") {
+      return jsonOut_({
+        ok: false,
+        error: mailNote || "Day 0 email failed",
+        sheet_row: sheetRow,
+        sent_d0: false,
       });
     }
 
-    sendOwnerEmail_({
-      email: email,
-      first_name: firstName,
-      lang: lang,
-      book_id: bookId,
-      book_title: bookTitle,
-      asin: asin,
-      review_url: reviewUrl,
-      goodreads_url: goodreadsUrl,
-      audiobook_gumroad_url: gumroadUrl,
-      epub_url: epubUrl,
-      utm: utm,
+    return jsonOut_({
+      ok: true,
+      sent_d0: readerSent,
+      sheet_row: sheetRow,
     });
-
-    return jsonOut_({ ok: true });
   } catch (err) {
     return jsonOut_({
       ok: false,
@@ -389,15 +450,69 @@ function colIndex_(sh, name) {
   return -1;
 }
 
+function emailsEqual_(a, b) {
+  return String(a || "")
+    .trim()
+    .toLowerCase() ===
+    String(b || "")
+      .trim()
+      .toLowerCase();
+}
+
+/**
+ * Append one signup row. Returns 1-based sheet row number.
+ */
 function appendSignupRow_(row) {
   var sh = getSheet_();
-  var headers = sh.getRange(1, 1, 1, Math.max(sh.getLastColumn(), HEADERS.length)).getValues()[0];
+  var headers = sh
+    .getRange(1, 1, 1, Math.max(sh.getLastColumn(), HEADERS.length))
+    .getValues()[0];
   var values = headers.map(function (h) {
     if (!h) return "";
     if (h === "timestamp") return new Date().toISOString();
     return row[h] != null ? row[h] : "";
   });
   sh.appendRow(values);
+  return sh.getLastRow();
+}
+
+/** Patch cells on an existing signup row (e.g. sent_d0 / mail_note after send). */
+function patchSignupRow_(rowNum, fields) {
+  if (!rowNum || !fields) return;
+  var sh = getSheet_();
+  Object.keys(fields).forEach(function (key) {
+    var col = colIndex_(sh, key);
+    if (col >= 0) {
+      sh.getRange(rowNum, col + 1).setValue(fields[key]);
+    }
+  });
+}
+
+/**
+ * Send via GmailApp (preferred over MailApp for Yahoo deliverability).
+ * Throws on failure — callers must catch and record mail_note / sent_d0=false.
+ */
+function sendMail_(opts) {
+  var to = String(opts.to || "").trim();
+  if (!to || to.indexOf("@") < 1) {
+    throw new Error("sendMail_: invalid recipient");
+  }
+  var subject = String(opts.subject || "");
+  var body = String(opts.body || "");
+  var options = {
+    name: opts.name || "Picu Bianca-Maria",
+  };
+  if (opts.replyTo) options.replyTo = String(opts.replyTo);
+  try {
+    GmailApp.sendEmail(to, subject, body, options);
+  } catch (err) {
+    throw new Error(
+      "GmailApp.sendEmail failed → " +
+        to +
+        ": " +
+        String(err && err.message ? err.message : err)
+    );
+  }
 }
 
 function buildReaderBody_(opts, kind) {
@@ -458,7 +573,7 @@ function sendReaderEmail_(opts) {
       : kind === "d14"
         ? t.subject_d14
         : t.subject_d0;
-  MailApp.sendEmail({
+  sendMail_({
     to: opts.to,
     subject: subject,
     body: buildReaderBody_(opts, kind),
@@ -471,6 +586,11 @@ function sendOwnerEmail_(opts) {
   var owner = ownerEmail_();
   if (!owner) return;
   var utm = opts.utm || {};
+  var readerStatus = opts.reader_sent
+    ? "sent (Day 0)."
+    : opts.epub_url
+      ? "FAILED or pending (check mail_note / sent_d0)."
+      : "skipped (no epub_url).";
   var body = [
     "New ARC signup",
     "",
@@ -492,9 +612,9 @@ function sendOwnerEmail_(opts) {
     "",
     "Sheet: " + SPREADSHEET_ID,
     "Site: " + SITE_BASE,
-    "Reader email " + (opts.epub_url ? "sent (Day 0)." : "skipped (no epub_url)."),
+    "Reader email " + readerStatus,
   ].join("\n");
-  MailApp.sendEmail({
+  sendMail_({
     to: owner,
     subject:
       "[ARC] " +
@@ -506,6 +626,53 @@ function sendOwnerEmail_(opts) {
     body: body,
     name: "Harbor Light ARC",
   });
+}
+
+/**
+ * Manual smoke test — Run from Apps Script editor (select testSendEmail → Run).
+ * Sends one short email to OWNER_EMAIL (and Session active user if different).
+ * After Run: authorize Gmail if prompted, then check Yahoo Inbox + Spam + Gmail Sent.
+ */
+function testSendEmail() {
+  var owner = OWNER_EMAIL;
+  var active = "";
+  try {
+    active = String(Session.getActiveUser().getEmail() || "").trim();
+  } catch (ignore) {
+    /* optional */
+  }
+  var stamp = new Date().toISOString();
+  var body = [
+    "Harbor Light ARC — testSendEmail OK",
+    "",
+    "If you see this, GmailApp can deliver from this Apps Script project.",
+    "Timestamp: " + stamp,
+    "Execute-as / active: " + (active || "(unavailable)"),
+    "OWNER_EMAIL: " + owner,
+    "",
+    "Day 0 subject example: " + EMAIL_I18N.en.subject_d0,
+    "Search Yahoo for: ARC  OR  Harbor  OR  from:gmail.com",
+  ].join("\n");
+
+  sendMail_({
+    to: owner,
+    subject: "[ARC test] GmailApp → " + stamp,
+    body: body,
+    name: "Picu Bianca-Maria",
+    replyTo: owner,
+  });
+
+  if (active && !emailsEqual_(active, owner)) {
+    sendMail_({
+      to: active,
+      subject: "[ARC test] GmailApp (execute-as copy) → " + stamp,
+      body: body + "\n\n(This copy went to the Google Execute-as account.)",
+      name: "Harbor Light ARC",
+    });
+  }
+
+  Logger.log("testSendEmail sent to " + owner + (active ? " + " + active : ""));
+  return "sent to " + owner + (active && !emailsEqual_(active, owner) ? " and " + active : "");
 }
 
 /**
@@ -565,15 +732,35 @@ function processFollowups_() {
     };
 
     var sheetRow = r + 2;
+    var noteCol = idx["mail_note"];
     if (days >= 6 && !String(cell(row, "sent_d6") || "").trim()) {
-      sendReaderEmail_(Object.assign({}, payload, { kind: "d6" }));
-      var c6 = idx["sent_d6"];
-      if (c6 != null) sh.getRange(sheetRow, c6 + 1).setValue(new Date().toISOString());
+      try {
+        sendReaderEmail_(Object.assign({}, payload, { kind: "d6" }));
+        var c6 = idx["sent_d6"];
+        if (c6 != null) {
+          sh.getRange(sheetRow, c6 + 1).setValue(new Date().toISOString());
+        }
+      } catch (d6Err) {
+        var n6 =
+          "d6 fail: " + String(d6Err && d6Err.message ? d6Err.message : d6Err);
+        Logger.log("row " + sheetRow + " " + n6);
+        if (noteCol != null) sh.getRange(sheetRow, noteCol + 1).setValue(n6);
+      }
     }
     if (days >= 14 && !String(cell(row, "sent_d14") || "").trim()) {
-      sendReaderEmail_(Object.assign({}, payload, { kind: "d14" }));
-      var c14 = idx["sent_d14"];
-      if (c14 != null) sh.getRange(sheetRow, c14 + 1).setValue(new Date().toISOString());
+      try {
+        sendReaderEmail_(Object.assign({}, payload, { kind: "d14" }));
+        var c14 = idx["sent_d14"];
+        if (c14 != null) {
+          sh.getRange(sheetRow, c14 + 1).setValue(new Date().toISOString());
+        }
+      } catch (d14Err) {
+        var n14 =
+          "d14 fail: " +
+          String(d14Err && d14Err.message ? d14Err.message : d14Err);
+        Logger.log("row " + sheetRow + " " + n14);
+        if (noteCol != null) sh.getRange(sheetRow, noteCol + 1).setValue(n14);
+      }
     }
   }
 }

@@ -81,9 +81,14 @@ Opțional dual Formspree: `ARC_FORM_DUAL_FORMSPREE = True`.
 
 ---
 
-## Limite gratuite Google
+## Limite gratuite Google + deliverability
 
-MailApp ~100 emailuri/zi (cont consumer). Suficient pentru ARC indie.
+Scriptul folosește **`GmailApp.sendEmail`** (nu `MailApp`). From name: `Picu Bianca-Maria`, reply-to: `OWNER_EMAIL`.
+
+- Cont consumer: ~100 destinatari/zi — suficient pentru ARC indie.
+- **Yahoo** filtrează des mail-ul transactional din Apps Script (Inbox + Spam goale, dar `sent_d0=yes`). Verifică și **Sent** în Gmail-ul contului Execute-as.
+- După paste: Run → **`testSendEmail`** (trimite un test la `OWNER_EMAIL` + copie pe Gmail-ul activ dacă e diferit).
+- Coloane Sheet: `sent_d0` = `yes` / `false` / gol; `mail_note` = eroare sau „owner notify skipped”.
 
 ## Nu cumpăra Formspree Gold pentru asta
 
