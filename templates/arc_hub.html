@@ -20,7 +20,7 @@
   {% include "_analytics.html" %}
   {% include "_arc_lang_redirect.html" %}
 </head>
-<body>
+<body class="page-arc">
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="{{ base_path }}index.html">
@@ -52,13 +52,6 @@
         </p>
         {% endif %}
       </div>
-    </section>
-
-    <section class="facts-box arc-script" aria-labelledby="arc-script-heading">
-      <h2 id="arc-script-heading">{{ page.script_heading }}</h2>
-      <p>{{ page.script_p1 }}</p>
-      <p>{{ page.script_p2 }}</p>
-      <p>{{ page.script_p3 }}</p>
     </section>
 
     <section class="facts-box" aria-labelledby="expect-heading">

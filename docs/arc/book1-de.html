@@ -49,7 +49,7 @@
 })();
 </script>
 </head>
-<body>
+<body class="page-arc">
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html">
@@ -148,14 +148,14 @@
         <h1 id="arc-heading">ARC-Team beitreten</h1>
         <p class="lede">Gebunden durch Blut und Hafenlicht — dunkle Mafia, Protokoll im gesicherten Raum, langsamer Spannungsbogen (kein schnelles Spice). Happy End mit sichtbarem Preis.</p>
         <p class="section-note">Wenn du fertig bist: ehrliche Amazon-/Goodreads-Rezension. Sterne sind nicht käuflich. Nicht zu Ende lesen ist ok — keinen Abschluss vortäuschen.</p>
+        
+        <p class="fine arc-meta-row">
+          <span>Seiten: 530</span>
+           · 
+          <span>Spice: Slow burn · later heat</span>
+        </p>
+        
       </div>
-    </section>
-
-    <section class="facts-box arc-script" aria-labelledby="arc-script-heading">
-      <h2 id="arc-script-heading">ARC-Briefing — zuerst lesen</h2>
-      <p>Du trittst dem Harbor-Light-ARC-Team für ein kostenloses EPUB bei. Keine bezahlten Sterne. Keine garantierten fünf Sterne. Wenn du fertig bist: ehrliche Amazon-/Goodreads-Rezension.</p>
-      <p>Das ist Dark Romance für Erwachsene: langsamer Spannungsbogen, Protokoll und ein sichtbarer Preis. Nicht zu Ende lesen ist ok — keinen Abschluss vortäuschen. Nur 18+.</p>
-      <p>Formular unten absenden → EPUB-Download bleibt auf dieser Seite. Wahlweise: Probekapitel zuerst öffnen, dann einklappen, wenn du dich anmelden willst.</p>
     </section>
 
     <section class="facts-box" aria-labelledby="expect-heading">
@@ -167,6 +167,8 @@
         <li>Keine bezahlten Rezensionen. Keine garantierten 5★. Schreib, was du wirklich denkst. Nicht zu Ende lesen ist ok — keinen Abschluss vortäuschen.</li>
       </ul>
     </section>
+
+    
 
     
     <section class="shop arc-chapters" aria-labelledby="chapters-heading">
@@ -425,6 +427,18 @@
         
         
         <a
+          class="btn btn-buy"
+          id="arc-gumroad-audio"
+          href="https://picubiancamaria.gumroad.com/l/harbor-light-book1-de-audio/B1DEARC100"
+          rel="noopener"
+          target="_blank"
+          data-ga-cta="arc_gumroad_audio"
+          data-ga-dest="gumroad"
+          data-ga-label="Filmisch Hörbuch sichern (ARC)"
+        >Filmisch Hörbuch sichern (ARC)</a>
+        
+        
+        <a
           class="btn btn-ghost"
           id="arc-sendtokindle"
           href="https://www.amazon.de/sendtokindle"
@@ -439,11 +453,20 @@
         <a class="btn btn-amazon" href="https://www.amazon.com/dp/B0HLZVNH99" rel="noopener" target="_blank" data-ga-cta="arc_amazon_ku" data-ga-dest="amazon" data-ga-label="Auf Amazon lesen (Kindle Unlimited)">Auf Amazon lesen (Kindle Unlimited)</a>
         
         
-        <a class="btn btn-ghost" href="https://www.amazon.com/review/create-review?asin=B0HLZVNH99" rel="noopener" target="_blank" data-ga-cta="arc_amazon_review" data-ga-dest="amazon" data-ga-label="Amazon-Rezension (nach dem Lesen)">Amazon-Rezension (nach dem Lesen)</a>
+        <a class="btn btn-ghost" href="https://www.amazon.de/review/create-review/?asin=B0HLZVNH99" rel="noopener" target="_blank" data-ga-cta="arc_amazon_review" data-ga-dest="amazon" data-ga-label="Amazon-Rezension (nach dem Lesen)">Amazon-Rezension (nach dem Lesen)</a>
+        
+        
+        <a class="btn btn-ghost" href="https://www.goodreads.com/book/show/256646973" rel="noopener" target="_blank" data-ga-cta="arc_goodreads" data-ga-dest="goodreads" data-ga-label="Goodreads · Want to Read">Goodreads · Want to Read</a>
         
       </div>
       
       <p class="fine arc-ku-note">Auch bei Kindle Unlimited — tippen zum Öffnen</p>
+      
+      
+      <div class="facts-box arc-timeline" aria-labelledby="arc-timeline-heading">
+        <h3 id="arc-timeline-heading">Sanfter Zeitrahmen</h3>
+        <p>Nimm dir 2–3 Wochen, wenn du sie brauchst. Slow Burn ist der Punkt — kein Druck. Wenn du fertig bist, hilft eine ehrliche Amazon-Rezension (und Goodreads) dem nächsten Leser.</p>
+      </div>
       
       
       <div class="facts-box arc-kindle-howto" aria-labelledby="arc-kindle-howto-heading">
@@ -493,7 +516,9 @@
         <input type="hidden" name="book_title" value="Gebunden durch Blut und Hafenlicht">
         <input type="hidden" name="lang" value="de">
         <input type="hidden" name="asin" value="B0HLZVNH99">
-        <input type="hidden" name="review_url" value="https://www.amazon.com/review/create-review?asin=B0HLZVNH99">
+        <input type="hidden" name="review_url" value="https://www.amazon.de/review/create-review/?asin=B0HLZVNH99">
+        <input type="hidden" name="goodreads_url" value="https://www.goodreads.com/book/show/256646973">
+        <input type="hidden" name="audiobook_gumroad_url" value="https://picubiancamaria.gumroad.com/l/harbor-light-book1-de-audio/B1DEARC100">
         <input type="hidden" name="delivery_format" value="epub">
         <input type="hidden" name="epub_url" value="https://picubiancamaria.com/arc-files/b1de-arc-m8q4x1nw/bound-by-blood-harbor-light-de-ARC.epub">
         <input type="hidden" name="sendtokindle_url" value="https://www.amazon.de/sendtokindle">
@@ -510,18 +535,14 @@
         <input id="arc-first-name" type="text" name="first_name" autocomplete="given-name" placeholder="Vorname">
 
         <label class="arc-check">
-          <input type="checkbox" name="age_18" value="yes" required>
-          <span>Ich bin 18+ und verstehe, dass dies Dark Romance für Erwachsene ist.</span>
-        </label>
-        <label class="arc-check">
-          <input type="checkbox" name="honest_review" value="yes" required>
-          <span>Wenn ich das Buch beende, hinterlasse ich eine ehrliche Amazon-/Goodreads-Rezension (nicht bezahlt, nicht zwingend positiv).</span>
+          <input type="checkbox" name="arc_commitment" value="yes" required>
+          <span>Ich bin 18+ und hinterlasse, wenn ich fertig bin, eine ehrliche Amazon-/Goodreads-Rezension (nicht bezahlt, nicht zwingend positiv).</span>
         </label>
 
         <button type="submit" class="btn btn-primary" id="arc-submit">ARC-Team beitreten</button>
         <p class="fine arc-form-status" id="arc-form-status" role="status" aria-live="polite" hidden></p>
       </form>
-      <p class="fine arc-success-hint">Nach dem Absenden: Danke-Panel mit EPUB + An Kindle senden + Review-Link.</p>
+      <p class="fine arc-success-hint">Nach dem Absenden: Danke-Panel mit EPUB + An Kindle senden + Review-Links. Antworte jederzeit auf die E-Mail, wenn du Hilfe brauchst.</p>
     </section>
     
 

@@ -46,12 +46,12 @@ FORMATS = (
 )
 
 BG_FILES = [
-    "bg_01_harbor_rain.jpg",
-    "bg_02_obsidian_ward.jpg",
-    "bg_03_iron_contract.jpg",
-    "bg_04_clinic_ember.jpg",
-    "bg_05_steel_gaze_blur.jpg",
-    "bg_06_series_silhouette.jpg",
+    "bg_01.jpg",
+    "bg_02.jpg",
+    "bg_03.jpg",
+    "bg_04.jpg",
+    "bg_05.jpg",
+    "bg_06.jpg",
 ]
 
 # Prefer certain backgrounds per format (plan §7)
@@ -487,6 +487,9 @@ def _render_loop(html: str, name: str, items: list[str], item_key: str) -> str:
 
 
 def screenshot_png(html_path: Path, png_path: Path) -> None:
+    import tempfile
+    import time
+
     from playwright.sync_api import sync_playwright
 
     png_path.parent.mkdir(parents=True, exist_ok=True)
@@ -497,8 +500,29 @@ def screenshot_png(html_path: Path, png_path: Path) -> None:
             device_scale_factor=DEVICE_SCALE,
         )
         page.goto(html_path.resolve().as_uri(), wait_until="networkidle")
-        page.locator(".pin").screenshot(path=str(png_path), type="png")
+        # Write via temp first — Windows cloud/AV locks often break direct open(path).
+        with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tmp:
+            tmp_path = Path(tmp.name)
+        page.locator(".pin").screenshot(path=str(tmp_path), type="png")
         browser.close()
+    data = tmp_path.read_bytes()
+    last_err: Exception | None = None
+    for _ in range(8):
+        try:
+            if png_path.exists():
+                png_path.unlink()
+            png_path.write_bytes(data)
+            last_err = None
+            break
+        except OSError as exc:
+            last_err = exc
+            time.sleep(0.35)
+    try:
+        tmp_path.unlink(missing_ok=True)
+    except OSError:
+        pass
+    if last_err is not None:
+        raise RuntimeError(f"Could not write pin {png_path.name}: {last_err}") from last_err
 
 
 def verify_dimensions(png_path: Path) -> tuple[int, int]:
@@ -511,9 +535,31 @@ def verify_dimensions(png_path: Path) -> tuple[int, int]:
         w, h = im.size
     # Prefer exact 1000×1500 for bulk upload; downscale if 2x
     if (w, h) == (PIN_W * DEVICE_SCALE, PIN_H * DEVICE_SCALE):
+        import time
+
         im2 = Image.open(png_path)
         im2 = im2.resize((PIN_W, PIN_H), Image.Resampling.LANCZOS)
-        im2.save(png_path, "PNG", optimize=True)
+        tmp = png_path.with_suffix(".tmp.png")
+        im2.save(tmp, "PNG", optimize=True)
+        im2.close()
+        last_err: Exception | None = None
+        for _ in range(8):
+            try:
+                if png_path.exists():
+                    png_path.unlink()
+                tmp.replace(png_path)
+                last_err = None
+                break
+            except OSError as exc:
+                last_err = exc
+                time.sleep(0.35)
+        if last_err is not None:
+            # Last resort: keep resized tmp under expected name via copy bytes
+            try:
+                png_path.write_bytes(tmp.read_bytes())
+                tmp.unlink(missing_ok=True)
+            except OSError as exc:
+                raise RuntimeError(f"Could not finalize {png_path.name}: {exc}") from last_err
         w, h = PIN_W, PIN_H
     if (w, h) != (PIN_W, PIN_H):
         raise RuntimeError(f"Bad dimensions {w}x{h} for {png_path.name}; expected {PIN_W}x{PIN_H}")

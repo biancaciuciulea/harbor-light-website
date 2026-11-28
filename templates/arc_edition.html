@@ -19,7 +19,7 @@
   {% include "_analytics.html" %}
   {% include "_arc_lang_redirect.html" %}
 </head>
-<body>
+<body class="page-arc">
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="{{ base_path }}index.html">
@@ -54,14 +54,14 @@
         <h1 id="arc-heading">{{ i18n.h1 }}</h1>
         <p class="lede">{{ edition_lede }}</p>
         <p class="section-note">{{ i18n.edition_note }}</p>
+        {% if arc.pages or arc.spice_level %}
+        <p class="fine arc-meta-row">
+          {% if arc.pages %}<span>{{ i18n.pages_label | default('Pages') }}: {{ arc.pages }}</span>{% endif %}
+          {% if arc.pages and arc.spice_level %} · {% endif %}
+          {% if arc.spice_level %}<span>{{ i18n.spice_label | default('Spice') }}: {{ arc.spice_level }}</span>{% endif %}
+        </p>
+        {% endif %}
       </div>
-    </section>
-
-    <section class="facts-box arc-script" aria-labelledby="arc-script-heading">
-      <h2 id="arc-script-heading">{{ i18n.script_heading }}</h2>
-      <p>{{ i18n.script_p1 }}</p>
-      <p>{{ i18n.script_p2 }}</p>
-      <p>{{ i18n.script_p3 }}</p>
     </section>
 
     <section class="facts-box" aria-labelledby="expect-heading">
@@ -73,6 +73,20 @@
         <li>{{ i18n.fact_reviews }}</li>
       </ul>
     </section>
+
+    {% if arc.reader_quotes %}
+    <section class="facts-box arc-quotes" aria-labelledby="quotes-heading">
+      <h2 id="quotes-heading">{{ i18n.quotes_heading }}</h2>
+      <ul class="facts-list">
+        {% for q in arc.reader_quotes %}
+        <li>
+          <em>“{{ q.text }}”</em>
+          {% if q.source %}<span class="fine"> — {{ q.source }}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
 
     {% if arc.chapter_guide or arc_sample %}
     <section class="shop arc-chapters" aria-labelledby="chapters-heading">
@@ -120,6 +134,18 @@
           download
         >{{ i18n.download_epub }}</a>
         {% endif %}
+        {% if arc.audiobook_gumroad_url %}
+        <a
+          class="btn btn-buy"
+          id="arc-gumroad-audio"
+          href="{{ arc.audiobook_gumroad_url }}"
+          rel="noopener"
+          target="_blank"
+          data-ga-cta="arc_gumroad_audio"
+          data-ga-dest="gumroad"
+          data-ga-label="{{ i18n.gumroad_cta }}"
+        >{{ i18n.gumroad_cta }}</a>
+        {% endif %}
         {% if arc.sendtokindle_url %}
         <a
           class="btn btn-ghost"
@@ -138,9 +164,18 @@
         {% if arc.amazon_review or arc.review_url %}
         <a class="btn btn-ghost" href="{{ arc.amazon_review or arc.review_url }}" rel="noopener" target="_blank" data-ga-cta="arc_amazon_review" data-ga-dest="amazon" data-ga-label="{{ i18n.amazon_review }}">{{ i18n.amazon_review }}</a>
         {% endif %}
+        {% if arc.goodreads_url %}
+        <a class="btn btn-ghost" href="{{ arc.goodreads_url }}" rel="noopener" target="_blank" data-ga-cta="arc_goodreads" data-ga-dest="goodreads" data-ga-label="{{ i18n.goodreads_cta }}">{{ i18n.goodreads_cta }}</a>
+        {% endif %}
       </div>
       {% if arc.amazon and arc.asin %}
       <p class="fine arc-ku-note">{{ i18n.amazon_ku_note }}</p>
+      {% endif %}
+      {% if i18n.timeline_heading %}
+      <div class="facts-box arc-timeline" aria-labelledby="arc-timeline-heading">
+        <h3 id="arc-timeline-heading">{{ i18n.timeline_heading }}</h3>
+        <p>{{ i18n.timeline_note }}</p>
+      </div>
       {% endif %}
       {% if i18n.kindle_howto_heading %}
       <div class="facts-box arc-kindle-howto" aria-labelledby="arc-kindle-howto-heading">
@@ -191,6 +226,8 @@
         <input type="hidden" name="lang" value="{{ arc.lang }}">
         <input type="hidden" name="asin" value="{{ arc.asin }}">
         <input type="hidden" name="review_url" value="{{ arc.review_url or arc.amazon_review or '' }}">
+        <input type="hidden" name="goodreads_url" value="{{ arc.goodreads_url or '' }}">
+        <input type="hidden" name="audiobook_gumroad_url" value="{{ arc.audiobook_gumroad_url or '' }}">
         <input type="hidden" name="delivery_format" value="epub">
         <input type="hidden" name="epub_url" value="{{ arc.epub_url }}">
         <input type="hidden" name="sendtokindle_url" value="{{ arc.sendtokindle_url or '' }}">
@@ -207,12 +244,8 @@
         <input id="arc-first-name" type="text" name="first_name" autocomplete="given-name" placeholder="{{ i18n.first_name_placeholder }}">
 
         <label class="arc-check">
-          <input type="checkbox" name="age_18" value="yes" required>
-          <span>{{ i18n.age }}</span>
-        </label>
-        <label class="arc-check">
-          <input type="checkbox" name="honest_review" value="yes" required>
-          <span>{{ i18n.honest }}</span>
+          <input type="checkbox" name="arc_commitment" value="yes" required>
+          <span>{{ i18n.commitment }}</span>
         </label>
 
         <button type="submit" class="btn btn-primary" id="arc-submit">{{ i18n.submit }}</button>

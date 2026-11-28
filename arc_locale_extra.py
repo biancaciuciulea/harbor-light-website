@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Extra ARC UI strings merged into ARC_I18N (nav/footer/script/chapters).
+"""Extra ARC UI strings merged into ARC_I18N (nav/footer/chapters).
 
 Keep romance ARC free of AI marketing. RO is intentionally absent.
 """
@@ -105,7 +105,7 @@ ARC_CHAPTER_GUIDES: dict[int, dict[str, list[dict[str, str]]]] = {
     },
 }
 
-# Nav / footer / intro script / chapter chrome — merged into ARC_I18N[lang].
+# Nav / footer / chapter chrome — merged into ARC_I18N[lang].
 ARC_I18N_EXTRA: dict[str, dict[str, str]] = {
     "en": {
         "nav_home": "Home",
@@ -142,19 +142,6 @@ ARC_I18N_EXTRA: dict[str, dict[str, str]] = {
         "trope_3": "Slow Burn",
         "trope_4": "Morally Grey",
         "trope_5": "Dual-POV",
-        "script_heading": "ARC brief — read this first",
-        "script_p1": (
-            "You are joining the Harbor Light ARC Team for a free EPUB. "
-            "No paid stars. No guaranteed five-star reviews. If you finish, leave an honest Amazon and/or Goodreads review."
-        ),
-        "script_p2": (
-            "This is adult dark mafia romance: slow burn, protocol, and a visible price. "
-            "DNF is fine — do not fake a finish. 18+ only."
-        ),
-        "script_p3": (
-            "Submit the form below to unlock your EPUB download on this page. "
-            "Optional: open a sample chapter first, then collapse it when you are ready to sign up."
-        ),
         "chapters_heading": "Chapters & reading preview",
         "chapters_note": "Expand a chapter to peek. Collapse it when you want to focus on the signup form.",
         "chapters_map_heading": "Chapter map (spoiler-light)",
@@ -199,19 +186,6 @@ ARC_I18N_EXTRA: dict[str, dict[str, str]] = {
         "trope_3": "Langsamer Spannungsbogen",
         "trope_4": "Moralisch grau",
         "trope_5": "Doppelperspektive",
-        "script_heading": "ARC-Briefing — zuerst lesen",
-        "script_p1": (
-            "Du trittst dem Harbor-Light-ARC-Team für ein kostenloses EPUB bei. "
-            "Keine bezahlten Sterne. Keine garantierten fünf Sterne. Wenn du fertig bist: ehrliche Amazon-/Goodreads-Rezension."
-        ),
-        "script_p2": (
-            "Das ist Dark Romance für Erwachsene: langsamer Spannungsbogen, Protokoll und ein sichtbarer Preis. "
-            "Nicht zu Ende lesen ist ok — keinen Abschluss vortäuschen. Nur 18+."
-        ),
-        "script_p3": (
-            "Formular unten absenden → EPUB-Download bleibt auf dieser Seite. "
-            "Wahlweise: Probekapitel zuerst öffnen, dann einklappen, wenn du dich anmelden willst."
-        ),
         "fact_epub": "Kostenloses EPUB (primär) — Kindle-Apps, Apple Books, Kobo. PDF wahlweise, falls verfügbar.",
         "fact_slow": "Langsamer Spannungsbogen — Vertrauen und Protokoll vor Hitze. Kein Spice ab Kapitel eins.",
         "chapters_heading": "Kapitel & Lesevorschau",
@@ -272,19 +246,6 @@ ARC_I18N_EXTRA: dict[str, dict[str, str]] = {
         "trope_3": "Tension lente",
         "trope_4": "Moralement gris",
         "trope_5": "Double point de vue",
-        "script_heading": "Brief ARC — à lire d’abord",
-        "script_p1": (
-            "Vous rejoignez l’équipe ARC Harbor Light pour un EPUB gratuit. "
-            "Pas d’étoiles payées. Pas de cinq étoiles garanties. Si vous terminez : avis Amazon et/ou Goodreads honnête."
-        ),
-        "script_p2": (
-            "Romance sombre adulte : tension lente, protocole, prix visible. "
-            "Abandonner en cours de route est acceptable — ne feignez pas d’avoir fini. 18+ uniquement."
-        ),
-        "script_p3": (
-            "Envoyez le formulaire ci-dessous pour débloquer l’EPUB sur cette page. "
-            "Au choix : ouvrez un extrait, puis repliez-le avant de vous inscrire."
-        ),
         "fact_epub": "EPUB gratuit (principal) — apps Kindle, Apple Books, Kobo. PDF intérieur au choix si disponible.",
         "fact_slow": "Tension lente — confiance et protocole avant la chaleur. Pas de spice dès le chapitre un.",
         "chapters_heading": "Chapitres & aperçu lecture",
@@ -347,19 +308,6 @@ ARC_I18N_EXTRA: dict[str, dict[str, str]] = {
         "trope_3": "Tensión lenta",
         "trope_4": "Moralmente gris",
         "trope_5": "Doble punto de vista",
-        "script_heading": "Briefing ARC — lee esto primero",
-        "script_p1": (
-            "Te unes al equipo ARC de Harbor Light por un EPUB gratis. "
-            "Sin estrellas pagadas. Sin cinco estrellas garantizadas. Si terminas: reseña honesta en Amazon y/o Goodreads."
-        ),
-        "script_p2": (
-            "Romance oscuro para adultos: tensión lenta, protocolo y un precio visible. "
-            "Dejarlo a medias está bien — no finjas haber terminado. Solo 18+."
-        ),
-        "script_p3": (
-            "Envía el formulario de abajo para desbloquear el EPUB en esta página. "
-            "Si quieres: abre una muestra y ciérrala cuando quieras registrarte."
-        ),
         "fact_epub": "EPUB gratis (principal) — apps Kindle, Apple Books, Kobo. PDF interior si lo hay.",
         "fact_slow": "Tensión lenta — confianza y protocolo antes del calor. No spice desde el capítulo uno.",
         "chapters_heading": "Capítulos y vista previa",
@@ -422,19 +370,6 @@ ARC_I18N_EXTRA: dict[str, dict[str, str]] = {
         "trope_3": "Tensione lenta",
         "trope_4": "Moralmente grigio",
         "trope_5": "Doppio punto di vista",
-        "script_heading": "Brief ARC — leggi prima questo",
-        "script_p1": (
-            "Entri nel team ARC Harbor Light per un EPUB gratuito. "
-            "Niente stelle pagate. Niente cinque stelle garantite. Se finisci: recensione onesta Amazon e/o Goodreads."
-        ),
-        "script_p2": (
-            "Dark romance per adulti: tensione lenta, protocollo e un prezzo visibile. "
-            "Abbandonare a metà va bene — non fingere di aver finito. Solo 18+."
-        ),
-        "script_p3": (
-            "Invia il modulo sotto per sbloccare l’EPUB su questa pagina. "
-            "Se vuoi: apri un campione, poi chiudilo quando vuoi iscriverti."
-        ),
         "fact_epub": "EPUB gratuito (principale) — app Kindle, Apple Books, Kobo. PDF interno se disponibile.",
         "fact_slow": "Tensione lenta — fiducia e protocollo prima del calore. Niente spice dal capitolo uno.",
         "chapters_heading": "Capitoli e anteprima lettura",
@@ -466,7 +401,7 @@ ARC_I18N_EXTRA: dict[str, dict[str, str]] = {
 
 
 def merge_arc_i18n_extra(arc_i18n: dict[str, dict[str, str]]) -> None:
-    """Mutate ARC_I18N in place with chrome/script/chapter strings."""
+    """Mutate ARC_I18N in place with chrome/chapter strings."""
     for lang, extra in ARC_I18N_EXTRA.items():
         bucket = arc_i18n.setdefault(lang, {})
         bucket.update(extra)

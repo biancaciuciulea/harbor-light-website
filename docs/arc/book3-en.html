@@ -49,7 +49,7 @@
 })();
 </script>
 </head>
-<body>
+<body class="page-arc">
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html">
@@ -148,14 +148,14 @@
         <h1 id="arc-heading">Join the ARC Team</h1>
         <p class="lede">Bound by Soft Hour and Harbor Light — dark mafia, locked-ward protocol, slow burn (not fast spice). HEA with a visible price.</p>
         <p class="section-note">If you finish, leave an honest Amazon and/or Goodreads review. Stars are not for sale. DNF is fine — just do not fake a finish.</p>
+        
+        <p class="fine arc-meta-row">
+          <span>Pages: 398</span>
+           · 
+          <span>Spice: Slow burn · Soft Hour heat</span>
+        </p>
+        
       </div>
-    </section>
-
-    <section class="facts-box arc-script" aria-labelledby="arc-script-heading">
-      <h2 id="arc-script-heading">ARC brief — read this first</h2>
-      <p>You are joining the Harbor Light ARC Team for a free EPUB. No paid stars. No guaranteed five-star reviews. If you finish, leave an honest Amazon and/or Goodreads review.</p>
-      <p>This is adult dark mafia romance: slow burn, protocol, and a visible price. DNF is fine — do not fake a finish. 18+ only.</p>
-      <p>Submit the form below to unlock your EPUB download on this page. Optional: open a sample chapter first, then collapse it when you are ready to sign up.</p>
     </section>
 
     <section class="facts-box" aria-labelledby="expect-heading">
@@ -167,6 +167,8 @@
         <li>No paid reviews. No guaranteed 5★. Say what you actually thought. DNF is fine — do not fake a finish.</li>
       </ul>
     </section>
+
+    
 
     
     <section class="shop arc-chapters" aria-labelledby="chapters-heading">
@@ -409,6 +411,7 @@
         >Download EPUB</a>
         
         
+        
         <a
           class="btn btn-ghost"
           id="arc-sendtokindle"
@@ -424,11 +427,20 @@
         <a class="btn btn-amazon" href="https://www.amazon.com/dp/B0HHSR3JK4" rel="noopener" target="_blank" data-ga-cta="arc_amazon_ku" data-ga-dest="amazon" data-ga-label="Read on Amazon (Kindle Unlimited)">Read on Amazon (Kindle Unlimited)</a>
         
         
-        <a class="btn btn-ghost" href="https://www.amazon.com/review/create-review?asin=B0HHSR3JK4" rel="noopener" target="_blank" data-ga-cta="arc_amazon_review" data-ga-dest="amazon" data-ga-label="Amazon review (after you finish)">Amazon review (after you finish)</a>
+        <a class="btn btn-ghost" href="https://www.amazon.com/review/create-review/?asin=B0HHSR3JK4" rel="noopener" target="_blank" data-ga-cta="arc_amazon_review" data-ga-dest="amazon" data-ga-label="Amazon review (after you finish)">Amazon review (after you finish)</a>
+        
+        
+        <a class="btn btn-ghost" href="https://www.goodreads.com/book/show/258372830" rel="noopener" target="_blank" data-ga-cta="arc_goodreads" data-ga-dest="goodreads" data-ga-label="Goodreads · Want to Read">Goodreads · Want to Read</a>
         
       </div>
       
       <p class="fine arc-ku-note">Also on Kindle Unlimited — tap to open</p>
+      
+      
+      <div class="facts-box arc-timeline" aria-labelledby="arc-timeline-heading">
+        <h3 id="arc-timeline-heading">Gentle timeline</h3>
+        <p>Take 2–3 weeks if you need them. Slow burn is the point — no pressure. When you finish, an honest Amazon review (and Goodreads if you use it) helps the next reader.</p>
+      </div>
       
       
       <div class="facts-box arc-kindle-howto" aria-labelledby="arc-kindle-howto-heading">
@@ -478,7 +490,9 @@
         <input type="hidden" name="book_title" value="Bound by Soft Hour and Harbor Light">
         <input type="hidden" name="lang" value="en">
         <input type="hidden" name="asin" value="B0HHSR3JK4">
-        <input type="hidden" name="review_url" value="https://www.amazon.com/review/create-review?asin=B0HHSR3JK4">
+        <input type="hidden" name="review_url" value="https://www.amazon.com/review/create-review/?asin=B0HHSR3JK4">
+        <input type="hidden" name="goodreads_url" value="https://www.goodreads.com/book/show/258372830">
+        <input type="hidden" name="audiobook_gumroad_url" value="">
         <input type="hidden" name="delivery_format" value="epub">
         <input type="hidden" name="epub_url" value="https://picubiancamaria.com/arc-files/b3en-arc-u2h9c4mt/bound-by-soft-hour-harbor-light-ARC.epub">
         <input type="hidden" name="sendtokindle_url" value="https://www.amazon.com/sendtokindle">
@@ -495,18 +509,14 @@
         <input id="arc-first-name" type="text" name="first_name" autocomplete="given-name" placeholder="First name">
 
         <label class="arc-check">
-          <input type="checkbox" name="age_18" value="yes" required>
-          <span>I am 18+ and understand this is adult dark romance.</span>
-        </label>
-        <label class="arc-check">
-          <input type="checkbox" name="honest_review" value="yes" required>
-          <span>If I finish the book, I will leave an honest Amazon and/or Goodreads review (not paid, not required to be positive).</span>
+          <input type="checkbox" name="arc_commitment" value="yes" required>
+          <span>I am 18+ and, if I finish, I will leave an honest Amazon and/or Goodreads review (not paid, not required to be positive).</span>
         </label>
 
         <button type="submit" class="btn btn-primary" id="arc-submit">Join ARC Team</button>
         <p class="fine arc-form-status" id="arc-form-status" role="status" aria-live="polite" hidden></p>
       </form>
-      <p class="fine arc-success-hint">After submit: thank-you panel with EPUB + Send to Kindle + review link.</p>
+      <p class="fine arc-success-hint">After submit: thank-you panel with EPUB + Send to Kindle + review links. Reply to the email anytime if you need help.</p>
     </section>
     
 

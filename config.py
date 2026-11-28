@@ -1891,10 +1891,16 @@ ARC_I18N: dict[str, dict[str, str]] = {
         "submit": "Join ARC Team",
         "sending": "Sending…",
         "fail": "Submit failed — try again.",
-        "age": "I am 18+ and understand this is adult dark romance.",
-        "honest": "If I finish the book, I will leave an honest Amazon and/or Goodreads review (not paid, not required to be positive).",
         "form_offline": "ARC signup form is temporarily offline. Try again later.",
-        "form_hint": "After submit: thank-you panel with EPUB + Send to Kindle + review link.",
+        "form_hint": 'After submit: thank-you panel with EPUB + Send to Kindle + review links. Reply to the email anytime if you need help.',
+        "commitment": 'I am 18+ and, if I finish, I will leave an honest Amazon and/or Goodreads review (not paid, not required to be positive).',
+        "timeline_heading": 'Gentle timeline',
+        "timeline_note": 'Take 2–3 weeks if you need them. Slow burn is the point — no pressure. When you finish, an honest Amazon review (and Goodreads if you use it) helps the next reader.',
+        "gumroad_cta": 'Claim cinematic audiobook (ARC)',
+        "goodreads_cta": 'Goodreads · Want to Read',
+        "pages_label": 'Pages',
+        "spice_label": 'Spice',
+        "quotes_heading": 'What readers say',
         "lang_switch_aria": "ARC languages",
     },
     "de": {
@@ -1978,10 +1984,16 @@ ARC_I18N: dict[str, dict[str, str]] = {
         "submit": "ARC-Team beitreten",
         "sending": "Senden…",
         "fail": "Senden fehlgeschlagen — bitte erneut versuchen.",
-        "age": "Ich bin 18+ und verstehe, dass dies Dark Romance für Erwachsene ist.",
-        "honest": "Wenn ich das Buch beende, hinterlasse ich eine ehrliche Amazon-/Goodreads-Rezension (nicht bezahlt, nicht zwingend positiv).",
         "form_offline": "ARC-Formular vorübergehend offline. Bitte später erneut versuchen.",
-        "form_hint": "Nach dem Absenden: Danke-Panel mit EPUB + An Kindle senden + Review-Link.",
+        "form_hint": 'Nach dem Absenden: Danke-Panel mit EPUB + An Kindle senden + Review-Links. Antworte jederzeit auf die E-Mail, wenn du Hilfe brauchst.',
+        "commitment": 'Ich bin 18+ und hinterlasse, wenn ich fertig bin, eine ehrliche Amazon-/Goodreads-Rezension (nicht bezahlt, nicht zwingend positiv).',
+        "timeline_heading": 'Sanfter Zeitrahmen',
+        "timeline_note": 'Nimm dir 2–3 Wochen, wenn du sie brauchst. Slow Burn ist der Punkt — kein Druck. Wenn du fertig bist, hilft eine ehrliche Amazon-Rezension (und Goodreads) dem nächsten Leser.',
+        "gumroad_cta": 'Filmisch Hörbuch sichern (ARC)',
+        "goodreads_cta": 'Goodreads · Want to Read',
+        "pages_label": 'Seiten',
+        "spice_label": 'Spice',
+        "quotes_heading": 'Was Leser sagen',
         "lang_switch_aria": "ARC-Sprachen",
     },
     "fr": {
@@ -2065,10 +2077,16 @@ ARC_I18N: dict[str, dict[str, str]] = {
         "submit": "Rejoindre l’équipe ARC",
         "sending": "Envoi…",
         "fail": "Échec — réessayez.",
-        "age": "J’ai 18+ et je comprends que c’est une dark romance adulte.",
-        "honest": "Si je termine le livre, je laisserai un avis honnête sur Amazon et/ou Goodreads (non payé, pas obligatoirement positif).",
         "form_offline": "Formulaire ARC temporairement hors ligne. Réessayez plus tard.",
-        "form_hint": "Après envoi : panneau merci avec EPUB + Envoyer vers Kindle + lien avis.",
+        "form_hint": 'Après envoi : panneau merci avec EPUB + Envoyer vers Kindle + liens avis. Répondez à l’e-mail à tout moment si vous avez besoin d’aide.',
+        "commitment": 'J’ai 18+ et, si je termine, je laisserai un avis honnête sur Amazon et/ou Goodreads (non payé, pas obligatoirement positif).',
+        "timeline_heading": 'Délai doux',
+        "timeline_note": 'Prenez 2–3 semaines si besoin. Le slow burn est le point — aucune pression. Quand vous terminez, un avis Amazon honnête (et Goodreads) aide le prochain lecteur.',
+        "gumroad_cta": 'Réclamer l’audiolivre cinématique (ARC)',
+        "goodreads_cta": 'Goodreads · Want to Read',
+        "pages_label": 'Pages',
+        "spice_label": 'Spice',
+        "quotes_heading": 'Ce que disent les lecteurs',
         "lang_switch_aria": "Langues ARC",
     },
     "es": {
@@ -2152,10 +2170,16 @@ ARC_I18N: dict[str, dict[str, str]] = {
         "submit": "Unirme al equipo ARC",
         "sending": "Enviando…",
         "fail": "Error al enviar — inténtalo de nuevo.",
-        "age": "Tengo 18+ y entiendo que es romance oscuro para adultos.",
-        "honest": "Si termino el libro, dejaré una reseña honesta en Amazon y/o Goodreads (no pagada, no tiene que ser positiva).",
         "form_offline": "Formulario ARC temporalmente fuera de línea. Inténtalo más tarde.",
-        "form_hint": "Tras enviar: panel de gracias con EPUB + Enviar a Kindle + enlace de reseña.",
+        "form_hint": 'Tras enviar: panel de gracias con EPUB + Enviar a Kindle + enlaces de reseña. Responde al correo cuando quieras si necesitas ayuda.',
+        "commitment": 'Tengo 18+ y, si termino, dejaré una reseña honesta en Amazon y/o Goodreads (no pagada, no tiene que ser positiva).',
+        "timeline_heading": 'Plazo suave',
+        "timeline_note": 'Tómate 2–3 semanas si las necesitas. El slow burn es el punto — sin presión. Cuando termines, una reseña honesta en Amazon (y Goodreads) ayuda al siguiente lector.',
+        "gumroad_cta": 'Reclamar audiolibro cinematográfico (ARC)',
+        "goodreads_cta": 'Goodreads · Want to Read',
+        "pages_label": 'Páginas',
+        "spice_label": 'Spice',
+        "quotes_heading": 'Lo que dicen los lectores',
         "lang_switch_aria": "Idiomas ARC",
     },
     "it": {
@@ -2239,10 +2263,16 @@ ARC_I18N: dict[str, dict[str, str]] = {
         "submit": "Unisciti al team ARC",
         "sending": "Invio…",
         "fail": "Invio non riuscito — riprova.",
-        "age": "Ho 18+ e capisco che è dark romance per adulti.",
-        "honest": "Se finisco il libro, lascerò una recensione onesta su Amazon e/o Goodreads (non pagata, non obbligatoriamente positiva).",
         "form_offline": "Modulo ARC temporaneamente offline. Riprova più tardi.",
-        "form_hint": "Dopo l’invio: pannello grazie con EPUB + Invia a Kindle + link recensione.",
+        "form_hint": 'Dopo l’invio: pannello grazie con EPUB + Invia a Kindle + link recensione. Rispondi all’email quando vuoi se ti serve aiuto.',
+        "commitment": 'Ho 18+ e, se finisco, lascerò una recensione onesta su Amazon e/o Goodreads (non pagata, non obbligatoriamente positiva).',
+        "timeline_heading": 'Tempistiche soft',
+        "timeline_note": 'Prenditi 2–3 settimane se ti servono. Lo slow burn è il punto — nessuna pressione. Quando finisci, una recensione onesta su Amazon (e Goodreads) aiuta il prossimo lettore.',
+        "gumroad_cta": 'Riscatta l’audiolibro cinematografico (ARC)',
+        "goodreads_cta": 'Goodreads · Want to Read',
+        "pages_label": 'Pagine',
+        "spice_label": 'Spice',
+        "quotes_heading": 'Cosa dicono i lettori',
         "lang_switch_aria": "Lingue ARC",
     },
 }
@@ -2335,6 +2365,76 @@ def _arc_cover(book: int, lang: str) -> str:
     return candidates[-1]
 
 
+# Interior page counts from language-specific KDP 6x9 PDFs (ARC meta only).
+_ARC_PAGES: dict[tuple[int, str], int] = {
+    (1, "en"): 425,
+    (1, "de"): 530,
+    (1, "fr"): 508,
+    (1, "es"): 619,
+    (1, "it"): 495,
+    (2, "en"): 494,
+    (2, "de"): 527,
+    (2, "fr"): 491,
+    (2, "es"): 511,
+    (2, "it"): 491,
+    (3, "en"): 398,
+    (3, "it"): 510,
+    (4, "en"): 383,
+}
+
+# Regional Amazon hosts for ARC thank-you / email review links only.
+# Product CTAs stay on amazon.com/dp/{ASIN}.
+_ARC_REVIEW_HOST: dict[str, str] = {
+    "en": "www.amazon.com",
+    "de": "www.amazon.de",
+    "fr": "www.amazon.fr",
+    "es": "www.amazon.es",
+    "it": "www.amazon.it",
+}
+
+# Spice guide shown on ARC edition chrome (optional; hide when empty).
+_ARC_SPICE: dict[int, str] = {
+    1: "Slow burn · later heat",
+    2: "Slow burn · later heat",
+    3: "Slow burn · Soft Hour heat",
+    4: "Slow burn · Soft Gate heat",
+}
+
+# Gumroad Soft Hour product bases (must match FEEDS / HARBOR_SERIES / marketing_links).
+_ARC_GUMROAD_AUDIO_BASE: dict[tuple[int, str], str] = {
+    (1, "en"): "https://picubiancamaria.gumroad.com/l/harbor-light-book1-en-audio",
+    (1, "de"): "https://picubiancamaria.gumroad.com/l/harbor-light-book1-de-audio",
+    (1, "fr"): "https://picubiancamaria.gumroad.com/l/harbor-light-book1-fr-audio",
+    (1, "es"): "https://picubiancamaria.gumroad.com/l/harbor-light-book1-es-audio",
+    (1, "it"): "https://picubiancamaria.gumroad.com/l/harbor-light-book1-it-audio",
+    (2, "en"): "https://picubiancamaria.gumroad.com/l/harbor-light-book2-en-audio",
+    (2, "de"): "https://picubiancamaria.gumroad.com/l/harbor-light-book2-de-audi",
+    (2, "fr"): "https://picubiancamaria.gumroad.com/l/harbor-light-book2-fr-audio",
+}
+
+# Live 100% ARC offer codes ($0, unlimited). Trust CODE prefix (B1/B2+lang).
+# No codes yet for B2 ES/IT, B3, B4 — leave audiobook_gumroad_url empty.
+_ARC_GUMROAD_OFFER_CODES: dict[tuple[int, str], str] = {
+    (1, "en"): "B1ENARC100",
+    (1, "de"): "B1DEARC100",
+    (1, "fr"): "B1FRARC100",
+    (1, "es"): "B1ESARC100",
+    (1, "it"): "B1ITARC100",
+    (2, "en"): "B2ENARC100",
+    (2, "de"): "B2DEARC100",
+    (2, "fr"): "B2FRARC100",
+}
+
+
+def _arc_audiobook_gumroad_url(book: int, lang: str) -> str:
+    """Build Gumroad ARC checkout URL: product base + /{OFFER_CODE}. Empty if no code."""
+    code = (_ARC_GUMROAD_OFFER_CODES.get((book, lang)) or "").strip()
+    base = (_ARC_GUMROAD_AUDIO_BASE.get((book, lang)) or "").rstrip("/")
+    if not code or not base:
+        return ""
+    return f"{base}/{code}"
+
+
 def _arc_edition(book: int, lang: str) -> dict:
     """Build one HARBOR_ARC row from KDP paths + ASIN map."""
     meta = _ARC_BOOK_META[book]
@@ -2345,6 +2445,7 @@ def _arc_edition(book: int, lang: str) -> dict:
     asin = (_ARC_ASINS.get((book, lang)) or "").strip()
     # Project law: site Amazon CTAs = amazon.com/dp/ASIN (never local TLD primary).
     host = "www.amazon.com"
+    review_host = _ARC_REVIEW_HOST.get(lang, "www.amazon.com")
     # KDP naming: EN has no lang suffix; others use _{lang}
     if lang == "en":
         epub_name_src = f"{stem}.epub"
@@ -2358,12 +2459,15 @@ def _arc_edition(book: int, lang: str) -> dict:
         pdf_pub = f"{slug_base}-{lang}-interior-6x9.pdf"
     kdp_dir = rf"{_KDP_ROOT}\{mist}\{lang}"
     amazon = f"https://{host}/dp/{asin}" if asin else ""
-    review = f"https://{host}/review/create-review?asin={asin}" if asin else ""
+    review = (
+        f"https://{review_host}/review/create-review/?asin={asin}" if asin else ""
+    )
     page = f"{ARC_DIR}/book{book}-{lang}.html"
     sendtokindle = ARC_SENDTOKINDLE.get(lang) or ARC_SENDTOKINDLE["en"]
     loc_title, loc_short = localized_arc_titles(
         book, lang, str(meta["title"]), str(meta["short"])
     )
+    goodreads_url = ""  # filled by _refresh_harbor_arc_goodreads() after GOODREADS
     out: dict = {
         "book": book,
         "lang": lang,
@@ -2391,15 +2495,18 @@ def _arc_edition(book: int, lang: str) -> dict:
         "pdf_path": f"arc-files/{token}/{pdf_pub}",
         "epub_url": f"https://picubiancamaria.com/arc-files/{token}/{epub_pub}",
         "pdf_url": f"https://picubiancamaria.com/arc-files/{token}/{pdf_pub}",
-        "goodreads": (
-            "https://www.goodreads.com/book/show/256646973"
-            if book == 1 and lang == "en"
-            else ""
-        ),
+        "goodreads_url": goodreads_url,
+        "goodreads": goodreads_url,
+        "pages": _ARC_PAGES.get((book, lang)),
+        "spice_level": _ARC_SPICE.get(book, "Slow burn · later heat"),
+        "reader_quotes": [],
+        "audiobook_gumroad_url": _arc_audiobook_gumroad_url(book, lang),
+        "audiobook_gumroad_code": (_ARC_GUMROAD_OFFER_CODES.get((book, lang)) or ""),
         "chapter_guide": chapter_guide_for(book, lang),
         "i18n": dict(ARC_I18N.get(lang) or ARC_I18N["en"]),
     }
     return out
+
 
 
 # All Harbor ARC editions that have (or will have) a KDP EPUB on disk.
@@ -3223,6 +3330,17 @@ GOODREADS = {
         4: "https://www.goodreads.com/book/show/259787168",
     },
 }
+
+def _refresh_harbor_arc_goodreads() -> None:
+    """Wire GOODREADS book URLs onto HARBOR_ARC after GOODREADS is defined."""
+    books = (GOODREADS.get("books") or {}) if isinstance(GOODREADS, dict) else {}
+    for ed in HARBOR_ARC:
+        url = str(books.get(int(ed.get("book") or 0)) or "").strip()
+        ed["goodreads_url"] = url
+        ed["goodreads"] = url
+
+_refresh_harbor_arc_goodreads()
+
 
 # Honest-review ask — Harbor Light romance only (never mix into AI & Tech pages)
 REVIEW_ASK = {

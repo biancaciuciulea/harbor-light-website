@@ -17,6 +17,14 @@ Owner: `ing.biancaciuciulea@yahoo.com` (sau emailul Google activ)
 
 Gata. Nu umple Script properties. Nu edita ID-ul. Nu edita emailul.
 
+### Redeploy după update-uri
+
+Orice schimbare la `ops/arc_google_apps_script.js` cere **redeploy**:
+1. Paste din nou în `Cod.gs` → Save  
+2. **Deploy → Manage deployments → ✏️ Edit → New version → Deploy**
+
+Fără New version, site-ul rămâne pe scriptul vechi.
+
 ---
 
 ## Ce face după deploy
@@ -24,9 +32,32 @@ Gata. Nu umple Script properties. Nu edita ID-ul. Nu edita emailul.
 | Funcție | Status |
 |---------|--------|
 | Rând automat în Google Sheet | ✅ |
-| Email cititor EN/DE/FR/ES/IT (EPUB + Kindle + review) | ✅ |
+| Email cititor Day 0 EN/DE/FR/ES/IT (EPUB + Kindle 3-step + review + Goodreads dacă există + Gumroad dacă există + timeline + reply support) | ✅ |
+| Follow-up Day 6 + Day 14 (`processFollowups_`) | ✅ (necesită trigger) |
 | Email notify owner | ✅ |
 | Thank-you pe pagină (site) | ✅ deja live |
+
+### Coloane Sheet (inclusiv noi)
+
+`timestamp, email, first_name, lang, book_id, book_title, asin, review_url, goodreads_url, audiobook_gumroad_url, epub_url, sendtokindle_url, delivery_format, arc_commitment, utm_*, form_type, subject, sent_d0, sent_d6, sent_d14`
+
+---
+
+## Trigger follow-up (Day 6 + Day 14) — o singură dată
+
+În Apps Script → **Triggers** (ceasul din stânga) → **Add Trigger**:
+
+| Câmp | Valoare |
+|------|---------|
+| Function | `processFollowups_` |
+| Deployment | Head |
+| Event source | Time-driven |
+| Type of time based trigger | Day timer |
+| Time of day | orice oră (ex. 9am–10am) |
+
+Salvează → autorizează dacă cere. Rulează o dată pe zi; marchează `sent_d6` / `sent_d14` ca să nu retrimită.
+
+Test manual: rulează `processFollowups_` din editor (selectează funcția → Run).
 
 ---
 
@@ -43,7 +74,7 @@ Opțional dual Formspree: `ARC_FORM_DUAL_FORMSPREE = True`.
 
 1. https://picubiancamaria.com/arc/book1-en.html  
 2. Trimite cu un email pe care îl controlezi  
-3. Verifică: panel thank-you + email cititor + email owner + rând în Sheet  
+3. Verifică: panel thank-you + email cititor Day 0 + email owner + rând în Sheet  
 
 ---
 
