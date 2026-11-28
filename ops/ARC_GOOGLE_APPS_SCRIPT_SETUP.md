@@ -1,6 +1,6 @@
 # ARC — Google Apps Script (GRATUIT): Sheet + email automat
 
-Cod gata de lipit (nimic de completat): [`ops/arc_google_apps_script.js`](arc_google_apps_script.js)  
+Cod gata de lipit (nimic de completat): [`ops/arc_google_apps_script.js`](arc_google_apps_script.js) (= [`ARC_PASTE_ME.js`](ARC_PASTE_ME.js))  
 Sheet ID deja în script: `14yESfAgMLbEdo2SMbBU_SAizGsKXrxXO1NW-Cxp8bFA`  
 Sheet live: https://docs.google.com/spreadsheets/d/14yESfAgMLbEdo2SMbBU_SAizGsKXrxXO1NW-Cxp8bFA/edit  
 Owner: `ing.biancaciuciulea@yahoo.com` (sau emailul Google activ)
@@ -42,7 +42,7 @@ Fără New version, site-ul rămâne pe scriptul vechi.
 
 ### Coloane Sheet (inclusiv noi)
 
-`timestamp, email, first_name, lang, book_id, book_title, asin, review_url, goodreads_url, audiobook_gumroad_url, epub_url, sendtokindle_url, delivery_format, arc_commitment, utm_*, form_type, subject, sent_d0, sent_d6, sent_d14`
+`timestamp, email, first_name, lang, book_id, book_title, asin, review_url, goodreads_url, audiobook_gumroad_url, epub_url, sendtokindle_url, delivery_format, arc_commitment, utm_*, form_type, subject, sent_d0, sent_d6, sent_d14, mail_note`
 
 ---
 
@@ -83,12 +83,24 @@ Opțional dual Formspree: `ARC_FORM_DUAL_FORMSPREE = True`.
 
 ## Limite gratuite Google + deliverability
 
-Scriptul folosește **`GmailApp.sendEmail`** (nu `MailApp`). From name: `Picu Bianca-Maria`, reply-to: `OWNER_EMAIL`.
+`sendMail_()` încearcă **`GmailApp`** întâi, apoi **`MailApp`** dacă lipsește OAuth Gmail. From name: `Picu Bianca-Maria` (cititor) / `Harbor Light ARC` (owner). Reply-to: `OWNER_EMAIL`.
 
 - Cont consumer: ~100 destinatari/zi — suficient pentru ARC indie.
-- **Yahoo** filtrează des mail-ul transactional din Apps Script (Inbox + Spam goale, dar `sent_d0=yes`). Verifică și **Sent** în Gmail-ul contului Execute-as.
-- După paste: Run → **`testSendEmail`** (trimite un test la `OWNER_EMAIL` + copie pe Gmail-ul activ dacă e diferit).
-- Coloane Sheet: `sent_d0` = `yes` / `false` / gol; `mail_note` = eroare sau „owner notify skipped”.
+- **Yahoo ca destinatar** e OK — mailul pleacă din contul Google **Execute as**. Contul Yahoo `OWNER_EMAIL` nu trebuie să aibă Gmail full; trebuie doar autorizarea pe contul Google care rulează scriptul.
+- **Yahoo** poate filtra mail transactional (Inbox + Spam goale, dar `sent_d0=yes`). Verifică și **Sent** în Gmail-ul contului Execute-as.
+- Coloane Sheet: `sent_d0` = `yes` / `false` / gol; `mail_note` = `via:GmailApp` / `via:MailApp` sau eroare (ambele eșuate) + „owner notify skipped”.
+
+### Obligatoriu după paste / switch Gmail: autorizează OAuth
+
+Workflow-ul e paste-in-editor (nu clasp). `ops/appsscript.json` e doar referință de scopes.
+
+1. Apps Script Editor → selectează **`testSendEmail`** → **Run**
+2. Când Google cere permisiuni: **Review permissions** → alege contul Google Execute-as
+3. Ecran „Google hasn’t verified this app” → **Advanced** → **Go to … (unsafe)** → **Allow**
+4. Trebuie să apară Gmail **și/sau** Mail (Send email) — fără asta Day 0 rămâne `sent_d0=false` și thank-you pe site e blocat (by design)
+5. Execution log: `via:GmailApp` sau `via:MailApp` = OK
+6. Dacă ai lipit codul nou (fallback): **Deploy → Manage deployments → Edit → New version** → Deploy
+7. Reîncearcă formularul ARC pe site
 
 ## Nu cumpăra Formspree Gold pentru asta
 
@@ -143,7 +155,7 @@ timestamp, email, first_name, lang, book_id, book_title, asin,
 review_url, goodreads_url, audiobook_gumroad_url, epub_url,
 sendtokindle_url, delivery_format, arc_commitment,
 utm_source, utm_medium, utm_campaign, utm_content,
-form_type, subject, sent_d0, sent_d6, sent_d14
+form_type, subject, sent_d0, sent_d6, sent_d14, mail_note
 ```
 
 6. Apoi: Extensions → Apps Script → paste din `ops/arc_google_apps_script.js` (cu ID nou) → Deploy New version.

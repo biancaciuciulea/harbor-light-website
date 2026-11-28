@@ -13,10 +13,11 @@
  * Day-0: Sheet row + localized reader email + owner notify
  * Day-6 / Day-14: processFollowups() — add a time-driven trigger (see SETUP.md)
  *
- * Mail: GmailApp.sendEmail (not MailApp). Yahoo often silently drops MailApp /
- * apps-script-noreply paths; GmailApp uses the Execute-as Google mailbox + Sent.
- * Yahoo still may filter cold transactional mail — check Spam + "All Mail".
- * Limits: Gmail ~100 recipients/day (consumer). Test: Run → testSendEmail.
+ * Mail: sendMail_() tries GmailApp first (Execute-as mailbox + Sent), then falls
+ * back to MailApp if Gmail OAuth is missing. Yahoo recipients still need the
+ * Execute-as Google account authorized (Run → testSendEmail → Allow Gmail/Mail).
+ * Yahoo may filter cold transactional mail — check Spam + "All Mail" + Gmail Sent.
+ * Limits: Gmail ~100 / MailApp ~100 recipients/day (consumer). Test: testSendEmail.
  *
  * After any change to this file: Redeploy the Web app (Manage deployments → Edit → New version).
  *
@@ -281,7 +282,7 @@ function doPost(e) {
 
     if (epubUrl) {
       try {
-        sendReaderEmail_({
+        var d0Via = sendReaderEmail_({
           to: email,
           first_name: firstName,
           lang: lang,
@@ -297,6 +298,7 @@ function doPost(e) {
         });
         d0Status = "yes";
         readerSent = true;
+        mailNote = "via:" + d0Via;
       } catch (mailErr) {
         d0Status = "false";
         mailNote = "d0 fail: " + String(mailErr && mailErr.message ? mailErr.message : mailErr);
@@ -489,8 +491,10 @@ function patchSignupRow_(rowNum, fields) {
 }
 
 /**
- * Send via GmailApp (preferred over MailApp for Yahoo deliverability).
- * Throws on failure — callers must catch and record mail_note / sent_d0=false.
+ * Try GmailApp first (better Sent folder + Yahoo deliverability when authorized).
+ * On any Gmail failure (incl. missing gmail.send OAuth), fall back to MailApp.
+ * Returns transport label for mail_note ("GmailApp" or "MailApp").
+ * Throws only if BOTH paths fail — callers record mail_note / sent_d0=false.
  */
 function sendMail_(opts) {
   var to = String(opts.to || "").trim();
@@ -503,14 +507,27 @@ function sendMail_(opts) {
     name: opts.name || "Picu Bianca-Maria",
   };
   if (opts.replyTo) options.replyTo = String(opts.replyTo);
+
+  var gmailErr = "";
   try {
     GmailApp.sendEmail(to, subject, body, options);
+    return "GmailApp";
   } catch (err) {
+    gmailErr = String(err && err.message ? err.message : err);
+    Logger.log("GmailApp.sendEmail failed → " + to + ": " + gmailErr);
+  }
+
+  try {
+    MailApp.sendEmail(to, subject, body, options);
+    return "MailApp";
+  } catch (err2) {
     throw new Error(
-      "GmailApp.sendEmail failed → " +
+      "sendMail_ both failed → " +
         to +
-        ": " +
-        String(err && err.message ? err.message : err)
+        ": GmailApp: " +
+        gmailErr +
+        " | MailApp: " +
+        String(err2 && err2.message ? err2.message : err2)
     );
   }
 }
@@ -564,6 +581,7 @@ function buildReaderBody_(opts, kind) {
   return lines.join("\n");
 }
 
+/** @returns {string} transport used ("GmailApp" | "MailApp") */
 function sendReaderEmail_(opts) {
   var t = EMAIL_I18N[opts.lang] || EMAIL_I18N.en;
   var kind = opts.kind || "d0";
@@ -573,7 +591,7 @@ function sendReaderEmail_(opts) {
       : kind === "d14"
         ? t.subject_d14
         : t.subject_d0;
-  sendMail_({
+  return sendMail_({
     to: opts.to,
     subject: subject,
     body: buildReaderBody_(opts, kind),
@@ -614,7 +632,7 @@ function sendOwnerEmail_(opts) {
     "Site: " + SITE_BASE,
     "Reader email " + readerStatus,
   ].join("\n");
-  sendMail_({
+  return sendMail_({
     to: owner,
     subject:
       "[ARC] " +
@@ -630,8 +648,9 @@ function sendOwnerEmail_(opts) {
 
 /**
  * Manual smoke test — Run from Apps Script editor (select testSendEmail → Run).
- * Sends one short email to OWNER_EMAIL (and Session active user if different).
- * After Run: authorize Gmail if prompted, then check Yahoo Inbox + Spam + Gmail Sent.
+ * Uses the same GmailApp → MailApp fallback as production.
+ * After Run: authorize Gmail/Mail if prompted (Advanced → Go to … → Allow),
+ * then check Yahoo Inbox + Spam + Execute-as Gmail Sent. Logger shows which path worked.
  */
 function testSendEmail() {
   var owner = OWNER_EMAIL;
@@ -645,7 +664,8 @@ function testSendEmail() {
   var body = [
     "Harbor Light ARC — testSendEmail OK",
     "",
-    "If you see this, GmailApp can deliver from this Apps Script project.",
+    "If you see this, sendMail_ can deliver from this Apps Script project",
+    "(GmailApp preferred; MailApp fallback if Gmail OAuth is missing).",
     "Timestamp: " + stamp,
     "Execute-as / active: " + (active || "(unavailable)"),
     "OWNER_EMAIL: " + owner,
@@ -654,25 +674,34 @@ function testSendEmail() {
     "Search Yahoo for: ARC  OR  Harbor  OR  from:gmail.com",
   ].join("\n");
 
-  sendMail_({
+  var viaOwner = sendMail_({
     to: owner,
-    subject: "[ARC test] GmailApp → " + stamp,
+    subject: "[ARC test] sendMail_ → " + stamp,
     body: body,
     name: "Picu Bianca-Maria",
     replyTo: owner,
   });
+  Logger.log("testSendEmail owner via:" + viaOwner + " → " + owner);
 
+  var viaActive = "";
   if (active && !emailsEqual_(active, owner)) {
-    sendMail_({
+    viaActive = sendMail_({
       to: active,
-      subject: "[ARC test] GmailApp (execute-as copy) → " + stamp,
+      subject: "[ARC test] sendMail_ (execute-as copy) → " + stamp,
       body: body + "\n\n(This copy went to the Google Execute-as account.)",
       name: "Harbor Light ARC",
     });
+    Logger.log("testSendEmail execute-as via:" + viaActive + " → " + active);
   }
 
-  Logger.log("testSendEmail sent to " + owner + (active ? " + " + active : ""));
-  return "sent to " + owner + (active && !emailsEqual_(active, owner) ? " and " + active : "");
+  var summary =
+    "sent to " +
+    owner +
+    " via:" +
+    viaOwner +
+    (viaActive ? " and " + active + " via:" + viaActive : "");
+  Logger.log("testSendEmail OK — " + summary);
+  return summary;
 }
 
 /**
