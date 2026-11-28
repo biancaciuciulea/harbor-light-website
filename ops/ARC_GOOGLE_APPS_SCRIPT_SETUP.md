@@ -83,23 +83,23 @@ Opțional dual Formspree: `ARC_FORM_DUAL_FORMSPREE = True`.
 
 ## Limite gratuite Google + deliverability
 
-`sendMail_()` încearcă **`GmailApp`** întâi, apoi **`MailApp`** dacă lipsește OAuth Gmail. From name: `Picu Bianca-Maria` (cititor) / `Harbor Light ARC` (owner). Reply-to: `OWNER_EMAIL`.
+`sendMail_()` folosește **`MailApp`** întâi (obligatoriu pentru login Google pe Yahoo, unde Gmail service e dezactivat), apoi **`GmailApp`** doar dacă MailApp eșuează. From name: `Picu Bianca-Maria` (cititor) / `Harbor Light ARC` (owner). Reply-to: `OWNER_EMAIL`.
 
 - Cont consumer: ~100 destinatari/zi — suficient pentru ARC indie.
-- **Yahoo ca destinatar** e OK — mailul pleacă din contul Google **Execute as**. Contul Yahoo `OWNER_EMAIL` nu trebuie să aibă Gmail full; trebuie doar autorizarea pe contul Google care rulează scriptul.
-- **Yahoo** poate filtra mail transactional (Inbox + Spam goale, dar `sent_d0=yes`). Verifică și **Sent** în Gmail-ul contului Execute-as.
-- Coloane Sheet: `sent_d0` = `yes` / `false` / gol; `mail_note` = `via:GmailApp` / `via:MailApp` sau eroare (ambele eșuate) + „owner notify skipped”.
+- Cont Google pe Yahoo (`OWNER_EMAIL`): **nu ai nevoie de Gmail** — MailApp e suficient. Autorizează Mail la `testSendEmail`.
+- **Yahoo** poate tot filtra mail transactional (Inbox + Spam goale, dar `sent_d0=yes`). Thank-you + EPUB pe site funcționează oricum.
+- Coloane Sheet: `sent_d0` = `yes` / `false` / gol; `mail_note` = `via:MailApp` / `via:GmailApp` sau eroare (ambele eșuate) + „owner notify skipped”.
 
-### Obligatoriu după paste / switch Gmail: autorizează OAuth
+### Obligatoriu după paste: autorizează OAuth + New version
 
 Workflow-ul e paste-in-editor (nu clasp). `ops/appsscript.json` e doar referință de scopes.
 
-1. Apps Script Editor → selectează **`testSendEmail`** → **Run**
-2. Când Google cere permisiuni: **Review permissions** → alege contul Google Execute-as
-3. Ecran „Google hasn’t verified this app” → **Advanced** → **Go to … (unsafe)** → **Allow**
-4. Trebuie să apară Gmail **și/sau** Mail (Send email) — fără asta Day 0 rămâne `sent_d0=false` și thank-you pe site e blocat (by design)
-5. Execution log: `via:GmailApp` sau `via:MailApp` = OK
-6. Dacă ai lipit codul nou (fallback): **Deploy → Manage deployments → Edit → New version** → Deploy
+1. Lipeste din nou `ARC_PASTE_ME.js` → **Save** → **Deploy → Manage deployments → Edit → New version** → Deploy
+2. Apps Script Editor → selectează **`testSendEmail`** → **Run**
+3. Când Google cere permisiuni: **Review permissions** → alege contul Google Execute-as
+4. Ecran „Google hasn’t verified this app” → **Advanced** → **Go to … (unsafe)** → **Allow** (Mail / Send email)
+5. Execution log: `via:MailApp` = OK (sau `via:GmailApp` pe conturi cu Gmail)
+6. Verifică Yahoo Inbox + Spam pentru mesajul de test
 7. Reîncearcă formularul ARC pe site
 
 ## Nu cumpăra Formspree Gold pentru asta
