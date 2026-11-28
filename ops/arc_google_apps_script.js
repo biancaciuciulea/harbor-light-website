@@ -13,10 +13,15 @@
  * Day-0: Sheet row + localized reader email + owner notify
  * Day-6 / Day-14: processFollowups() — add a time-driven trigger (see SETUP.md)
  *
+ * PRODUCT RULE: thank-you / EPUB never depend on email. After a successful Sheet
+ * append, doPost always returns ok:true + epub_url. Day-0/6/14 MailApp is
+ * best-effort (sent_d0=false + mail_note + warn:true on failure). Yahoo often
+ * silently drops Apps Script mail even when MailApp returns success.
+ *
  * Mail: sendMail_() uses MailApp first (required for Yahoo / non-Gmail Google
  * logins where Gmail service is disabled), then GmailApp only if MailApp fails.
- * Authorize Mail via Run → testSendEmail → Allow. Yahoo may still filter cold
- * transactional mail — check Spam + "All Mail". EPUB thank-you on site still works.
+ * Authorize Mail via Run → testSendEmail → Allow. Optional later: Resend /
+ * SendGrid, or a real Gmail Execute-as account for better deliverability.
  * Limits: MailApp ~100 / Gmail ~100 recipients/day (consumer). Test: testSendEmail.
  *
  * After any change to this file: Redeploy the Web app (Manage deployments → Edit → New version).
@@ -64,7 +69,7 @@ var HEADERS = [
 
 var EMAIL_I18N = {
   en: {
-    subject_d0: "Your Harbor Light ARC — download link inside",
+    subject_d0: "[Harbor Light ARC] Your download link inside",
     subject_d6: "Still in the mist? (ARC check-in)",
     subject_d14: "One honest review (if you finished)",
     greeting: "Hi",
@@ -90,7 +95,7 @@ var EMAIL_I18N = {
     sign: "Warmly,\nPicu Bianca-Maria\nhttps://picubiancamaria.com/arc.html",
   },
   de: {
-    subject_d0: "Dein Harbor Light ARC — Download-Link innen",
+    subject_d0: "[Harbor Light ARC] Dein Download-Link innen",
     subject_d6: "Noch im Nebel? (ARC-Check-in)",
     subject_d14: "Eine ehrliche Rezension (wenn du fertig bist)",
     greeting: "Hallo",
@@ -116,7 +121,7 @@ var EMAIL_I18N = {
     sign: "Herzliche Grüße,\nPicu Bianca-Maria\nhttps://picubiancamaria.com/de/arc.html",
   },
   fr: {
-    subject_d0: "Votre ARC Harbor Light — lien de téléchargement",
+    subject_d0: "[Harbor Light ARC] Votre lien de téléchargement",
     subject_d6: "Toujours dans la brume ? (rappel ARC)",
     subject_d14: "Un avis honnête (si vous avez terminé)",
     greeting: "Bonjour",
@@ -142,7 +147,7 @@ var EMAIL_I18N = {
     sign: "Bien à vous,\nPicu Bianca-Maria\nhttps://picubiancamaria.com/fr/arc.html",
   },
   es: {
-    subject_d0: "Tu ARC de Harbor Light — enlace de descarga",
+    subject_d0: "[Harbor Light ARC] Tu enlace de descarga",
     subject_d6: "¿Sigues en la niebla? (chequeo ARC)",
     subject_d14: "Una reseña honesta (si terminaste)",
     greeting: "Hola",
@@ -168,7 +173,7 @@ var EMAIL_I18N = {
     sign: "Un abrazo,\nPicu Bianca-Maria\nhttps://picubiancamaria.com/es/arc.html",
   },
   it: {
-    subject_d0: "Il tuo ARC Harbor Light — link per scaricare",
+    subject_d0: "[Harbor Light ARC] Il tuo link per scaricare",
     subject_d6: "Ancora nella nebbia? (check-in ARC)",
     subject_d14: "Una recensione onesta (se hai finito)",
     greeting: "Ciao",
@@ -348,20 +353,20 @@ function doPost(e) {
       patchSignupRow_(sheetRow, { mail_note: mailNote });
     }
 
-    if (epubUrl && d0Status === "false") {
-      return jsonOut_({
-        ok: false,
-        error: mailNote || "Day 0 email failed",
-        sheet_row: sheetRow,
-        sent_d0: false,
-      });
-    }
-
-    return jsonOut_({
+    // Thank-you / EPUB never depend on mail. Yahoo often drops MailApp silently
+    // (API still returns success → sent_d0=yes); hard fails → sent_d0=false + warn.
+    var out = {
       ok: true,
       sent_d0: readerSent,
       sheet_row: sheetRow,
-    });
+      epub_url: epubUrl || "",
+    };
+    if (epubUrl && d0Status === "false") {
+      out.warn = true;
+      out.mail_note = mailNote || "Day 0 email failed";
+      out.sent_d0 = false;
+    }
+    return jsonOut_(out);
   } catch (err) {
     return jsonOut_({
       ok: false,

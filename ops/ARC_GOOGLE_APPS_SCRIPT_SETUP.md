@@ -77,18 +77,27 @@ Opțional dual Formspree: `ARC_FORM_DUAL_FORMSPREE = True`.
 
 1. https://picubiancamaria.com/arc/book1-en.html  
 2. Trimite cu un email pe care îl controlezi  
-3. Verifică: panel thank-you + email cititor Day 0 + email owner + rând în Sheet (tab **`ARC Signups`**)  
+3. Verifică: panel thank-you + EPUB pe pagină + rând în Sheet (tab **`ARC Signups`**). Email Day 0 = bonus (Yahoo poate dropa silent).  
 
 ---
 
 ## Limite gratuite Google + deliverability
 
-`sendMail_()` folosește **`MailApp`** întâi (obligatoriu pentru login Google pe Yahoo, unde Gmail service e dezactivat), apoi **`GmailApp`** doar dacă MailApp eșuează. From name: `Picu Bianca-Maria` (cititor) / `Harbor Light ARC` (owner). Reply-to: `OWNER_EMAIL`.
+`sendMail_()` folosește **`MailApp`** întâi (obligatoriu pentru login Google pe Yahoo, unde Gmail service e dezactivat), apoi **`GmailApp`** doar dacă MailApp eșuează. From name: `Picu Bianca-Maria` (cititor) / `Harbor Light ARC` (owner). Reply-to: `OWNER_EMAIL`. Subject Day 0: prefix **`[Harbor Light ARC]`** (ușor de căutat).
 
+### Product rule (important)
+
+**Thank-you + EPUB pe pagină NU depind de email.** După append reușit în Sheet, API returnează mereu `ok:true` + `epub_url`. Day 0 / 6 / 14 rămân best-effort via MailApp; la eșec hard: `sent_d0=false` + `mail_note` + `warn:true` — formularul tot arată thank-you.
+
+### Yahoo dropă silent Apps Script mail
+
+Cont Google pe Yahoo + `MailApp`: logul spune OK (`via:MailApp` / `sent_d0=yes`), dar **Inbox + Spam pot rămâne goale**. Yahoo filtrează adesea mail transactional Apps Script fără bounce. Asta **nu** e un fail de deploy.
+
+- Cititorii iau EPUB-ul din panelul thank-you pe site — emailul e bonus.
+- Opțional mai târziu: **Resend / SendGrid**, sau un cont **Gmail real** ca Execute-as (deliverability mai bună decât Yahoo+MailApp).
 - Cont consumer: ~100 destinatari/zi — suficient pentru ARC indie.
-- Cont Google pe Yahoo (`OWNER_EMAIL`): **nu ai nevoie de Gmail** — MailApp e suficient. Autorizează Mail la `testSendEmail`.
-- **Yahoo** poate tot filtra mail transactional (Inbox + Spam goale, dar `sent_d0=yes`). Thank-you + EPUB pe site funcționează oricum.
-- Coloane Sheet: `sent_d0` = `yes` / `false` / gol; `mail_note` = `via:MailApp` / `via:GmailApp` sau eroare (ambele eșuate) + „owner notify skipped”.
+- Autorizează Mail la `testSendEmail` (obligatoriu o dată după paste).
+- Coloane Sheet: `sent_d0` = `yes` / `false` / gol; `mail_note` = `via:MailApp` / `via:GmailApp` sau eroare + „owner notify skipped”.
 
 ### Obligatoriu după paste: autorizează OAuth + New version
 
@@ -98,13 +107,13 @@ Workflow-ul e paste-in-editor (nu clasp). `ops/appsscript.json` e doar referinț
 2. Apps Script Editor → selectează **`testSendEmail`** → **Run**
 3. Când Google cere permisiuni: **Review permissions** → alege contul Google Execute-as
 4. Ecran „Google hasn’t verified this app” → **Advanced** → **Go to … (unsafe)** → **Allow** (Mail / Send email)
-5. Execution log: `via:MailApp` = OK (sau `via:GmailApp` pe conturi cu Gmail)
-6. Verifică Yahoo Inbox + Spam pentru mesajul de test
-7. Reîncearcă formularul ARC pe site
+5. Execution log: `via:MailApp` = API OK (nu garantează inbox Yahoo)
+6. Verifică Yahoo Inbox + Spam — dacă e gol, e filtrul Yahoo, nu scriptul
+7. Reîncearcă formularul ARC pe site → trebuie să vezi thank-you + EPUB indiferent de mail
 
 ## Nu cumpăra Formspree Gold pentru asta
 
-Autoresponse pe Free rămâne blocat. GAS acoperă email-ul cititorului + Sheet fără cost.
+Autoresponse pe Free rămâne blocat. GAS acoperă Sheet + email best-effort; EPUB e pe thank-you.
 
 ---
 
