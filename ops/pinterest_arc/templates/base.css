@@ -59,7 +59,34 @@ html, body {
   z-index: 2;
   display: flex;
   flex-direction: column;
-  padding: 36px var(--safe-x) 0;
+  /* Keep flowing content above absolute CTA (≥140px) + filter strip */
+  padding: 36px var(--safe-x) calc(var(--cta-bottom) + var(--cta-h) + 40px);
+}
+
+.pin-content--kindle {
+  /* Extra breathing room so hook never collides with CTA/footer */
+  padding-bottom: calc(var(--cta-bottom) + var(--cta-h) + 48px);
+}
+
+/* Cover thumb + hook/title row above CTA (dialogue / moodboard / trope) */
+.pin-bottom-row {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.cover-thumb {
+  width: 180px;
+  flex-shrink: 0;
+}
+
+.title-hook {
+  margin-top: 12px;
+  flex: 1;
+  min-width: 0;
 }
 
 .brand {
@@ -207,21 +234,22 @@ html, body {
 }
 
 .mood-grid {
-  margin-top: 28px;
+  margin-top: 24px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px;
   width: 100%;
   max-width: 900px;
-  flex: 1;
-  max-height: 780px;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 720px;
 }
 
 .mood-tile {
   border-radius: 6px;
   overflow: hidden;
   position: relative;
-  min-height: 340px;
+  min-height: 280px;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
 }
 
@@ -240,15 +268,18 @@ html, body {
 }
 
 .mockup-stage {
-  margin-top: 24px;
+  margin-top: 20px;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  flex: 1;
+  align-items: center;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 900px;
 }
 
 .mockup-stage .cover-wrap {
-  width: 520px;
+  width: 480px;
+  max-height: 100%;
   transform: perspective(1200px) rotateY(-6deg);
 }
 

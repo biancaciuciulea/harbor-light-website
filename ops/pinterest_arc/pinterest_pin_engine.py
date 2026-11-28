@@ -398,6 +398,29 @@ def _make_job(
     )
 
 
+def _mood_atmosphere_uris(primary_bg_id: int) -> list[str]:
+    """Four different backgrounds from assets/backgrounds for moodboard cells."""
+    n = len(BG_FILES)
+    if n < 4:
+        raise RuntimeError(f"Need ≥4 backgrounds for moodboard; found {n}")
+    indices = [(primary_bg_id + offset) % n for offset in (0, 1, 2, 3)]
+    # Ensure uniqueness even if BG_FILES were ever shorter than expected
+    seen: set[int] = set()
+    unique: list[int] = []
+    for idx in indices:
+        if idx not in seen:
+            seen.add(idx)
+            unique.append(idx)
+    cursor = 0
+    while len(unique) < 4:
+        cand = cursor % n
+        cursor += 1
+        if cand not in seen:
+            seen.add(cand)
+            unique.append(cand)
+    return [file_uri(BG_DIR / BG_FILES[i]) for i in unique[:4]]
+
+
 def render_html(job: PinJob, lang_pack: dict[str, Any], out_html: Path) -> Path:
     fmt = job.format
     pack = lang_pack["formats"][fmt]
@@ -411,7 +434,7 @@ def render_html(job: PinJob, lang_pack: dict[str, Any], out_html: Path) -> Path:
         "brand": str(lang_pack.get("brand") or "Picu Bianca-Maria"),
         "filter_line": str(lang_pack.get("filter_line") or ""),
         "bg_url": file_uri(bg_path),
-        "cta": str(pack.get("cta") or "Free ARC →"),
+        "cta": str(pack.get("cta") or "FREE EBOOK (ARC) →"),
         "eyebrow": str(pack.get("eyebrow") or "Harbor Light"),
         "hook": job.hook,
         "title": str(pack.get("title") or job.hook),
@@ -422,20 +445,18 @@ def render_html(job: PinJob, lang_pack: dict[str, Any], out_html: Path) -> Path:
         "cover_url": "",
     }
 
-    # Covers
-    book = job.book or 1
+    # Covers — moodboard/trope thumbs stay Book 1 intact 2:3 (never square-cropped in grid)
+    if fmt in ("aesthetic_moodboard", "trope_map"):
+        book = 1
+    else:
+        book = job.book or 1
     cover = resolve_cover(book, job.lang)
     ctx["cover_url"] = file_uri(cover)
 
     # Trope chips
     tropes_html_ready = list(pack.get("tropes") or [])
-    # Mood tiles: bg + covers
-    tiles = [
-        file_uri(bg_path),
-        file_uri(resolve_cover(1, job.lang)),
-        file_uri(resolve_cover(2, job.lang)),
-        file_uri(resolve_cover(min(3, 4), job.lang)),
-    ]
+    # Mood tiles: 4 distinct atmospheric backgrounds (never square-cropped covers)
+    tiles = _mood_atmosphere_uris(job.bg_id)
     covers = [file_uri(resolve_cover(b, job.lang)) for b in (1, 2, 3, 4)]
 
     html = template
