@@ -59,7 +59,7 @@
         "hooks": [
           "Rain. Steel. Soft hours.",
           "Night docks. Quiet vows.",
-          "Dark empire. Soft burn."
+          "Dark empire. Slow burn."
         ],
         "seo_title": "Dark Romance Aesthetic — Harbor Light Free ARC",
         "seo_desc": "Moody dark mafia romance vibes from Harbor Light. Free ARC for honest reviewers. Slow burn. 18+.",
@@ -94,7 +94,7 @@
         "hooks": [
           "He draws the contract",
           "Shared walls. No escape.",
-          "HEA that still costs"
+          "An HEA that comes at a price"
         ],
         "book_cycle": [
           1,
@@ -114,7 +114,7 @@
         "hooks": [
           "Four books. One empire.",
           "Start here. Finish burned.",
-          "Dark mafia. Soft burn. HEA."
+          "Dark mafia. Slow burn. HEA."
         ],
         "seo_title": "Harbor Light Books 1–4 — Free Dark Mafia ARC Series",
         "seo_desc": "Binge Harbor Light Books 1–4: dark mafia romance, slow burn, dual POV. Free ARC team for honest reviewers. 18+.",
@@ -128,7 +128,7 @@
     "formats": {
       "trope_map": {
         "eyebrow": "Dark Mafia Romance",
-        "title": "Tropes, die Hitze verdienen",
+        "title": "Slow Burn, der sich die Hitze verdient",
         "tropes": [
           "Arrangierte Ehe",
           "Forced Proximity",
@@ -137,9 +137,9 @@
         ],
         "cta": "GRATIS E-BOOK (ARC) →",
         "hooks": [
-          "Komplette 4-Bücher-Serie · Kostenlos starten",
-          "Vier Bücher. Ein Imperium. Kostenlos starten.",
-          "Vollständige Serie · Gratis E-Book ARC"
+          "Bücher 1–2 jetzt verfügbar · Kostenlos starten",
+          "Bücher 1–2 · Kostenlos starten.",
+          "Bücher 1–2 · Gratis E-Book ARC"
         ],
         "seo_title": "Dark Mafia Slow Burn ARC — Harbor Light kostenlos",
         "seo_desc": "Fordere eine gratis ARC von Harbor Light an: Dark Mafia Romance, arrangierte Ehe, Forced Proximity, Dual POV. Nur ehrliche Reviews. 18+.",
@@ -151,7 +151,7 @@
         "hooks": [
           "Regen. Stahl. Sanfte Stunden.",
           "Nacht am Dock. Stille Gelübde.",
-          "Dunkles Imperium. Soft Burn."
+          "Dunkles Imperium. Slow Burn."
         ],
         "seo_title": "Dark Romance Ästhetik — Harbor Light Gratis-ARC",
         "seo_desc": "Dunkle Mafia-Romance-Stimmung von Harbor Light. Gratis ARC für ehrliche Rezensenten. Slow Burn. 18+.",
@@ -161,13 +161,13 @@
         "eyebrow": "Dual POV",
         "attribution": "— Harbor Light",
         "quotes": [
-          "Er zieht den Vertrag. Sie zählt jedes Schloss.",
+          "Er setzt den Vertrag auf. Sie zählt jedes Schloss.",
           "Bleib nah. Mach es nicht leicht.",
           "Zuerst Vertrauen. Dann die Hitze."
         ],
         "cta": "GRATIS E-BOOK (ARC) →",
         "hooks": [
-          "Ihr Dunkel. Sein Stahl.",
+          "Ihre Dunkelheit. Sein Stahl.",
           "Kein Entkommen. Geteilte Wände.",
           "Ein Gelübde unter Druck."
         ],
@@ -179,38 +179,36 @@
         "eyebrow": "Harbor Light · Gratis ARC",
         "pov_labels": [
           "Dual POV",
-          "Seine POV",
-          "Ihre POV"
+          "Sein POV",
+          "Ihr POV"
         ],
         "cta": "GRATIS E-BOOK (ARC) →",
         "hooks": [
-          "Er zieht den Vertrag",
+          "Er setzt den Vertrag auf",
           "Geteilte Wände. Kein Entkommen.",
-          "HEA, das noch kostet"
+          "Ein HEA, das seinen Preis hat"
         ],
         "book_cycle": [
           1,
-          2,
-          3,
-          4
+          2
         ],
         "seo_title": "Harbor Light Kindle ARC — Dark Mafia Slow Burn",
         "seo_desc": "Gratis E-Book-ARC von Harbor Light Dark Mafia Romance. Dual POV. Slow Burn. Ehrliche Reviews willkommen. 18+.",
         "alt": "Cover-Mockup-Pin für Harbor Light Dark-Mafia-Romance-ARC"
       },
       "binge_series": {
-        "eyebrow": "Komplette Serie",
-        "title": "Harbor Light binge lesen",
-        "subtitle": "Bücher 1–4",
+        "eyebrow": "Bücher 1–2",
+        "title": "Harbor Light am Stück lesen",
+        "subtitle": "Bücher 1–2",
         "cta": "GRATIS E-BOOK (ARC) →",
         "hooks": [
-          "Vier Bücher. Ein Imperium.",
-          "Hier starten. Durchbrennen.",
-          "Dark Mafia. Soft Burn. HEA."
+          "Bücher 1–2 jetzt verfügbar · Kostenlos starten",
+          "Hier starten. Durchsuchten.",
+          "Dark Mafia. Slow Burn. HEA."
         ],
-        "seo_title": "Harbor Light Bücher 1–4 — Gratis Dark-Mafia-ARC",
-        "seo_desc": "Binge Harbor Light 1–4: Dark Mafia Romance, Slow Burn, Dual POV. Gratis ARC-Team für ehrliche Reviews. 18+.",
-        "alt": "Serien-Pin mit Harbor Light Bücher 1–4 Covers für gratis ARC"
+        "seo_title": "Harbor Light Bücher 1–2 — Gratis Dark-Mafia-ARC",
+        "seo_desc": "Harbor Light Bücher 1–2 am Stück lesen: Dark Mafia Romance, Slow Burn, Dual POV. Gratis ARC-Team für ehrliche Reviews. 18+.",
+        "alt": "Serien-Pin mit Harbor Light Bücher 1–2 DE-Covers für gratis ARC"
       }
     }
   },
@@ -220,7 +218,7 @@
     "formats": {
       "trope_map": {
         "eyebrow": "Dark Mafia Romance",
-        "title": "Des tropes qui méritent la chaleur",
+        "title": "Des tropes qui font monter la tension",
         "tropes": [
           "Mariage arrangé",
           "Proximité forcée",
@@ -229,9 +227,9 @@
         ],
         "cta": "EBOOK GRATUIT (ARC) →",
         "hooks": [
-          "Série complète · 4 livres · Commencer gratuit",
-          "Quatre livres. Un empire. Commencer gratuit.",
-          "Série intégrale · Ebook ARC gratuit"
+          "Livres 1–2 disponibles · Commencer gratuit",
+          "Livres 1–2 · Commencer gratuit.",
+          "Livres 1–2 · Ebook ARC gratuit"
         ],
         "seo_title": "ARC Dark Mafia Slow Burn — Harbor Light gratuit",
         "seo_desc": "Demandez une ARC gratuite de Harbor Light : dark mafia romance, mariage arrangé, proximité forcée, dual POV. Avis honnêtes seulement. 18+.",
@@ -243,7 +241,7 @@
         "hooks": [
           "Pluie. Acier. Heures douces.",
           "Quais de nuit. Vœux discrets.",
-          "Empire sombre. Soft burn."
+          "Empire sombre. Slow burn."
         ],
         "seo_title": "Esthétique dark romance — ARC Harbor Light",
         "seo_desc": "Ambiance dark mafia romance Harbor Light. ARC gratuite pour avis honnêtes. Slow burn. 18+.",
@@ -253,7 +251,7 @@
         "eyebrow": "Dual POV",
         "attribution": "— Harbor Light",
         "quotes": [
-          "Il trace le contrat. Elle compte chaque serrure.",
+          "Il rédige le contrat. Elle compte chaque serrure.",
           "Reste près. Ne rends pas ça facile.",
           "La confiance d'abord. Puis la chaleur."
         ],
@@ -271,38 +269,36 @@
         "eyebrow": "Harbor Light · ARC gratuite",
         "pov_labels": [
           "Dual POV",
-          "Son POV",
-          "Son POV"
+          "POV DE LUI",
+          "POV D'ELLE"
         ],
         "cta": "EBOOK GRATUIT (ARC) →",
         "hooks": [
-          "Il trace le contrat",
+          "Il rédige le contrat",
           "Murs partagés. Pas d'issue.",
-          "HEA qui coûte encore"
+          "Un HEA qui a un prix"
         ],
         "book_cycle": [
           1,
-          2,
-          3,
-          4
+          2
         ],
         "seo_title": "ARC Kindle Harbor Light — Dark Mafia Slow Burn",
         "seo_desc": "ARC ebook gratuite Harbor Light dark mafia romance. Dual POV. Slow burn. Avis honnêtes bienvenus. 18+.",
         "alt": "Mockup couverture pin ARC Harbor Light dark mafia"
       },
       "binge_series": {
-        "eyebrow": "Série complète",
+        "eyebrow": "Livres 1–2",
         "title": "Dévorer Harbor Light",
-        "subtitle": "Livres 1–4",
+        "subtitle": "Livres 1–2",
         "cta": "EBOOK GRATUIT (ARC) →",
         "hooks": [
-          "Quatre livres. Un empire.",
-          "Commence ici. Finis brûlé.",
-          "Dark mafia. Soft burn. HEA."
+          "Livres 1–2 disponibles",
+          "Commence ici. Laisse-toi consumer.",
+          "Dark mafia. Slow burn. HEA."
         ],
-        "seo_title": "Harbor Light 1–4 — ARC dark mafia gratuite",
-        "seo_desc": "Binge Harbor Light 1–4 : dark mafia romance, slow burn, dual POV. Équipe ARC gratuite pour avis honnêtes. 18+.",
-        "alt": "Pin série Harbor Light livres 1–4 pour ARC gratuite"
+        "seo_title": "Harbor Light 1–2 — ARC dark mafia gratuite",
+        "seo_desc": "Binge Harbor Light 1–2 : dark mafia romance, slow burn, dual POV. Équipe ARC gratuite pour avis honnêtes. 18+.",
+        "alt": "Pin série Harbor Light livres 1–2 pour ARC gratuite"
       }
     }
   },
@@ -312,7 +308,7 @@
     "formats": {
       "trope_map": {
         "eyebrow": "Dark Mafia Romance",
-        "title": "Tropos que merecen el calor",
+        "title": "Slow burn que se gana el calor",
         "tropes": [
           "Matrimonio concertado",
           "Proximidad forzada",
@@ -321,9 +317,9 @@
         ],
         "cta": "EBOOK GRATIS (ARC) →",
         "hooks": [
-          "Serie completa de 4 libros · Empieza gratis",
-          "Cuatro libros. Un imperio. Empieza gratis.",
-          "Serie completa · Ebook ARC gratis"
+          "Libros 1–2 disponibles · Empieza gratis",
+          "Libros 1–2 · Empieza gratis.",
+          "Libros 1–2 · Ebook ARC gratis"
         ],
         "seo_title": "ARC Dark Mafia Slow Burn — Harbor Light gratis",
         "seo_desc": "Solicita una ARC gratis de Harbor Light: dark mafia romance, matrimonio concertado, proximidad forzada, dual POV. Solo reseñas honestas. 18+.",
@@ -334,8 +330,8 @@
         "cta": "EBOOK GRATIS (ARC) →",
         "hooks": [
           "Lluvia. Acero. Horas suaves.",
-          "Muelles de noche. Votos quietos.",
-          "Imperio oscuro. Soft burn."
+          "Muelles de noche. Votos en silencio.",
+          "Imperio oscuro. Slow burn."
         ],
         "seo_title": "Estética dark romance — ARC Harbor Light",
         "seo_desc": "Ambiente dark mafia romance de Harbor Light. ARC gratis para reseñadores honestos. Slow burn. 18+.",
@@ -345,7 +341,7 @@
         "eyebrow": "Dual POV",
         "attribution": "— Harbor Light",
         "quotes": [
-          "Él traza el contrato. Ella cuenta cada cerradura.",
+          "Él redacta el contrato. Ella cuenta cada cerradura.",
           "Quédate cerca. No lo pongas fácil.",
           "Primero la confianza. Luego el calor."
         ],
@@ -363,38 +359,36 @@
         "eyebrow": "Harbor Light · ARC gratis",
         "pov_labels": [
           "Dual POV",
-          "Su POV",
-          "Su POV"
+          "POV DE ÉL",
+          "POV DE ELLA"
         ],
         "cta": "EBOOK GRATIS (ARC) →",
         "hooks": [
-          "Él traza el contrato",
+          "Él redacta el contrato",
           "Paredes compartidas. Sin escape.",
-          "HEA que aún cuesta"
+          "Un HEA que tiene su precio"
         ],
         "book_cycle": [
           1,
-          2,
-          3,
-          4
+          2
         ],
         "seo_title": "ARC Kindle Harbor Light — Dark Mafia Slow Burn",
         "seo_desc": "ARC ebook gratis de Harbor Light dark mafia romance. Dual POV. Slow burn. Reseñas honestas bienvenidas. 18+.",
         "alt": "Mockup de portada pin ARC Harbor Light dark mafia"
       },
       "binge_series": {
-        "eyebrow": "Serie completa",
+        "eyebrow": "Libros 1–2",
         "title": "Devora Harbor Light",
-        "subtitle": "Libros 1–4",
+        "subtitle": "Libros 1–2",
         "cta": "EBOOK GRATIS (ARC) →",
         "hooks": [
-          "Cuatro libros. Un imperio.",
+          "Libros 1–2 disponibles",
           "Empieza aquí. Termina ardiendo.",
-          "Dark mafia. Soft burn. HEA."
+          "Dark mafia. Slow burn. HEA."
         ],
-        "seo_title": "Harbor Light 1–4 — ARC dark mafia gratis",
-        "seo_desc": "Binge Harbor Light 1–4: dark mafia romance, slow burn, dual POV. Equipo ARC gratis para reseñas honestas. 18+.",
-        "alt": "Pin de serie Harbor Light libros 1–4 para ARC gratis"
+        "seo_title": "Harbor Light 1–2 — ARC dark mafia gratis",
+        "seo_desc": "Binge Harbor Light 1–2: dark mafia romance, slow burn, dual POV. Equipo ARC gratis para reseñas honestas. 18+.",
+        "alt": "Pin de serie Harbor Light libros 1–2 para ARC gratis"
       }
     }
   },
@@ -404,7 +398,7 @@
     "formats": {
       "trope_map": {
         "eyebrow": "Dark Mafia Romance",
-        "title": "Tropi che meritano il calore",
+        "title": "Trope che accendono la tensione",
         "tropes": [
           "Matrimonio combinato",
           "Forced proximity",
@@ -413,9 +407,9 @@
         ],
         "cta": "EBOOK GRATIS (ARC) →",
         "hooks": [
-          "Serie completa di 4 libri · Inizia gratis",
-          "Quattro libri. Un impero. Inizia gratis.",
-          "Serie completa · Ebook ARC gratis"
+          "Libri 1–3 disponibili · Inizia gratis",
+          "Libri 1–3 · Inizia gratis.",
+          "Libri 1–3 · Ebook ARC gratis"
         ],
         "seo_title": "ARC Dark Mafia Slow Burn — Harbor Light gratis",
         "seo_desc": "Richiedi un'ARC gratis di Harbor Light: dark mafia romance, matrimonio combinato, forced proximity, dual POV. Solo recensioni oneste. 18+.",
@@ -425,9 +419,9 @@
         "eyebrow": "Atmosfera Harbor Light",
         "cta": "EBOOK GRATIS (ARC) →",
         "hooks": [
-          "Pioggia. Acciaio. Ore soft.",
-          "Banchine di notte. Voti quieti.",
-          "Impero oscuro. Soft burn."
+          "Pioggia. Acciaio. Ore silenziose.",
+          "Banchine di notte. Voti silenziosi.",
+          "Impero oscuro. Slow burn."
         ],
         "seo_title": "Estetica dark romance — ARC Harbor Light",
         "seo_desc": "Atmosfera dark mafia romance di Harbor Light. ARC gratis per recensori onesti. Slow burn. 18+.",
@@ -437,7 +431,7 @@
         "eyebrow": "Dual POV",
         "attribution": "— Harbor Light",
         "quotes": [
-          "Lui traccia il contratto. Lei conta ogni serratura.",
+          "Lui stila il contratto. Lei conta ogni serratura.",
           "Resta vicino. Non renderlo facile.",
           "Prima la fiducia. Poi il calore."
         ],
@@ -455,38 +449,37 @@
         "eyebrow": "Harbor Light · ARC gratis",
         "pov_labels": [
           "Dual POV",
-          "Il suo POV",
-          "Il suo POV"
+          "POV DI LUI",
+          "POV DI LEI"
         ],
         "cta": "EBOOK GRATIS (ARC) →",
         "hooks": [
-          "Lui traccia il contratto",
+          "Lui stila il contratto",
           "Muri condivisi. Nessuna fuga.",
-          "HEA che costa ancora"
+          "Un HEA che ha un prezzo"
         ],
         "book_cycle": [
           1,
           2,
-          3,
-          4
+          3
         ],
         "seo_title": "ARC Kindle Harbor Light — Dark Mafia Slow Burn",
         "seo_desc": "ARC ebook gratis di Harbor Light dark mafia romance. Dual POV. Slow burn. Recensioni oneste benvenute. 18+.",
         "alt": "Mockup copertina pin ARC Harbor Light dark mafia"
       },
       "binge_series": {
-        "eyebrow": "Serie completa",
+        "eyebrow": "Libri 1–3",
         "title": "Divora Harbor Light",
-        "subtitle": "Libri 1–4",
+        "subtitle": "Libri 1–3",
         "cta": "EBOOK GRATIS (ARC) →",
         "hooks": [
-          "Quattro libri. Un impero.",
-          "Inizia qui. Finisci bruciato.",
-          "Dark mafia. Soft burn. HEA."
+          "Libri 1–3 disponibili",
+          "Inizia qui. Lasciati travolgere.",
+          "Dark mafia. Slow burn. HEA."
         ],
-        "seo_title": "Harbor Light 1–4 — ARC dark mafia gratis",
-        "seo_desc": "Binge Harbor Light 1–4: dark mafia romance, slow burn, dual POV. Team ARC gratis per recensioni oneste. 18+.",
-        "alt": "Pin serie Harbor Light libri 1–4 per ARC gratis"
+        "seo_title": "Harbor Light 1–3 — ARC dark mafia gratis",
+        "seo_desc": "Binge Harbor Light 1–3: dark mafia romance, slow burn, dual POV. Team ARC gratis per recensioni oneste. 18+.",
+        "alt": "Pin serie Harbor Light libri 1–3 per ARC gratis"
       }
     }
   }

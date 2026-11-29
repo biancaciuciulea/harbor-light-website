@@ -16,7 +16,7 @@
       <div class="eyebrow">{{ eyebrow }}</div>
       <h1 class="title">{{ title }}</h1>
       <div class="subtitle">{{ subtitle }}</div>
-      <div class="series-row">
+      <div class="series-row {{ series_row_class }}">
         {% for cover in covers %}
         <div class="cover-wrap"><img src="{{ cover }}" alt="" /></div>
         {% endfor %}

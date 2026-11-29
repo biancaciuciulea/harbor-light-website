@@ -866,7 +866,7 @@ HARBOR_SERIES: list[dict] = [
             {
                 "lang": "de",
                 "label": "Deutsch",
-                "cover": "assets/harbor/book2-en.jpg",
+                "cover": "assets/harbor/book2-de.jpg",
                 "amazon": "https://www.amazon.com/dp/B0HNWB2DGG",
                 "gumroad": "https://picubiancamaria.gumroad.com/l/harbor-light-book2-de-audi",
                 "spotify": "https://open.spotify.com/show/2mhnaGo2iWut5kmFhDYszd",
@@ -874,7 +874,7 @@ HARBOR_SERIES: list[dict] = [
             {
                 "lang": "fr",
                 "label": "Français",
-                "cover": "assets/harbor/book2-en.jpg",
+                "cover": "assets/harbor/book2-fr.jpg",
                 "amazon": "https://www.amazon.com/dp/B0HNWH6NXD",
                 "gumroad": "https://picubiancamaria.gumroad.com/l/harbor-light-book2-fr-audio",
                 "spotify": "https://open.spotify.com/show/49x4syrw0dxoV1bBMesjNS",
@@ -882,7 +882,7 @@ HARBOR_SERIES: list[dict] = [
             {
                 "lang": "es",
                 "label": "Español",
-                "cover": "assets/harbor/book2-en.jpg",
+                "cover": "assets/harbor/book2-es.jpg",
                 "amazon": "https://www.amazon.com/dp/B0HPBNJ84Z",
                 "gumroad": "",
                 "spotify": "",
@@ -890,7 +890,7 @@ HARBOR_SERIES: list[dict] = [
             {
                 "lang": "it",
                 "label": "Italiano",
-                "cover": "assets/harbor/book2-en.jpg",
+                "cover": "assets/harbor/book2-it.jpg",
                 "amazon": "https://www.amazon.com/dp/B0HPD6LYMP",
                 "gumroad": "",
                 "spotify": "",

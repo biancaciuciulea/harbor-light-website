@@ -320,6 +320,27 @@ html, body {
 .series-row .cover-wrap:nth-child(3) { transform: translateY(8px) rotate(1deg); }
 .series-row .cover-wrap:nth-child(4) { transform: translateY(28px) rotate(3deg); }
 
+/* DE/ES/FR binge: Books 1–2 only — larger dual-cover layout */
+.series-row.covers-2 {
+  gap: 36px;
+}
+.series-row.covers-2 .cover-wrap {
+  width: 320px;
+}
+.series-row.covers-2 .cover-wrap:nth-child(1) { transform: translateY(18px) rotate(-4deg); }
+.series-row.covers-2 .cover-wrap:nth-child(2) { transform: translateY(18px) rotate(4deg); }
+
+/* IT binge: Books 1–3 — mid-size triple-cover layout */
+.series-row.covers-3 {
+  gap: 24px;
+}
+.series-row.covers-3 .cover-wrap {
+  width: 240px;
+}
+.series-row.covers-3 .cover-wrap:nth-child(1) { transform: translateY(22px) rotate(-3deg); }
+.series-row.covers-3 .cover-wrap:nth-child(2) { transform: translateY(6px) rotate(0deg); }
+.series-row.covers-3 .cover-wrap:nth-child(3) { transform: translateY(22px) rotate(3deg); }
+
 .subtitle {
   margin-top: 10px;
   font-size: 22px;

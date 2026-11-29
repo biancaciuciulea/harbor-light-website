@@ -123,14 +123,40 @@ def assert_no_jargon(i18n: dict[str, Any]) -> None:
         raise SystemExit(f"Jargon ban hit in pins_i18n.json: {hits}")
 
 
+# Languages that must never fall back to EN covers (localized assets required).
+_STRICT_COVER_LANGS = frozenset({"de", "es", "fr", "it"})
+# Pin cover books per language from live ARC/Kindle editions + native assets.
+# EN=1–4; DE/ES/FR=1–2; IT=1–3 (Book3 Soft Hour IT live).
+_PIN_COVER_BOOKS: dict[str, tuple[int, ...]] = {
+    "de": (1, 2),
+    "es": (1, 2),
+    "fr": (1, 2),
+    "it": (1, 2, 3),
+}
+
+
+def pin_cover_books(lang: str) -> tuple[int, ...]:
+    """Books whose covers may appear on pins for this language."""
+    return _PIN_COVER_BOOKS.get(lang, (1, 2, 3, 4))
+
+
 def resolve_cover(book: int, lang: str) -> Path:
-    """Resolve cover from assets/harbor, then refs, with EN fallback."""
+    """Resolve cover from assets/harbor, then refs.
+
+    For DE/ES/FR/IT: only native covers (no EN fallback) — Soft Marks / Soft Gate
+    EN art must never appear on localized pins.
+    """
     candidates = [
         HARBOR_ASSETS / f"book{book}-{lang}.jpg",
-        HARBOR_ASSETS / f"book{book}-en.jpg",
         REFS / f"book{book}-{lang}.jpg",
-        REFS / f"book{book}-en.jpg",
     ]
+    if lang not in _STRICT_COVER_LANGS:
+        candidates.extend(
+            [
+                HARBOR_ASSETS / f"book{book}-en.jpg",
+                REFS / f"book{book}-en.jpg",
+            ]
+        )
     for path in candidates:
         if path.exists():
             return path
@@ -145,7 +171,9 @@ def edition_exists(cfg: Any | None, book: int, lang: str) -> bool:
         if int(entry.get("book") or 0) != book:
             continue
         for ed in entry.get("editions") or []:
-            if str(ed.get("lang") or "").lower() == lang:
+            ed_lang = str(ed.get("lang") or "").lower()
+            # Book 2 DE feed slug is de-b2; treat as DE for ARC/cover availability.
+            if ed_lang == lang or (lang == "de" and ed_lang in ("de", "de-b2")):
                 return True
     return False
 
@@ -240,7 +268,7 @@ def build_matrix(
                     fmt=fmt,
                     bg_id=FORMAT_BG_PREF.get(fmt, [0])[0] % len(BG_FILES),
                     hook_id=0,
-                    book=_default_book(fmt, 0),
+                    book=_default_book(fmt, 0, lang),
                     boards=boards,
                     lang_pack=lang_pack,
                 )
@@ -293,7 +321,7 @@ def build_matrix(
             seen.add(key)
             bg_use[bg_id] += 1
             hook_use[fmt][hook_id] += 1
-            book = _default_book(fmt, idx)
+            book = _default_book(fmt, idx, lang)
             jobs.append(
                 _make_job(
                     i18n=i18n,
@@ -324,7 +352,7 @@ def build_matrix(
                     fmt=fmt,
                     bg_id=bg_id,
                     hook_id=hook_id % len(hooks),
-                    book=_default_book(fmt, idx),
+                    book=_default_book(fmt, idx, lang),
                     boards=boards,
                     lang_pack=lang_pack,
                 )
@@ -333,13 +361,14 @@ def build_matrix(
     return jobs
 
 
-def _default_book(fmt: str, idx: int) -> int | None:
+def _default_book(fmt: str, idx: int, lang: str = "en") -> int | None:
+    available = pin_cover_books(lang)
     if fmt == "kindle_mockup_pov":
-        return (idx % 4) + 1
+        return available[idx % len(available)]
     if fmt in ("dialogue_quote", "aesthetic_moodboard", "trope_map"):
-        return 1 + (idx % 2)
+        return available[idx % len(available)]
     if fmt == "binge_series":
-        return 1
+        return available[0]
     return None
 
 
@@ -369,9 +398,17 @@ def _make_job(
     if fmt == "kindle_mockup_pov":
         labels = list(pack.get("pov_labels") or ["Dual POV"])
         pov_label = labels[hook_id % len(labels)]
-        cycle = list(pack.get("book_cycle") or [1, 2, 3, 4])
-        if book is None:
+        available = list(pin_cover_books(lang))
+        cycle = [b for b in (pack.get("book_cycle") or available) if b in available]
+        if not cycle:
+            cycle = available
+        if book is None or book not in available:
             book = cycle[hook_id % len(cycle)]
+
+    # Clamp any format to covers that exist for this language (no Book 4 EN on DE).
+    available_books = pin_cover_books(lang)
+    if book is not None and book not in available_books:
+        book = available_books[hook_id % len(available_books)]
 
     seo_title = str(pack.get("seo_title") or hook)
     # Vary title slightly with hook for uniqueness in CSV
@@ -443,13 +480,15 @@ def render_html(job: PinJob, lang_pack: dict[str, Any], out_html: Path) -> Path:
         "quote": job.quote or job.hook,
         "pov_label": job.pov_label or "Dual POV",
         "cover_url": "",
+        "series_row_class": "covers-4",
     }
 
-    # Covers — moodboard/trope thumbs stay Book 1 intact 2:3 (never square-cropped in grid)
+    available = pin_cover_books(job.lang)
+    # Covers — moodboard/trope thumbs stay first available book intact 2:3
     if fmt in ("aesthetic_moodboard", "trope_map"):
-        book = 1
+        book = available[0]
     else:
-        book = job.book or 1
+        book = job.book if job.book in available else available[0]
     cover = resolve_cover(book, job.lang)
     ctx["cover_url"] = file_uri(cover)
 
@@ -457,7 +496,9 @@ def render_html(job: PinJob, lang_pack: dict[str, Any], out_html: Path) -> Path:
     tropes_html_ready = list(pack.get("tropes") or [])
     # Mood tiles: 4 distinct atmospheric backgrounds (never square-cropped covers)
     tiles = _mood_atmosphere_uris(job.bg_id)
-    covers = [file_uri(resolve_cover(b, job.lang)) for b in (1, 2, 3, 4)]
+    # Binge / series row: DE shows Books 1–2 DE covers only (not 4 EN).
+    covers = [file_uri(resolve_cover(b, job.lang)) for b in available]
+    ctx["series_row_class"] = f"covers-{len(covers)}"
 
     html = template
     # Simple mustache-ish replace for scalars
