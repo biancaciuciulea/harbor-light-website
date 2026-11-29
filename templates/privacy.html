@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — {{ site.author }}</title>
+  <meta name="description" content="Privacy policy for picubiancamaria.com and the owner's personal Pinterest API tool. What data is collected, how it is stored, and how to contact the author.">
+  <link rel="canonical" href="{{ site.base_url }}/{{ privacy_path }}">
+  <meta property="og:title" content="Privacy Policy — {{ site.author }}">
+  <meta property="og:description" content="How picubiancamaria.com and the personal Pinterest publishing tool handle data.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site.base_url }}/{{ privacy_path }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="robots" content="index,follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ base_path }}assets/site.css">
+  {% include "_analytics.html" %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ base_path }}index.html">
+        <span class="brand-mark">{{ site.author }}</span>
+        <span class="brand-sub">Privacy</span>
+      </a>
+      {% include "_nav_hub.html" %}
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero hero-home">
+      <div class="hero-copy">
+        <p class="eyebrow">Legal · Personal site</p>
+        <h1>Privacy Policy</h1>
+        <p class="lede">Short and honest. This covers {{ site.custom_domain }} and the owner's personal Pinterest API tool used to post about Harbor Light.</p>
+      </div>
+    </section>
+
+    <section class="shop" aria-labelledby="who-heading">
+      <h2 id="who-heading">Who this is</h2>
+      <p class="section-note">
+        This site is run by <strong>{{ site.author }}</strong> (independent author).
+        Official hub: <a href="{{ site.base_url }}/">{{ site.custom_domain }}</a>.
+      </p>
+      <p class="section-note">Last updated: {{ year }}-11-29.</p>
+    </section>
+
+    <section class="shop" aria-labelledby="site-heading">
+      <h2 id="site-heading">This website</h2>
+      <ul class="facts-list">
+        <li>You can browse books, music, and ARC pages without creating an account on this site.</li>
+        <li>If you submit a form (chapter alerts or ARC signup), your email and the message fields you send are processed by Formspree and/or the site owner's Google Apps Script so the owner can reply and deliver ARC materials.</li>
+        <li>Optional analytics (Google Tag Manager / GA4) may record standard visit metrics such as pages viewed and approximate location. No advertising profile is sold from this site.</li>
+        <li>Purchases go through third parties (Amazon, Gumroad, Spotify, DistroKid). Their privacy policies apply to those checkouts.</li>
+      </ul>
+    </section>
+
+    <section class="shop" aria-labelledby="pin-heading">
+      <h2 id="pin-heading">Personal Pinterest API tool</h2>
+      <p class="section-note">
+        The owner uses a private, local script to publish pins about Harbor Light via the Pinterest API.
+        This is not a public multi-user product.
+      </p>
+      <ul class="facts-list">
+        <li><strong>What is stored:</strong> Pinterest OAuth access and refresh tokens for the owner's own Pinterest account, kept in a local <code>.env</code> file on the owner's computer.</li>
+        <li><strong>What is not done:</strong> tokens are not uploaded to this website, not shared with other users, and not sold.</li>
+        <li><strong>Purpose:</strong> authenticate the owner so the script can create pins on boards the owner controls.</li>
+        <li>End users of Pinterest interact with Pinterest under Pinterest's own terms and privacy policy.</li>
+      </ul>
+    </section>
+
+    <section class="shop" aria-labelledby="sell-heading">
+      <h2 id="sell-heading">No selling of personal data</h2>
+      <p class="section-note">
+        Personal data collected for this site or the Pinterest tool is not sold.
+        It is used only to run the author site, fulfill ARC/newsletter requests, and let the owner post to their own Pinterest account.
+      </p>
+    </section>
+
+    <section class="shop" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <p class="section-note">
+        Privacy questions: use the ARC / contact form on
+        <a href="{{ base_path }}{{ arc_path | default('arc.html') }}">the ARC page</a>
+        or the chapter-alerts form on this site (Formspree).
+        You can also message through
+        <a href="https://picubiancamaria.gumroad.com/" rel="noopener" target="_blank">Gumroad</a>
+        after a purchase.
+      </p>
+      <p class="section-note">
+        Site owner: {{ site.author }} ·
+        <a href="{{ site.base_url }}/">{{ site.custom_domain }}</a> ·
+        <a href="{{ base_path }}{{ about_path }}">About</a>
+      </p>
+    </section>
+  </main>
+
+  {% include "_footer_hub.html" %}
+</body>
+</html>

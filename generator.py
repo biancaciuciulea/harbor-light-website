@@ -1462,6 +1462,7 @@ def hub_template_ctx(**extra: Any) -> dict[str, Any]:
         ),
         "about_path": config.ABOUT_PATH,
         "faq_path": config.FAQ_PATH,
+        "privacy_path": getattr(config, "PRIVACY_PATH", "privacy.html"),
         "arc_path": getattr(config, "ARC_PATH", "arc.html"),
         "sample_path_en": getattr(config, "HARBOR_SAMPLE_PATH", "harbor-light-sample-chapter-1.html"),
         "glossary_path": getattr(config, "HARBOR_GLOSSARY_PATH", "harbor-light-glossary.html"),
@@ -3094,6 +3095,7 @@ def render_all(shows: list[dict[str, Any]]) -> None:
     harbor_path = config.HARBOR_SERIES_PATH
     about_path = config.ABOUT_PATH
     faq_path = config.FAQ_PATH
+    privacy_path = getattr(config, "PRIVACY_PATH", "privacy.html")
     arc_path = getattr(config, "ARC_PATH", "arc.html")
     book_count = sum(len(v) for v in config.TECH_BOOKS.values())
     hub_paths = hub_template_ctx()
@@ -3166,6 +3168,17 @@ def render_all(shows: list[dict[str, Any]]) -> None:
             base_path="./",
             faq_items=config.FAQ_ITEMS,
             faq_jsonld=faq_jsonld(config.SITE, config.FAQ_ITEMS),
+            **hub_paths,
+        ),
+        encoding="utf-8",
+    )
+
+    privacy_tpl = env.get_template("privacy.html")
+    (OUT / privacy_path).write_text(
+        privacy_tpl.render(
+            site=config.SITE,
+            year=year,
+            base_path="./",
             **hub_paths,
         ),
         encoding="utf-8",
@@ -3750,6 +3763,7 @@ def render_all(shows: list[dict[str, Any]]) -> None:
         f"{config.SITE['base_url']}/",
         f"{config.SITE['base_url']}/{about_path}",
         f"{config.SITE['base_url']}/{faq_path}",
+        f"{config.SITE['base_url']}/{privacy_path}",
         f"{config.SITE['base_url']}/{tech_path}",
         f"{config.SITE['base_url']}/{music_path}",
         f"{config.SITE['base_url']}/{harbor_path}",

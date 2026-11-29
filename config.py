@@ -1743,6 +1743,8 @@ CONTENT_WARNINGS_PATH = "content-warnings.html"
 TROPE_HUB_PATH = "slow-burn-dark-mafia-romance.html"
 ABOUT_PATH = "about.html"
 FAQ_PATH = "faq.html"
+# Distinct privacy URL for Pinterest / developer app forms (must not equal site homepage)
+PRIVACY_PATH = "privacy.html"
 # Advanced Reader Copy hubs — EN + DE/FR/ES/IT (never RO). Edition deep links: arc/bookN-lang.html
 ARC_PATH = "arc.html"
 ARC_DIR = "arc"

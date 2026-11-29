@@ -19,6 +19,7 @@
       {% endif %}
       · <a href="{{ base_path }}{{ about_path }}">{{ n.footer_about | default('About') }}</a>
       · <a href="{{ base_path }}{{ faq_path }}">{{ n.footer_faq | default('FAQ') }}</a>
+      · <a href="{{ base_path }}{{ privacy_path | default('privacy.html') }}">{{ n.footer_privacy | default('Privacy') }}</a>
     </p>
     <p class="fine footer-ext">
       {{ n.footer_soft_hour | default('Soft Hour:') }}
