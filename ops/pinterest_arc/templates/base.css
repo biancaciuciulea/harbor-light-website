@@ -90,26 +90,28 @@ html, body {
 }
 
 .brand {
-  font-size: 15px;
+  font-size: 25px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold);
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+  opacity: 1;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
 }
 
 .eyebrow {
   margin-top: 18px;
-  font-size: 20px;
+  font-size: 29px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--steel);
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+  color: #B8D4EE;
+  opacity: 1;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
 }
 
 .title {
-  margin-top: 14px;
+  margin-top: 20px;
   font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   font-size: clamp(var(--title-min), 5.2vw, var(--title-max));
   font-weight: 700;
@@ -154,10 +156,13 @@ html, body {
   left: var(--safe-x);
   right: var(--safe-x);
   bottom: 52px;
-  font-size: 16px;
-  line-height: 1.35;
-  color: rgba(244, 239, 230, 0.72);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #E2E8F0;
+  opacity: 1;
   text-align: center;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
 }
 
 /* Cover 2:3 with soft shadow + spine light */
