@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Service — {{ site.author }}</title>
+  <meta name="description" content="Terms of Service for picubiancamaria.com — site use, purchases via third parties, content ownership, and contact.">
+  <link rel="canonical" href="{{ site.base_url }}/{{ terms_path }}">
+  <meta property="og:title" content="Terms of Service — {{ site.author }}">
+  <meta property="og:description" content="Short Terms of Service for picubiancamaria.com and related author products.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site.base_url }}/{{ terms_path }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="robots" content="index,follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ base_path }}assets/site.css">
+  {% include "_analytics.html" %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ base_path }}index.html">
+        <span class="brand-mark">{{ site.author }}</span>
+        <span class="brand-sub">Terms</span>
+      </a>
+      {% include "_nav_hub.html" %}
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero hero-home">
+      <div class="hero-copy">
+        <p class="eyebrow">Legal · Personal site</p>
+        <h1>Terms of Service</h1>
+        <p class="lede">Short rules for using {{ site.custom_domain }} and related author products. Distinct from the <a href="{{ base_path }}{{ privacy_path | default('privacy.html') }}">Privacy Policy</a>.</p>
+      </div>
+    </section>
+
+    <section class="shop" aria-labelledby="who-heading">
+      <h2 id="who-heading">Who this is</h2>
+      <p class="section-note">
+        This site is run by <strong>{{ site.author }}</strong> (independent author).
+        Official hub: <a href="{{ site.base_url }}/">{{ site.custom_domain }}</a>.
+      </p>
+      <p class="section-note">Last updated: {{ year }}-11-30.</p>
+    </section>
+
+    <section class="shop" aria-labelledby="use-heading">
+      <h2 id="use-heading">Using this site</h2>
+      <ul class="facts-list">
+        <li>You may browse books, music, ARC pages, and related content for personal, non-commercial use.</li>
+        <li>Do not scrape, mirror, or redistribute site content (including sample chapters, blurbs, and covers) without written permission.</li>
+        <li>Forms (chapter alerts, ARC signup) must be used honestly. Fake or abusive submissions may be discarded.</li>
+        <li>This site is for adults (18+). Harbor Light is dark romance with mature themes.</li>
+      </ul>
+    </section>
+
+    <section class="shop" aria-labelledby="buy-heading">
+      <h2 id="buy-heading">Purchases and third parties</h2>
+      <ul class="facts-list">
+        <li>Kindle, audiobook, Gumroad, Spotify, and DistroKid purchases are handled by those platforms. Their terms and refund policies apply.</li>
+        <li>Links to Amazon, Gumroad, Spotify, and similar services are provided for convenience. The site owner is not responsible for third-party outages or policy changes.</li>
+        <li>Free Spotify samples and ARC materials remain the author's intellectual property.</li>
+      </ul>
+    </section>
+
+    <section class="shop" aria-labelledby="ip-heading">
+      <h2 id="ip-heading">Content and intellectual property</h2>
+      <ul class="facts-list">
+        <li>All original text, branding, cover art licensed for this site, and Soft Hour / Harbor Light materials on this domain are owned by {{ site.author }} unless otherwise noted.</li>
+        <li>Trademarks of Amazon, Spotify, Gumroad, TikTok, Pinterest, and DistroKid belong to their respective owners.</li>
+      </ul>
+    </section>
+
+    <section class="shop" aria-labelledby="disclaimer-heading">
+      <h2 id="disclaimer-heading">Disclaimer</h2>
+      <p class="section-note">
+        The site is provided as-is for informational and promotional purposes.
+        Fiction content is entertainment; it is not advice. To the fullest extent permitted by law,
+        the owner is not liable for indirect or consequential damages arising from use of this site.
+      </p>
+    </section>
+
+    <section class="shop" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <p class="section-note">
+        Questions about these terms: use the ARC / contact form on
+        <a href="{{ base_path }}{{ arc_path | default('arc.html') }}">the ARC page</a>
+        or the chapter-alerts form on this site (Formspree).
+        You can also message through
+        <a href="https://picubiancamaria.gumroad.com/" rel="noopener" target="_blank">Gumroad</a>
+        after a purchase.
+      </p>
+      <p class="section-note">
+        Related:
+        <a href="{{ base_path }}{{ privacy_path | default('privacy.html') }}">Privacy Policy</a>
+        · Site owner: {{ site.author }} ·
+        <a href="{{ site.base_url }}/">{{ site.custom_domain }}</a> ·
+        <a href="{{ base_path }}{{ about_path }}">About</a>
+      </p>
+    </section>
+  </main>
+
+  {% include "_footer_hub.html" %}
+</body>
+</html>
