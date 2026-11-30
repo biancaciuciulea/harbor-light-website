@@ -27,6 +27,9 @@ import config
 ROOT = Path(__file__).resolve().parent
 TEMPLATES = ROOT / "templates"
 ASSETS_SRC = ROOT / "assets"
+# Root-level verification / ownership proofs (TikTok URL prefix, etc.)
+# Copied into docs/ after each wipe so generator rebuilds do not drop them.
+STATIC_ROOT_SRC = ROOT / "static_root"
 ARC_DELIVERY_SRC = ROOT / "arc_delivery"
 OUT = ROOT / config.OUTPUT_DIR
 
@@ -3077,6 +3080,11 @@ def render_all(shows: list[dict[str, Any]]) -> None:
         shutil.copytree(ASSETS_SRC, assets_out)
     else:
         assets_out.mkdir()
+    # TikTok / platform ownership proof files (must stay at site root)
+    if STATIC_ROOT_SRC.is_dir():
+        for src in STATIC_ROOT_SRC.iterdir():
+            if src.is_file():
+                shutil.copy2(src, OUT / src.name)
     arc_editions = publish_harbor_arc()
 
     env = Environment(

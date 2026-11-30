@@ -58,8 +58,11 @@ Two methods only:
 2. Choose **URL prefix**.
 3. Enter a prefix such as `https://picubiancamaria.com/` (must end with `/` per TikTok’s definition: `https://` + host + path + `/`).
 4. Download the provided **signature file** (`file_name` + `.txt`).
-5. Put that file in this repo under `docs/` at the path TikTok specifies (Pages serves `docs/` as site root), e.g. if the file is `tiktokXXXX.txt`, place it at `docs/tiktokXXXX.txt` so it is live at `https://picubiancamaria.com/tiktokXXXX.txt`.
-6. Commit + push so GitHub Pages deploys it.
+5. Put that file in **both**:
+   - `static_root/tiktokXXXX.txt` (source of truth — `generator.py` copies this into `docs/` after every wipe)
+   - `docs/tiktokXXXX.txt` (live Pages root path)
+   so it is served at `https://picubiancamaria.com/tiktokXXXX.txt`.
+6. Commit + push so GitHub Pages deploys it (CI runs `generator.py`, which would drop a docs-only file).
 7. Click verify again in TikTok.
 
 Do **not** commit secrets from `META_TOKENS_NOTEPAD`. The TikTok signature file is a public ownership proof only.
