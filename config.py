@@ -911,16 +911,19 @@ HARBOR_SERIES: list[dict] = [
             "Soft Hour clinic as empire battleground",
             "Established bond · visible cost",
             "Mercy priced in blood and paperwork",
-            "Kindle EN + IT live (paperback IT live)",
+            "EN Cinematic Soft Hour on Gumroad (24 chapters); Kindle EN + IT live (paperback IT live). Spotify Soft Hour not live yet.",
         ],
-        "after": "After Book 3: finish on Kindle with Book 4 (Soft Gate / Holding squeeze · HEA that still costs).",
+        "after": (
+            "After Book 3: Gumroad Soft Hour EN (24 chapters) + Kindle EN/IT, then finish on Kindle with Book 4 "
+            "(Soft Gate / Holding squeeze · HEA that still costs)."
+        ),
         "editions": [
             {
                 "lang": "en",
                 "label": "English",
                 "cover": "assets/harbor/book3-en.jpg",
                 "amazon": "https://www.amazon.com/dp/B0HHSR3JK4",
-                "gumroad": "",
+                "gumroad": "https://picubiancamaria.gumroad.com/l/harbor-light-book3-en-audio",
                 "spotify": "",
             },
             {
@@ -989,7 +992,7 @@ HARBOR_READING_ORDER: list[dict] = [
         "book": 3,
         "label": "Then — Book 3",
         "short_title": "Soft Hour",
-        "formats": "Kindle EN",
+        "formats": "Gumroad Soft Hour EN · Kindle EN/IT",
         "note": "Soft Hour clinic under empire. Established bond.",
     },
     {
@@ -1013,7 +1016,7 @@ LANG_LANDINGS: list[dict[str, str]] = [
             "(Trailer + Ch 1–2) → full cinematic on Gumroad → novel on Kindle."
         ),
         "path_line": "Free Soft Hour samples below — Trailer + Chapter 1 + Chapter 2. Press play.",
-        "series_note": "Books 1–2 Soft Hour are live in English. Books 3–4 continue on Kindle — full reading order on the series page.",
+        "series_note": "Books 1–3 Soft Hour are live in English on Gumroad (Books 1–2 also on Spotify). Book 4 continues on Kindle — full reading order on the series page.",
         "cta_series": "Full series matrix",
         "cta_amazon_series": "Amazon · Harbor Light series",
         "cta_sample": "Play Soft Hour sample",
@@ -1209,11 +1212,13 @@ FAQ_ITEMS: list[dict] = [
             "Cinematic Soft Hour audiobooks (audio-only, SFX + score) are sold on Gumroad — not as an ebook. "
             "Book 1: 24 chapters in EN/DE/FR/ES/IT. Book 2 Soft Marks: 23 chapters EN + DE + FR live "
             "(ES/IT Kindle only until Soft Hour products go live). "
+            "Book 3 Soft Hour: 24 chapters EN live (Spotify sample not live yet). "
             "Buy the edition you want, then listen offline."
         ),
         "links": [
             {"label": "Book 1 EN Gumroad", "href": "https://picubiancamaria.gumroad.com/l/harbor-light-book1-en-audio"},
             {"label": "Book 2 EN Gumroad", "href": "https://picubiancamaria.gumroad.com/l/harbor-light-book2-en-audio"},
+            {"label": "Book 3 EN Gumroad", "href": "https://picubiancamaria.gumroad.com/l/harbor-light-book3-en-audio"},
             {"label": "Book 2 DE Gumroad", "href": "https://picubiancamaria.gumroad.com/l/harbor-light-book2-de-audi"},
             {"label": "Book 2 FR Gumroad", "href": "https://picubiancamaria.gumroad.com/l/harbor-light-book2-fr-audio"},
             {"label": "Book 1 DE Gumroad", "href": "https://picubiancamaria.gumroad.com/l/harbor-light-book1-de-audio"},
@@ -1478,8 +1483,8 @@ FAQ_ITEMS: list[dict] = [
         "answer": (
             "Read/listen in order: "
             "Book 1 Bound by Blood and Harbor Light (Spotify free sample → Gumroad cinematic Soft Hour 24 chapters → Kindle) → "
-            "Book 2 Bound by Soft Marks and Harbor Light (Gumroad Soft Hour EN/DE + Kindle) → "
-            "Book 3 Bound by Soft Hour and Harbor Light (Kindle EN) → "
+            "Book 2 Bound by Soft Marks and Harbor Light (Gumroad Soft Hour EN/DE/FR + Kindle) → "
+            "Book 3 Bound by Soft Hour and Harbor Light (Gumroad Soft Hour EN → Kindle EN/IT) → "
             "Book 4 Bound by Soft Gate and Harbor Light (Kindle EN). "
             "After Book 1 audio, continue the novel arc on Kindle. "
             "Series hub: https://picubiancamaria.com/harbor-light.html."
@@ -1488,6 +1493,7 @@ FAQ_ITEMS: list[dict] = [
             {"label": "Harbor Light series", "href": "./harbor-light.html"},
             {"label": "Book 1 EN Kindle", "href": "https://www.amazon.com/dp/B0HDHRDVDS"},
             {"label": "Book 1 EN Gumroad", "href": "https://picubiancamaria.gumroad.com/l/harbor-light-book1-en-audio"},
+            {"label": "Book 3 EN Gumroad", "href": "https://picubiancamaria.gumroad.com/l/harbor-light-book3-en-audio"},
         ],
     },
     {
@@ -1670,7 +1676,7 @@ HARBOR_SERIES_FACTS: list[str] = [
     "Official hub: https://picubiancamaria.com/harbor-light.html",
     "Audiobook guide: https://picubiancamaria.com/harbor-light-audiobook-guide.html",
     "Mafia romance audiobooks guide: https://picubiancamaria.com/mafia-romance-audiobooks.html",
-    "Reading order: Book 1 (Spotify/Gumroad/Kindle) → Book 2 (Gumroad Soft Hour EN/DE + Kindle) → Book 3 Kindle → Book 4 Kindle.",
+    "Reading order: Book 1 (Spotify/Gumroad/Kindle) → Book 2 (Gumroad Soft Hour EN/DE/FR + Kindle) → Book 3 (Gumroad Soft Hour EN + Kindle) → Book 4 Kindle.",
     "Format claim: Cinematic Soft Hour (SFX + score) — not flat TTS.",
     "Romanian free funnel: YouTube Edge Alina (Books 1–2, two parts each) on 9D Pulse Prose "
     "(@9DMusicPulse_Prose) — not Cinematic Soft Hour EN.",
