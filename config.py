@@ -2420,10 +2420,11 @@ _ARC_GUMROAD_AUDIO_BASE: dict[tuple[int, str], str] = {
     (2, "en"): "https://picubiancamaria.gumroad.com/l/harbor-light-book2-en-audio",
     (2, "de"): "https://picubiancamaria.gumroad.com/l/harbor-light-book2-de-audi",
     (2, "fr"): "https://picubiancamaria.gumroad.com/l/harbor-light-book2-fr-audio",
+    (3, "en"): "https://picubiancamaria.gumroad.com/l/harbor-light-book3-en-audio",
 }
 
-# Live 100% ARC offer codes ($0, unlimited). Trust CODE prefix (B1/B2+lang).
-# No codes yet for B2 ES/IT, B3, B4 — leave audiobook_gumroad_url empty.
+# Live 100% ARC offer codes ($0, unlimited). Trust CODE prefix (B1/B2/B3+lang).
+# No codes yet for B2 ES/IT, B3 DE/FR/ES/IT, B4 — leave audiobook_gumroad_url empty.
 _ARC_GUMROAD_OFFER_CODES: dict[tuple[int, str], str] = {
     (1, "en"): "B1ENARC100",
     (1, "de"): "B1DEARC100",
@@ -2433,6 +2434,7 @@ _ARC_GUMROAD_OFFER_CODES: dict[tuple[int, str], str] = {
     (2, "en"): "B2ENARC100",
     (2, "de"): "B2DEARC100",
     (2, "fr"): "B2FRARC100",
+    (3, "en"): "B3ENARC100",
 }
 
 
