@@ -1,5 +1,5 @@
 {
-  "built_utc": "2026-12-02T09:52:32.380988+00:00",
+  "built_utc": "2026-12-02T10:09:31.292634+00:00",
   "shows": [
     {
       "lang": "en",
@@ -54,6 +54,13 @@
       "lang": "fr-b2",
       "title": "Lumi\u00e8re du Port \u2014 Marques douces (Audio Drama)",
       "episodes": 3,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "lang": "en-b3",
+      "title": "Harbor Light, Book 3 \u2014 Audio Drama",
+      "episodes": 4,
       "ok": true,
       "error": ""
     }

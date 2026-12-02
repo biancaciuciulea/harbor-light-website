@@ -167,6 +167,8 @@ SITE = {
         "https://open.spotify.com/episode/0mf2juJixTqzgvJBz83yKJ",
         "https://open.spotify.com/episode/2soIA5P2tTu70jjEaCRVen",
         "https://open.spotify.com/show/6ln2Tihtb4wiF0Bf9jOKLe",
+        "https://open.spotify.com/episode/2EBrvoSHhamvQoS0ZbfAxw",
+        "https://open.spotify.com/episode/1nfXr5InNHcpz8YD2gDl63",
         "https://music.apple.com/us/artist/picu-bianca/1892529251",
         "https://itunes.apple.com/us/artist/picu-bianca/1892529251",
         "https://music.apple.com/us/playlist/picu-bianca-maria/pl.u-38oWZp3IZgj3amg",
@@ -485,6 +487,37 @@ FEEDS: list[dict[str, str]] = [
             {
                 "title": 'Chapitre 2: "Pier Seven"',
                 "spotify_url": "https://open.spotify.com/episode/61O80ufMIIvsVcAWyjAnNS",
+                "episode_number": 2,
+                "episode_type": "full",
+            },
+        ],
+    },
+    {
+        # Distinct lang slug so Book 3 EN does not overwrite Book 1/2 EN landings / episode pages
+        "lang": "en-b3",
+        "label": "English · Soft Hour (Book 3)",
+        "book": 3,
+        "rss": "https://anchor.fm/s/11ae48840/podcast/rss",
+        # Trailer as temporary show CTA until open.spotify.com/show URL exists
+        "spotify_show_url": "https://open.spotify.com/episode/2EBrvoSHhamvQoS0ZbfAxw",
+        "gumroad_url": "https://picubiancamaria.gumroad.com/l/harbor-light-book3-en-audio",
+        "amazon_url": "https://www.amazon.com/dp/B0HHSR3JK4",
+        "extra_episodes": [
+            {
+                "title": 'Trailer: "The Lane Bend"',
+                "spotify_url": "https://open.spotify.com/episode/2EBrvoSHhamvQoS0ZbfAxw",
+                "episode_type": "trailer",
+            },
+            {
+                "title": 'Chapter 1: "The Lane Bend"',
+                "spotify_url": "https://open.spotify.com/episode/1nfXr5InNHcpz8YD2gDl63",
+                "episode_number": 1,
+                "episode_type": "full",
+            },
+            {
+                # Creators app.link only — no open.spotify.com/episode equivalent yet
+                "title": 'Chapter 2: "Clinic Smoke"',
+                "spotify_url": "https://spotifycreators-web.app.link/e/E3X9Uc5sx8b",
                 "episode_number": 2,
                 "episode_type": "full",
             },
@@ -911,10 +944,10 @@ HARBOR_SERIES: list[dict] = [
             "Soft Hour clinic as empire battleground",
             "Established bond · visible cost",
             "Mercy priced in blood and paperwork",
-            "EN Cinematic Soft Hour on Gumroad (24 chapters); Kindle EN + IT live (paperback IT live). Spotify Soft Hour not live yet.",
+            "EN Cinematic Soft Hour on Gumroad (24 chapters); Kindle EN + IT live (paperback IT live). Spotify Soft Hour sample live (trailer + Ch1–Ch2).",
         ],
         "after": (
-            "After Book 3: Gumroad Soft Hour EN (24 chapters) + Kindle EN/IT, then finish on Kindle with Book 4 "
+            "After Book 3: Spotify sample → Gumroad Soft Hour EN (24 chapters) + Kindle EN/IT, then finish on Kindle with Book 4 "
             "(Soft Gate / Holding squeeze · HEA that still costs)."
         ),
         "editions": [
@@ -924,7 +957,8 @@ HARBOR_SERIES: list[dict] = [
                 "cover": "assets/harbor/book3-en.jpg",
                 "amazon": "https://www.amazon.com/dp/B0HHSR3JK4",
                 "gumroad": "https://picubiancamaria.gumroad.com/l/harbor-light-book3-en-audio",
-                "spotify": "",
+                # Temporary trailer CTA until open.spotify.com/show URL exists
+                "spotify": "https://open.spotify.com/episode/2EBrvoSHhamvQoS0ZbfAxw",
             },
             {
                 "lang": "it",
@@ -992,7 +1026,7 @@ HARBOR_READING_ORDER: list[dict] = [
         "book": 3,
         "label": "Then — Book 3",
         "short_title": "Soft Hour",
-        "formats": "Gumroad Soft Hour EN · Kindle EN/IT",
+        "formats": "Spotify sample · Gumroad Soft Hour EN · Kindle EN/IT",
         "note": "Soft Hour clinic under empire. Established bond.",
     },
     {
@@ -1166,9 +1200,10 @@ FAQ_ITEMS: list[dict] = [
         "question": "Where can I listen to Harbor Light for free?",
         "answer": (
             "Free trailer and chapter episodes are on Spotify (podcast) where live — "
-            "Book 1 EN/DE/FR/ES/IT shows, plus Book 2 Soft Marks EN "
+            "Book 1 EN/DE/FR/ES/IT shows, Book 2 Soft Marks EN "
             "(https://open.spotify.com/show/6ln2Tihtb4wiF0Bf9jOKLe) and DE "
-            "(https://open.spotify.com/show/2mhnaGo2iWut5kmFhDYszd). "
+            "(https://open.spotify.com/show/2mhnaGo2iWut5kmFhDYszd), plus Book 3 Soft Hour EN "
+            "trailer (https://open.spotify.com/episode/2EBrvoSHhamvQoS0ZbfAxw) and Chapter 1. "
             "Romanian listeners also have free full-book Edge Alina YouTube uploads "
             "(Books 1–2, each split into Part 1 + Part 2) on the 9D Pulse Prose channel — "
             "that is discovery audio, not the Cinematic Soft Hour (SFX + score) Gumroad pack. "
@@ -1180,6 +1215,8 @@ FAQ_ITEMS: list[dict] = [
             {"label": "Book 2 Soft Marks Spotify DE", "href": "https://open.spotify.com/show/2mhnaGo2iWut5kmFhDYszd"},
             {"label": "Book 2 Soft Marks trailer EN", "href": "https://open.spotify.com/episode/3WbguG6PWhMZiDqxhPAEVz"},
             {"label": "Book 2 Soft Marks trailer DE", "href": "https://open.spotify.com/episode/1ewoTXTyWFDssYbBSliFVk"},
+            {"label": "Book 3 Soft Hour trailer EN", "href": "https://open.spotify.com/episode/2EBrvoSHhamvQoS0ZbfAxw"},
+            {"label": "Book 3 Soft Hour Chapter 1 EN", "href": "https://open.spotify.com/episode/1nfXr5InNHcpz8YD2gDl63"},
             {"label": "English Soft Hour landing", "href": "./en.html"},
             {"label": "Deutsch", "href": "./de.html"},
             {"label": "Français", "href": "./fr.html"},
@@ -1212,13 +1249,14 @@ FAQ_ITEMS: list[dict] = [
             "Cinematic Soft Hour audiobooks (audio-only, SFX + score) are sold on Gumroad — not as an ebook. "
             "Book 1: 24 chapters in EN/DE/FR/ES/IT. Book 2 Soft Marks: 23 chapters EN + DE + FR live "
             "(ES/IT Kindle only until Soft Hour products go live). "
-            "Book 3 Soft Hour: 24 chapters EN live (Spotify sample not live yet). "
+            "Book 3 Soft Hour: 24 chapters EN live on Gumroad; Spotify sample live (trailer + Ch1–Ch2). "
             "Buy the edition you want, then listen offline."
         ),
         "links": [
             {"label": "Book 1 EN Gumroad", "href": "https://picubiancamaria.gumroad.com/l/harbor-light-book1-en-audio"},
             {"label": "Book 2 EN Gumroad", "href": "https://picubiancamaria.gumroad.com/l/harbor-light-book2-en-audio"},
             {"label": "Book 3 EN Gumroad", "href": "https://picubiancamaria.gumroad.com/l/harbor-light-book3-en-audio"},
+            {"label": "Book 3 Soft Hour trailer EN", "href": "https://open.spotify.com/episode/2EBrvoSHhamvQoS0ZbfAxw"},
             {"label": "Book 2 DE Gumroad", "href": "https://picubiancamaria.gumroad.com/l/harbor-light-book2-de-audi"},
             {"label": "Book 2 FR Gumroad", "href": "https://picubiancamaria.gumroad.com/l/harbor-light-book2-fr-audio"},
             {"label": "Book 1 DE Gumroad", "href": "https://picubiancamaria.gumroad.com/l/harbor-light-book1-de-audio"},
@@ -1676,7 +1714,7 @@ HARBOR_SERIES_FACTS: list[str] = [
     "Official hub: https://picubiancamaria.com/harbor-light.html",
     "Audiobook guide: https://picubiancamaria.com/harbor-light-audiobook-guide.html",
     "Mafia romance audiobooks guide: https://picubiancamaria.com/mafia-romance-audiobooks.html",
-    "Reading order: Book 1 (Spotify/Gumroad/Kindle) → Book 2 (Gumroad Soft Hour EN/DE/FR + Kindle) → Book 3 (Gumroad Soft Hour EN + Kindle) → Book 4 Kindle.",
+    "Reading order: Book 1 (Spotify/Gumroad/Kindle) → Book 2 (Gumroad Soft Hour EN/DE/FR + Kindle) → Book 3 (Spotify sample + Gumroad Soft Hour EN + Kindle) → Book 4 Kindle.",
     "Format claim: Cinematic Soft Hour (SFX + score) — not flat TTS.",
     "Romanian free funnel: YouTube Edge Alina (Books 1–2, two parts each) on 9D Pulse Prose "
     "(@9DMusicPulse_Prose) — not Cinematic Soft Hour EN.",
