@@ -169,6 +169,7 @@ SITE = {
         "https://open.spotify.com/show/6ln2Tihtb4wiF0Bf9jOKLe",
         "https://open.spotify.com/episode/2EBrvoSHhamvQoS0ZbfAxw",
         "https://open.spotify.com/episode/1nfXr5InNHcpz8YD2gDl63",
+        "https://open.spotify.com/episode/2ymaVCktlSpSpwYWiYkaGD",
         "https://music.apple.com/us/artist/picu-bianca/1892529251",
         "https://itunes.apple.com/us/artist/picu-bianca/1892529251",
         "https://music.apple.com/us/playlist/picu-bianca-maria/pl.u-38oWZp3IZgj3amg",
@@ -515,9 +516,8 @@ FEEDS: list[dict[str, str]] = [
                 "episode_type": "full",
             },
             {
-                # Creators app.link only — no open.spotify.com/episode equivalent yet
                 "title": 'Chapter 2: "Clinic Smoke"',
-                "spotify_url": "https://spotifycreators-web.app.link/e/E3X9Uc5sx8b",
+                "spotify_url": "https://open.spotify.com/episode/2ymaVCktlSpSpwYWiYkaGD",
                 "episode_number": 2,
                 "episode_type": "full",
             },
