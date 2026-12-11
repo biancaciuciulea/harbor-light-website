@@ -431,6 +431,9 @@
       "amazon_link": "https://www.amazon.com/dp/B0GV9C3ZXP",
       "kindle_asin": "B0GHPVL52F",
       "kindle_blocked": true,
+      "kdp_archived": true,
+      "archived_at": "2026-12-11",
+      "promo_frozen": true,
       "site_cover": "assets/tech/covers/ai-agents-in-production.jpg",
       "folder_cover": "AI Agents in production.jpg",
       "formats_local": [
@@ -444,8 +447,9 @@
           "bytes": 3472794
         }
       ],
-      "site_linked": true,
+      "site_linked": false,
       "gaps": [
+        "kdp_archived_2026_12_11",
         "local_epub_missing"
       ],
       "folder_cover_path": "D:\\Romane romance\\coperti serii AI books\\AI Agents in production.jpg",

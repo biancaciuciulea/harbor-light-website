@@ -1,0 +1,424 @@
+{
+  "timezone": "Europe/Bucharest",
+  "dry_run_default": true,
+  "stop_live_until_greenlight": false,
+  "growth_mode": "safe",
+  "growth_modes": {
+    "safe": {
+      "note": "Default — protect trust + algorithm. Prefer consistency over volume.",
+      "ramp_weeks": 2,
+      "ramp_scale": 0.5
+    },
+    "scale": {
+      "note": "Only after 2+ weeks of stable engagement / no restrictions.",
+      "ramp_weeks": 0,
+      "ramp_scale": 1.0
+    }
+  },
+  "platform_safety": {
+    "instagram": {
+      "account_brand_map": {
+        "harbor_light": "harbor",
+        "ai_books": "nine_d",
+        "music_9d": "nine_d"
+      },
+      "max_posts_per_day_per_account": 2,
+      "max_posts_per_week_per_account": 12,
+      "min_gap_minutes_same_account": 240,
+      "stagger_after_primary_minutes": 0,
+      "preferred_local_times": [
+        "12:30",
+        "19:45"
+      ],
+      "best_for": "Reels discovery + saves; URL-free caption; keyword → first comment",
+      "avoid": [
+        "burst 3+ Reels/hour",
+        "same clip as TikTok within 2h",
+        "links in caption"
+      ]
+    },
+    "facebook": {
+      "account_brand_map": {
+        "harbor_light": "harbor",
+        "ai_books": "nine_d",
+        "music_9d": "nine_d"
+      },
+      "max_posts_per_day_per_account": 2,
+      "max_posts_per_week_per_account": 12,
+      "min_gap_minutes_same_account": 180,
+      "stagger_after_primary_minutes": 35,
+      "preferred_local_times": [
+        "13:00",
+        "20:15"
+      ],
+      "best_for": "Page Reels + native schedule; first-comment UTM",
+      "avoid": [
+        "identical IG crosspost same minute",
+        "URL in caption"
+      ]
+    },
+    "tiktok": {
+      "account_brand_map": {
+        "harbor_light": "harbor",
+        "ai_books": "nine_d",
+        "music_9d": "nine_d"
+      },
+      "max_posts_per_day_per_account": 2,
+      "max_posts_per_week_per_account": 10,
+      "min_gap_minutes_same_account": 300,
+      "stagger_after_primary_minutes": 90,
+      "preferred_local_times": [
+        "11:15",
+        "21:00"
+      ],
+      "best_for": "Watch-time + completion; Link in Bio ONLY",
+      "avoid": [
+        "comment-for-DM",
+        "crosspost dump",
+        ">3/day",
+        "duplicate fingerprint same day as IG"
+      ]
+    },
+    "youtube": {
+      "account_brand_map": {
+        "harbor_light": "harbor",
+        "ai_books": "nine_d",
+        "music_9d": "nine_d"
+      },
+      "max_posts_per_day_per_account": 1,
+      "max_posts_per_week_per_account": 7,
+      "min_gap_minutes_same_account": 720,
+      "stagger_after_primary_minutes": 150,
+      "preferred_local_times": [
+        "17:00",
+        "21:30"
+      ],
+      "best_for": "Shorts shelf; publishAt private→public; links in description OK",
+      "avoid": [
+        "flooding Shorts (>2/day)",
+        "Harbor branded as 9D"
+      ]
+    },
+    "pinterest": {
+      "account_brand_map": {
+        "harbor_light": "harbor"
+      },
+      "max_posts_per_day_per_account": 5,
+      "max_posts_per_week_per_account": 35,
+      "min_gap_minutes_same_account": 270,
+      "stagger_after_primary_minutes": 0,
+      "preferred_local_times": [
+        "14:00",
+        "19:30",
+        "01:30"
+      ],
+      "best_for": "Evergreen search; Harbor Soft Hour ARC ONLY; direct link",
+      "avoid": [
+        "AI/9D pins",
+        "burst 10 pins/hour"
+      ]
+    }
+  },
+  "cross_platform": {
+    "min_minutes_same_sha_across_platforms": 120,
+    "min_minutes_between_ai_and_9d_on_shared_account": 180,
+    "prefer_unique_creative_per_platform": true,
+    "primary_platform_order": [
+      "instagram",
+      "tiktok",
+      "facebook",
+      "youtube",
+      "pinterest"
+    ]
+  },
+  "harbor_light": {
+    "frozen": true,
+    "note": "ON HOLD 2026-12-08 — Soft Hour clips paused until explicit greenlight. music_9d + ai_books stay LIVE."
+  },
+  "harbor_ig_fb_tiktok": {
+    "cooldown_hours": 7,
+    "never_same_lang_consecutive": true,
+    "never_same_vol_consecutive": true,
+    "distribution": "staggered_platforms",
+    "windows": [
+      {
+        "local_time": "19:30",
+        "label": "eu_prime"
+      },
+      {
+        "local_time": "02:30",
+        "label": "us_latam_prime",
+        "next_calendar_day": true
+      }
+    ],
+    "week_matrix": [
+      {
+        "weekday": 0,
+        "slots": [
+          {
+            "window": "eu_prime",
+            "lang": "de",
+            "base_vol": 1
+          },
+          {
+            "window": "us_latam_prime",
+            "lang": null,
+            "base_vol": null
+          }
+        ]
+      },
+      {
+        "weekday": 1,
+        "slots": [
+          {
+            "window": "eu_prime",
+            "lang": "fr",
+            "base_vol": 2
+          },
+          {
+            "window": "us_latam_prime",
+            "lang": "en",
+            "base_vol": 1
+          }
+        ]
+      },
+      {
+        "weekday": 2,
+        "slots": [
+          {
+            "window": "eu_prime",
+            "lang": "it",
+            "base_vol": 3
+          },
+          {
+            "window": "us_latam_prime",
+            "lang": null,
+            "base_vol": null
+          }
+        ]
+      },
+      {
+        "weekday": 3,
+        "slots": [
+          {
+            "window": "eu_prime",
+            "lang": "es",
+            "base_vol": 4
+          },
+          {
+            "window": "us_latam_prime",
+            "lang": "en",
+            "base_vol": 2
+          }
+        ]
+      },
+      {
+        "weekday": 4,
+        "slots": [
+          {
+            "window": "eu_prime",
+            "lang": "de",
+            "base_vol": 3
+          },
+          {
+            "window": "us_latam_prime",
+            "lang": "en",
+            "base_vol": 3
+          }
+        ]
+      },
+      {
+        "weekday": 5,
+        "slots": [
+          {
+            "window": "eu_prime",
+            "lang": "fr",
+            "base_vol": 4
+          },
+          {
+            "window": "us_latam_prime",
+            "lang": "es",
+            "base_vol": 1
+          }
+        ]
+      },
+      {
+        "weekday": 6,
+        "slots": [
+          {
+            "window": "eu_prime",
+            "lang": "it",
+            "base_vol": 2
+          },
+          {
+            "window": "us_latam_prime",
+            "lang": "en",
+            "base_vol": 4
+          }
+        ]
+      }
+    ],
+    "platforms": [
+      "instagram",
+      "facebook",
+      "tiktok"
+    ],
+    "platform_role": {
+      "instagram": "primary_eu",
+      "facebook": "secondary_stagger",
+      "tiktok": "secondary_stagger"
+    }
+  },
+  "harbor_pinterest": {
+    "min_gap_hours": 4.5,
+    "slots": [
+      {
+        "local_time": "14:00",
+        "rotate_langs": [
+          "de",
+          "fr",
+          "it"
+        ]
+      },
+      {
+        "local_time": "19:30",
+        "rotate_langs": [
+          "es",
+          "en"
+        ]
+      },
+      {
+        "local_time": "01:30",
+        "rotate_langs": [
+          "en"
+        ],
+        "next_calendar_day": true
+      }
+    ],
+    "harbor_only": true
+  },
+  "harbor_youtube": {
+    "weekdays": [
+      1,
+      4,
+      6
+    ],
+    "slots": [
+      "21:30"
+    ],
+    "note": "Separate from IG/TT dump — Shorts shelf prefers steady 3/week over daily spam"
+  },
+  "ai_books": {
+    "weekdays": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "slots": [
+      "12:45",
+      "20:30"
+    ],
+    "platforms": [
+      "instagram",
+      "tiktok",
+      "youtube",
+      "facebook"
+    ],
+    "platform_role": {
+      "instagram": "primary_day",
+      "youtube": "primary_day",
+      "tiktok": "primary_evening",
+      "facebook": "stagger"
+    },
+    "slot_platform_map": {
+      "12:45": [
+        "instagram",
+        "youtube"
+      ],
+      "20:30": [
+        "tiktok",
+        "facebook"
+      ]
+    },
+    "max_posts_per_day_total": 1,
+    "frozen": false,
+    "sibling_spacing_days": 3,
+    "sibling_families": [
+      [
+        "llm_engineering_building",
+        "llm_engineering_definitive",
+        "llm_engineering_building_production_ready_language_models",
+        "llm_engineering_the_definitive_guide"
+      ]
+    ],
+    "post_order_hint": [
+      "chatgpt_for_lawyers",
+      "automate_your_work_with_ai",
+      "ai_side_hustles_for_beginners",
+      "make_money_with_chatgpt",
+      "llm_engineering_building_production_ready_language_models",
+      "prompt_engineering_mastery",
+      "the_art_of_prompt_engineering",
+      "10x_productivity_with_ai",
+      "ai_for_real_estate_agents",
+      "ai_for_teachers",
+      "prompt_engineering_from_basics_to_advanced_patterns",
+      "llm_engineering_the_definitive_guide"
+    ],
+    "qa_ready_2026_12_07": "all_13_pass",
+    "site_cta": "https://picubiancamaria.com/tech-books.html",
+    "archived_titles": [
+      "ai_agents_in_production"
+    ],
+    "note": "UNFROZEN 2026-12-07: ops/ai_book_promo QA PASS. Max 1 AI post/day. LLM Engineering siblings ≥3 days apart. AI Agents in Production KDP-archived 2026-12-11 — never enqueue."
+  },
+  "music_9d": {
+    "weekdays": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "slots": [
+      "11:00",
+      "23:30"
+    ],
+    "platforms": [
+      "instagram",
+      "tiktok",
+      "youtube",
+      "facebook"
+    ],
+    "platform_role": {
+      "instagram": "primary_day",
+      "tiktok": "primary_evening",
+      "youtube": "one_per_day_max",
+      "facebook": "stagger"
+    },
+    "slot_platform_map": {
+      "11:00": [
+        "instagram",
+        "youtube"
+      ],
+      "23:30": [
+        "tiktok",
+        "facebook"
+      ]
+    },
+    "content_priority": [
+      "distrokid_published",
+      "repertoire_unpublished"
+    ],
+    "prefer_distrokid_first": true,
+    "site_cta": "https://picubiancamaria.com/music.html",
+    "note": "Split day/evening: IG+YT daytime; TT+FB night. ALWAYS fill slots with DistroKid-published tracks first, then other repertoire. CTA → music.html"
+  },
+  "greenlight_at": "2026-12-10T11:46:09.506530+00:00"
+}

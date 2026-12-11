@@ -262,6 +262,8 @@ def main() -> None:
             "amazon_link": "https://www.amazon.com/dp/B0GV9C3ZXP",
             "kindle_asin": "B0GHPVL52F",
             "kindle_blocked": True,
+            "kdp_archived": True,
+            "promo_frozen": True,
             "site_cover": "assets/tech/covers/ai-agents-in-production.jpg",
             "folder_cover": "AI Agents in production.jpg",
             "formats_local": ["pdf"],

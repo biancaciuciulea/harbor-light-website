@@ -1,0 +1,53 @@
+{
+  "approved_at": "2026-12-07",
+  "all_pass": true,
+  "count": 13,
+  "scores": {
+    "chatgpt_for_lawyers": 9.8,
+    "llm_engineering_building": 9.5,
+    "llm_engineering_definitive": 9.5
+  },
+  "books": [
+    "chatgpt_for_lawyers",
+    "automate_your_work_with_ai",
+    "ai_side_hustles_for_beginners",
+    "make_money_with_chatgpt",
+    "llm_engineering_building_production_ready_language_models",
+    "prompt_engineering_mastery",
+    "the_art_of_prompt_engineering",
+    "10x_productivity_with_ai",
+    "ai_for_real_estate_agents",
+    "ai_for_teachers",
+    "prompt_engineering_from_basics_to_advanced_patterns",
+    "llm_engineering_the_definitive_guide"
+  ],
+  "post_order": [
+    {
+      "key": "chatgpt_for_lawyers",
+      "title": "ChatGPT for Lawyers",
+      "duration_s": 27.8,
+      "mp4": "output/job_chatgpt_for_lawyers_mistake_avoidance/ai_book_promo_chatgpt_for_lawyers_9x16.mp4",
+      "day_offset": 0
+    },
+    {
+      "key": "llm_engineering_building",
+      "title": "LLM Engineering: Building Production-Ready Language Models",
+      "duration_s": 34.2,
+      "mp4": "output/job_llm_engineering_building_production_ready_language_models_mistake_avoidance/ai_book_promo_llm_engineering_building_production_ready_language_models_9x16.mp4",
+      "day_offset": 1
+    },
+    {
+      "key": "llm_engineering_definitive",
+      "title": "LLM Engineering: The Definitive Guide",
+      "duration_s": 28.6,
+      "mp4": "output/job_llm_engineering_the_definitive_guide_mistake_avoidance/ai_book_promo_llm_engineering_the_definitive_guide_9x16.mp4",
+      "day_offset": 4
+    }
+  ],
+  "notes": [
+    "All 13 ops/ai_book_promo jobs qa.ok=true — LIVE unfrozen 2026-12-07",
+    "On-screen URL: picubiancamaria.com/tech-books",
+    "Space LLM Engineering siblings ≥3 days",
+    "Impact tracking via ops/social_scheduler/cli.py impact"
+  ]
+}
