@@ -138,7 +138,7 @@ SITE = {
         "https://www.amazon.com/dp/B0HHSR3JK4",
         "https://www.amazon.com/dp/B0HS7VDW7C",
         "https://www.amazon.com/dp/B0HS8BPKW9",
-        # Book 3 DE (Publishing 2026-12-11 → wire Live)
+        # Book 3 DE Live 2026-12-11 (Kindle + Paperback)
         "https://www.amazon.com/dp/B0HVNHQ31T",
         "https://www.amazon.com/dp/B0HVP2FMXZ",
         "https://www.amazon.com/dp/B0HL4NWK55",

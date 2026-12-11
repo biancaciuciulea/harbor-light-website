@@ -1,12 +1,12 @@
-# Harbor Book 3 DE — KDP ASINs (noted 2026-12-11)
+# Harbor Book 3 DE — KDP ASINs (Live 2026-12-11)
 
-Status when noted: **Publishing** (series Hafenlicht Live). Wire already in `config.py` + `marketing_links.json`.
+Status: **Live** (Kindle + Paperback) · Series Hafenlicht Live · KDP Select enrolled.
 
 | Format | ASIN | amazon.com |
 |--------|------|------------|
 | Kindle eBook | **B0HVNHQ31T** | https://www.amazon.com/dp/B0HVNHQ31T |
 | Paperback | **B0HVP2FMXZ** | https://www.amazon.com/dp/B0HVP2FMXZ |
 
-Title: *Gebunden durch die sanfte Stunde und Hafenlicht* · $5.99 / $16.99 · KDP Select enrolled.
+Title: *Gebunden durch die sanfte Stunde und Hafenlicht* · $5.99 / $16.99 · Picu Bianca-Maria.
 
-When Bookshelf shows **Live** (not Publishing): confirm store pages open, then site is already linked.
+Site wire: `config.py` `HARBOR_SERIES` book 3 DE + `marketing_links.json` `amazon_asin` / `amazon_paperback` · live CTAs on https://picubiancamaria.com/harbor-light.html
