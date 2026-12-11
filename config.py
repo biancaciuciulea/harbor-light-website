@@ -138,6 +138,9 @@ SITE = {
         "https://www.amazon.com/dp/B0HHSR3JK4",
         "https://www.amazon.com/dp/B0HS7VDW7C",
         "https://www.amazon.com/dp/B0HS8BPKW9",
+        # Book 3 DE (Publishing 2026-12-11 → wire Live)
+        "https://www.amazon.com/dp/B0HVNHQ31T",
+        "https://www.amazon.com/dp/B0HVP2FMXZ",
         "https://www.amazon.com/dp/B0HL4NWK55",
         # Book 1 paperbacks (EN + ES modified editions live)
         "https://www.amazon.com/dp/B0HDL7349V",
@@ -951,10 +954,10 @@ HARBOR_SERIES: list[dict] = [
             "Soft Hour clinic as empire battleground",
             "Established bond · visible cost",
             "Mercy priced in blood and paperwork",
-            "EN Cinematic Soft Hour on Gumroad (24 chapters); Kindle EN + IT live (paperback IT live). Spotify Soft Hour sample live (trailer + Ch1–Ch2).",
+            "EN Cinematic Soft Hour on Gumroad (24 chapters); Kindle EN + DE + IT (paperback DE + IT). Spotify Soft Hour sample live (trailer + Ch1–Ch2).",
         ],
         "after": (
-            "After Book 3: Spotify sample → Gumroad Soft Hour EN (24 chapters) + Kindle EN/IT, then finish on Kindle with Book 4 "
+            "After Book 3: Spotify sample → Gumroad Soft Hour EN (24 chapters) + Kindle EN/DE/IT, then finish on Kindle with Book 4 "
             "(Soft Gate / Holding squeeze · HEA that still costs)."
         ),
         "editions": [
@@ -966,6 +969,15 @@ HARBOR_SERIES: list[dict] = [
                 "gumroad": "https://picubiancamaria.gumroad.com/l/harbor-light-book3-en-audio",
                 "spotify": "https://open.spotify.com/show/6qBA2WJxbupamySjr0orAW",
                 "spotify_playlist": "https://open.spotify.com/playlist/1U2l26D5Us4Hyys561ZtMw",
+            },
+            {
+                "lang": "de",
+                "label": "Deutsch",
+                "cover": "assets/harbor/book3-de.jpg",
+                "amazon": "https://www.amazon.com/dp/B0HVNHQ31T",
+                "paperback": "https://www.amazon.com/dp/B0HVP2FMXZ",
+                "gumroad": "",
+                "spotify": "",
             },
             {
                 "lang": "it",
