@@ -1,0 +1,614 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-02T13:22:46.724071+00:00",
+  "brand_lane": "nine_d",
+  "brand_label": "9D Music & Prose / tech catalog",
+  "brand_law": {
+    "promo_channels": [
+      "facebook_9d",
+      "instagram_9d",
+      "tiktok_9d"
+    ],
+    "site_cta": "https://picubiancamaria.com/tech-books.html",
+    "never": [
+      "harbor_soft_hour",
+      "harbor-light.html",
+      "pinterest_arc",
+      "romance_assets"
+    ],
+    "source_of_truth": "ops/BRAND_CHANNEL_SPLIT.md"
+  },
+  "source_folder": "D:\\Romane romance\\coperti serii AI books",
+  "site_root": "D:\\Romane romance\\harbor-light-website",
+  "site_page": "https://picubiancamaria.com/tech-books.html",
+  "config_keys": [
+    "TECH_BOOKS",
+    "GUMROAD_COMPANIONS",
+    "READER_BONUS",
+    "TECH_SERIES_AMAZON"
+  ],
+  "series_amazon": {
+    "The AI Engineer's Series": "https://www.amazon.com/dp/B0HCZGYN3N",
+    "The 1'st AI Engineering Series": "https://www.amazon.com/dp/B0HDL2VS4F"
+  },
+  "counts": {
+    "kindle_books": 14,
+    "gumroad_companions": 2,
+    "manuscript_files_on_disk": 22,
+    "cover_files_in_folder": 18,
+    "site_linked_books": 14,
+    "books_with_asin": 14,
+    "books_missing_asin": 0
+  },
+  "books": [
+    {
+      "id": "b01_ai_for_teachers",
+      "series": "The AI Engineer's Series",
+      "code": "B01",
+      "title": "AI for Teachers: Save 6 Weeks a Year, Plan Faster, Grade Smarter",
+      "asin": "B0HCV6D5ZN",
+      "amazon_link": "https://www.amazon.com/dp/B0HCV6D5ZN",
+      "site_cover": "assets/tech/covers/ai-for-teachers.jpg",
+      "folder_cover": "COVER_B01_Front.jpg",
+      "formats_local": [
+        "pdf",
+        "epub"
+      ],
+      "manuscript_files": [
+        {
+          "file": "B01_AI_for_Teachers.pdf",
+          "path": "D:\\Romane romance\\coperti serii AI books\\manuscripts\\B01_AI_for_Teachers.pdf",
+          "exists": true,
+          "bytes": 218674
+        },
+        {
+          "file": "B01_AI_for_Teachers.epub",
+          "path": "D:\\Romane romance\\coperti serii AI books\\manuscripts\\B01_AI_for_Teachers.epub",
+          "exists": true,
+          "bytes": 79311
+        }
+      ],
+      "site_linked": true,
+      "folder_cover_path": "D:\\Romane romance\\coperti serii AI books\\COVER_B01_Front.jpg",
+      "folder_cover_exists": true,
+      "site_cover_path": "D:\\Romane romance\\harbor-light-website\\assets\\tech\\covers\\ai-for-teachers.jpg",
+      "site_cover_exists": true
+    },
+    {
+      "id": "b02_make_money_chatgpt",
+      "series": "The AI Engineer's Series",
+      "code": "B02",
+      "title": "Make Money with ChatGPT: The Freelancer's Complete Playbook for AI-Powered Income",
+      "asin": "B0HCZ8TMHH",
+      "amazon_link": "https://www.amazon.com/dp/B0HCZ8TMHH",
+      "paperback_asin": "B0HD14HJWF",
+      "paperback_link": "https://www.amazon.com/dp/B0HD14HJWF",
+      "site_cover": "assets/tech/covers/make-money-chatgpt.jpg",
+      "folder_cover": "COVER_B02_Front.jpg",
+      "formats_local": [
+        "pdf",
+        "epub"
+      ],
+      "manuscript_files": [
+        {
+          "file": "B02_Make_Money_ChatGPT.pdf",
+          "path": "D:\\Romane romance\\coperti serii AI books\\manuscripts\\B02_Make_Money_ChatGPT.pdf",
+          "exists": true,
+          "bytes": 230892
+        },
+        {
+          "file": "B02_Make_Money_ChatGPT.epub",
+          "path": "D:\\Romane romance\\coperti serii AI books\\manuscripts\\B02_Make_Money_ChatGPT.epub",
+          "exists": true,
+          "bytes": 83561
+        }
+      ],
+      "site_linked": true,
+      "folder_cover_path": "D:\\Romane romance\\coperti serii AI books\\COVER_B02_Front.jpg",
+      "folder_cover_exists": true,
+      "site_cover_path": "D:\\Romane romance\\harbor-light-website\\assets\\tech\\covers\\make-money-chatgpt.jpg",
+      "site_cover_exists": true
+    },
+    {
+      "id": "b03_ai_side_hustles",
+      "series": "The AI Engineer's Series",
+      "code": "B03",
+      "title": "AI Side Hustles for Beginners: 8 Complete Starter Kits, Start in 48 Hours",
+      "asin": "B0HCYYLRRJ",
+      "amazon_link": "https://www.amazon.com/dp/B0HCYYLRRJ",
+      "site_cover": "assets/tech/covers/ai-side-hustles.jpg",
+      "folder_cover": "COVER_B03_Front.jpg",
+      "formats_local": [
+        "pdf",
+        "epub"
+      ],
+      "manuscript_files": [
+        {
+          "file": "B03_AI_Side_Hustles_FINAL.pdf",
+          "path": "D:\\Romane romance\\coperti serii AI books\\manuscripts\\B03_AI_Side_Hustles_FINAL.pdf",
+          "exists": true,
+          "bytes": 236607
+        },
+        {
+          "file": "B03_AI_Side_Hustles_FINAL.epub",
+          "path": "D:\\Romane romance\\coperti serii AI books\\manuscripts\\B03_AI_Side_Hustles_FINAL.epub",
+          "exists": true,
+          "bytes": 83200
+        }
+      ],
+      "site_linked": true,
+      "folder_cover_path": "D:\\Romane romance\\coperti serii AI books\\COVER_B03_Front.jpg",
+      "folder_cover_exists": true,
+      "site_cover_path": "D:\\Romane romance\\harbor-light-website\\assets\\tech\\covers\\ai-side-hustles.jpg",
+      "site_cover_exists": true
+    },
+    {
+      "id": "b04_chatgpt_for_lawyers",
+      "series": "The AI Engineer's Series",
+      "code": "B04",
+      "title": "ChatGPT for Lawyers: Save 12 Hours Per Week, Bill More, Burn Out Less",
+      "asin": "B0GXQHDHKZ",
+      "amazon_link": "https://www.amazon.com/dp/B0GXQHDHKZ",
+      "site_cover": "assets/tech/covers/chatgpt-for-lawyers.jpg",
+      "folder_cover": "COVER_B04_Front.jpg",
+      "formats_local": [
+        "pdf",
+        "epub"
+      ],
+      "manuscript_files": [
+        {
+          "file": "B04_ChatGPT_for_Lawyers.pdf",
+          "path": "D:\\Romane romance\\coperti serii AI books\\manuscripts\\B04_ChatGPT_for_Lawyers.pdf",
+          "exists": true,
+          "bytes": 219631
+        },
+        {
+          "file": "B04_ChatGPT_for_Lawyers.epub",
+          "path": "D:\\Romane romance\\coperti serii AI books\\manuscripts\\B04_ChatGPT_for_Lawyers.epub",
+          "exists": true,
+          "bytes": 78145
+        }
+      ],
+      "site_linked": true,
+      "folder_cover_path": "D:\\Romane romance\\coperti serii AI books\\COVER_B04_Front.jpg",
+      "folder_cover_exists": true,
+      "site_cover_path": "D:\\Romane romance\\harbor-light-website\\assets\\tech\\covers\\chatgpt-for-lawyers.jpg",
+      "site_cover_exists": true
+    },
+    {
+      "id": "b05_10x_productivity",
+      "series": "The AI Engineer's Series",
+      "code": "B05",
+      "title": "10x Productivity with AI: Work Smarter, Leave On Time, Reclaim Your Focus",
+      "asin": "B0HCZLC2DS",
+      "amazon_link": "https://www.amazon.com/dp/B0HCZLC2DS",
+      "site_cover": "assets/tech/covers/10x-productivity-ai.jpg",
+      "folder_cover": "COVER_B05_Front.jpg",
+      "formats_local": [
+        "pdf",
+        "epub"
+      ],
+      "manuscript_files": [
+        {
+          "file": "B05_10x_Productivity.pdf",
+          "path": "D:\\Romane romance\\coperti serii AI books\\manuscripts\\B05_10x_Productivity.pdf",
+          "exists": true,
+          "bytes": 220621
+        },
+        {
+          "file": "B05_10x_Productivity.epub",
+          "path": "D:\\Romane romance\\coperti serii AI books\\manuscripts\\B05_10x_Productivity.epub",
+          "exists": true,
+          "bytes": 82361
+        }
+      ],
+      "site_linked": true,
+      "notes": "Folder cover art may read as marketing-themed variant of the 10x Productivity title.",
+      "folder_cover_path": "D:\\Romane romance\\coperti serii AI books\\COVER_B05_Front.jpg",
+      "folder_cover_exists": true,
+      "site_cover_path": "D:\\Romane romance\\harbor-light-website\\assets\\tech\\covers\\10x-productivity-ai.jpg",
+      "site_cover_exists": true
+    },
+    {
+      "id": "b06_ai_real_estate",
+      "series": "The AI Engineer's Series",
+      "code": "B06",
+      "title": "AI for Real Estate Agents: Close More Deals, Respond Faster, Spend Less Time on Admin",
+      "asin": "B0HCZNBCT2",
+      "amazon_link": "https://www.amazon.com/dp/B0HCZNBCT2",
+      "site_cover": "assets/tech/covers/ai-for-real-estate.jpg",
+      "folder_cover": "COVER_B06_Front.jpg",
+      "formats_local": [
+        "pdf",
+        "epub"
+      ],
+      "manuscript_files": [
+        {
+          "file": "B06_AI_Real_Estate.pdf",
+          "path": "D:\\Romane romance\\coperti serii AI books\\manuscripts\\B06_AI_Real_Estate.pdf",
+          "exists": true,
+          "bytes": 225555
+        },
+        {
+          "file": "B06_AI_Real_Estate.epub",
+          "path": "D:\\Romane romance\\coperti serii AI books\\manuscripts\\B06_AI_Real_Estate.epub",
+          "exists": true,
+          "bytes": 82085
+        }
+      ],
+      "site_linked": true,
+      "folder_cover_path": "D:\\Romane romance\\coperti serii AI books\\COVER_B06_Front.jpg",
+      "folder_cover_exists": true,
+      "site_cover_path": "D:\\Romane romance\\harbor-light-website\\assets\\tech\\covers\\ai-for-real-estate.jpg",
+      "site_cover_exists": true
+    },
+    {
+      "id": "b07_automate_your_work",
+      "series": "The AI Engineer's Series",
+      "code": "B07",
+      "title": "Automate Your Work with AI: 10 Automations That Give You 10 Hours Back Every Week",
+      "asin": "B0HCZLBJXS",
+      "amazon_link": "https://www.amazon.com/dp/B0HCZLBJXS",
+      "site_cover": "assets/tech/covers/automate-your-work-ai.jpg",
+      "folder_cover": "COVER_B07_Front.jpg",
+      "formats_local": [
+        "pdf",
+        "epub"
+      ],
+      "manuscript_files": [
+        {
+          "file": "B07_Automate_Your_Work.pdf",
+          "path": "D:\\Romane romance\\coperti serii AI books\\manuscripts\\B07_Automate_Your_Work.pdf",
+          "exists": true,
+          "bytes": 227512
+        },
+        {
+          "file": "B07_Automate_Your_Work.epub",
+          "path": "D:\\Romane romance\\coperti serii AI books\\manuscripts\\B07_Automate_Your_Work.epub",
+          "exists": true,
+          "bytes": 81187
+        }
+      ],
+      "site_linked": true,
+      "folder_cover_path": "D:\\Romane romance\\coperti serii AI books\\COVER_B07_Front.jpg",
+      "folder_cover_exists": true,
+      "site_cover_path": "D:\\Romane romance\\harbor-light-website\\assets\\tech\\covers\\automate-your-work-ai.jpg",
+      "site_cover_exists": true
+    },
+    {
+      "id": "prompt_engineering_mastery",
+      "series": "The 1'st AI Engineering Series",
+      "code": null,
+      "title": "Prompt Engineering Mastery: The Definitive Guide to LLMs, Advanced RAG, and Agentic Workflows (2026 Edition)",
+      "asin": "B0GS77LKB2",
+      "amazon_link": "https://www.amazon.com/dp/B0GS77LKB2",
+      "site_cover": "assets/tech/covers/prompt-engineering-mastery.jpg",
+      "folder_cover": "Prompt Engineering Mastery The Definitive Guide to LLMs, Advanced RAG, and Agentic Workflows (2026 Edition) .jpg",
+      "formats_local": [
+        "pdf"
+      ],
+      "manuscript_files": [
+        {
+          "file": "Prompt_Engineering_Mastery_KDP.pdf",
+          "path": "D:\\Romane romance\\coperti serii AI books\\manuscripts\\Prompt_Engineering_Mastery_KDP.pdf",
+          "exists": true,
+          "bytes": 3146496
+        }
+      ],
+      "site_linked": true,
+      "gaps": [
+        "local_epub_missing"
+      ],
+      "folder_cover_path": "D:\\Romane romance\\coperti serii AI books\\Prompt Engineering Mastery The Definitive Guide to LLMs, Advanced RAG, and Agentic Workflows (2026 Edition) .jpg",
+      "folder_cover_exists": true,
+      "site_cover_path": "D:\\Romane romance\\harbor-light-website\\assets\\tech\\covers\\prompt-engineering-mastery.jpg",
+      "site_cover_exists": true
+    },
+    {
+      "id": "llm_engineering_building_production",
+      "series": "The 1'st AI Engineering Series",
+      "code": null,
+      "title": "LLM Engineering: Building Production-Ready Language Models: Guide for ML Engineers, Software Engineers, and DevOps",
+      "asin": "B0GRMHPWD8",
+      "amazon_link": "https://www.amazon.com/dp/B0GRMHPWD8",
+      "site_cover": "assets/tech/covers/llm-engineering-building-production.jpg",
+      "folder_cover": "LLM Engineering Building Production-Ready Language Models Guide for ML Engineers, Software Engineers, and DevOps.jpg",
+      "formats_local": [
+        "epub"
+      ],
+      "manuscript_files": [
+        {
+          "file": "LLM_Engineering_Building_Production_Ready_Language_Models_KDP.epub",
+          "path": "D:\\Romane romance\\coperti serii AI books\\manuscripts\\LLM_Engineering_Building_Production_Ready_Language_Models_KDP.epub",
+          "exists": true,
+          "bytes": 1429556
+        }
+      ],
+      "site_linked": true,
+      "gaps": [
+        "local_pdf_missing"
+      ],
+      "folder_cover_path": "D:\\Romane romance\\coperti serii AI books\\LLM Engineering Building Production-Ready Language Models Guide for ML Engineers, Software Engineers, and DevOps.jpg",
+      "folder_cover_exists": true,
+      "site_cover_path": "D:\\Romane romance\\harbor-light-website\\assets\\tech\\covers\\llm-engineering-building-production.jpg",
+      "site_cover_exists": true
+    },
+    {
+      "id": "mastering_llms",
+      "series": "The 1'st AI Engineering Series",
+      "code": null,
+      "title": "Mastering Large Language Models: From Theory to Production: Complete Guide for Developers, Data Scientists, and AI Engineers",
+      "asin": "B0GRGR4DHP",
+      "amazon_link": "https://www.amazon.com/dp/B0GRGR4DHP",
+      "site_cover": "assets/tech/covers/mastering-llms.jpg",
+      "folder_cover": "Mastering Large Language Models From Theory to Production Complete Guide for Developers, Data Scientists, and AI Engineers.jpg",
+      "formats_local": [
+        "epub"
+      ],
+      "manuscript_files": [
+        {
+          "file": "Mastering Large Language Models From Theory to Production Complete Guide for Developers, Data Scientists, and AI Engineers.epub",
+          "path": "D:\\Romane romance\\coperti serii AI books\\manuscripts\\Mastering Large Language Models From Theory to Production Complete Guide for Developers, Data Scientists, and AI Engineers.epub",
+          "exists": true,
+          "bytes": 15035
+        }
+      ],
+      "site_linked": true,
+      "gaps": [
+        "local_pdf_missing",
+        "epub_suspiciously_small_14kb"
+      ],
+      "notes": "Local EPUB is only ~14.7 KB — likely corrupt/placeholder. Re-export before any re-upload.",
+      "folder_cover_path": "D:\\Romane romance\\coperti serii AI books\\Mastering Large Language Models From Theory to Production Complete Guide for Developers, Data Scientists, and AI Engineers.jpg",
+      "folder_cover_exists": true,
+      "site_cover_path": "D:\\Romane romance\\harbor-light-website\\assets\\tech\\covers\\mastering-llms.jpg",
+      "site_cover_exists": true
+    },
+    {
+      "id": "art_of_prompt_engineering",
+      "series": "The 1'st AI Engineering Series",
+      "code": null,
+      "title": "The Art of Prompt Engineering: Maximizing LLM Performance",
+      "asin": "B0GSC87H47",
+      "amazon_link": "https://www.amazon.com/dp/B0GSC87H47",
+      "site_cover": "assets/tech/covers/art-of-prompt-engineering.jpg",
+      "folder_cover": "The Art of Prompt Engineering Maximizing LLM Performance.jpg",
+      "formats_local": [
+        "pdf"
+      ],
+      "manuscript_files": [
+        {
+          "file": "The_Art_of_Prompt_Engineering_KDP.pdf",
+          "path": "D:\\Romane romance\\coperti serii AI books\\manuscripts\\The_Art_of_Prompt_Engineering_KDP.pdf",
+          "exists": true,
+          "bytes": 1170764
+        }
+      ],
+      "site_linked": true,
+      "gaps": [
+        "local_epub_missing"
+      ],
+      "folder_cover_path": "D:\\Romane romance\\coperti serii AI books\\The Art of Prompt Engineering Maximizing LLM Performance.jpg",
+      "folder_cover_exists": true,
+      "site_cover_path": "D:\\Romane romance\\harbor-light-website\\assets\\tech\\covers\\art-of-prompt-engineering.jpg",
+      "site_cover_exists": true
+    },
+    {
+      "id": "prompt_engineering_basics",
+      "series": "The 1'st AI Engineering Series",
+      "code": null,
+      "title": "Prompt Engineering: From Basics to Advanced Patterns: A Practical Guide from First Prompts to Reliable AI Workflows",
+      "asin": "B0GSH9XQF2",
+      "amazon_link": "https://www.amazon.com/dp/B0GSH9XQF2",
+      "site_cover": "assets/tech/covers/prompt-engineering-basics.jpg",
+      "folder_cover": "Prompt Engineering From Basics to Advanced Patterns A Practical Guide from First Prompts to Reliable AI Workflows.jpg",
+      "formats_local": [
+        "pdf"
+      ],
+      "manuscript_files": [
+        {
+          "file": "Prompt_Engineering_From_Basics_to_Advanced_Patterns_KDP.pdf",
+          "path": "D:\\Romane romance\\coperti serii AI books\\manuscripts\\Prompt_Engineering_From_Basics_to_Advanced_Patterns_KDP.pdf",
+          "exists": true,
+          "bytes": 3613095
+        }
+      ],
+      "site_linked": true,
+      "gaps": [
+        "local_epub_missing"
+      ],
+      "folder_cover_path": "D:\\Romane romance\\coperti serii AI books\\Prompt Engineering From Basics to Advanced Patterns A Practical Guide from First Prompts to Reliable AI Workflows.jpg",
+      "folder_cover_exists": true,
+      "site_cover_path": "D:\\Romane romance\\harbor-light-website\\assets\\tech\\covers\\prompt-engineering-basics.jpg",
+      "site_cover_exists": true
+    },
+    {
+      "id": "ai_agents_in_production",
+      "series": "The 1'st AI Engineering Series",
+      "code": null,
+      "title": "AI Agents in Production: Building Reliable, Scalable, and Secure LLM Agents",
+      "asin": "B0GV9C3ZXP",
+      "amazon_link": "https://www.amazon.com/dp/B0GV9C3ZXP",
+      "kindle_asin": "B0GHPVL52F",
+      "kindle_blocked": true,
+      "site_cover": "assets/tech/covers/ai-agents-in-production.jpg",
+      "folder_cover": "AI Agents in production.jpg",
+      "formats_local": [
+        "pdf"
+      ],
+      "manuscript_files": [
+        {
+          "file": "AI_Agents_in_Production_KDP.pdf",
+          "path": "D:\\Romane romance\\coperti serii AI books\\manuscripts\\AI_Agents_in_Production_KDP.pdf",
+          "exists": true,
+          "bytes": 3472794
+        }
+      ],
+      "site_linked": true,
+      "gaps": [
+        "local_epub_missing"
+      ],
+      "folder_cover_path": "D:\\Romane romance\\coperti serii AI books\\AI Agents in production.jpg",
+      "folder_cover_exists": true,
+      "site_cover_path": "D:\\Romane romance\\harbor-light-website\\assets\\tech\\covers\\ai-agents-in-production.jpg",
+      "site_cover_exists": true
+    },
+    {
+      "id": "llm_engineering_definitive",
+      "series": "The 1'st AI Engineering Series",
+      "code": null,
+      "title": "LLM Engineering: The Definitive Guide to Building, Scaling, and Monitoring Production-Ready AI Systems",
+      "asin": "B0GSL5DCHN",
+      "amazon_link": "https://www.amazon.com/dp/B0GSL5DCHN",
+      "site_cover": "assets/tech/covers/llm-engineering-definitive.jpg",
+      "folder_cover": "LLM Engineering The Definitive Guide to Building, Scaling, and Monitoring Production-Ready AI Systems .jpg",
+      "formats_local": [
+        "epub"
+      ],
+      "manuscript_files": [
+        {
+          "file": "LLM Engineering The Definitive Guide to Building, Scaling, and Monitoring Production-Ready AI Systems.epub",
+          "path": "D:\\Romane romance\\coperti serii AI books\\manuscripts\\LLM Engineering The Definitive Guide to Building, Scaling, and Monitoring Production-Ready AI Systems.epub",
+          "exists": true,
+          "bytes": 1401508
+        }
+      ],
+      "site_linked": true,
+      "gaps": [
+        "local_pdf_missing"
+      ],
+      "folder_cover_path": "D:\\Romane romance\\coperti serii AI books\\LLM Engineering The Definitive Guide to Building, Scaling, and Monitoring Production-Ready AI Systems .jpg",
+      "folder_cover_exists": true,
+      "site_cover_path": "D:\\Romane romance\\harbor-light-website\\assets\\tech\\covers\\llm-engineering-definitive.jpg",
+      "site_cover_exists": true
+    }
+  ],
+  "gumroad_companions": [
+    {
+      "id": "prompt_companion",
+      "title": "The AI Engineer's Series — Complete Prompt Companion",
+      "type": "gumroad_pdf",
+      "gumroad_link": "https://picubiancamaria.gumroad.com/l/rgnko",
+      "slug": "rgnko",
+      "site_cover": "assets/tech/covers/prompt-companion-gumroad.jpg",
+      "site_cover_exists": true,
+      "folder_assets": {
+        "cover": {
+          "file": "cover gumroad.jpeg",
+          "path": "D:\\Romane romance\\coperti serii AI books\\cover gumroad.jpeg",
+          "exists": true,
+          "bytes": 200660
+        },
+        "thumbnail": {
+          "file": "tumbnail gumroad.jpeg",
+          "path": "D:\\Romane romance\\coperti serii AI books\\tumbnail gumroad.jpeg",
+          "exists": true,
+          "bytes": 153388
+        }
+      },
+      "local_manuscript_file": {
+        "file": "AI_Engineers_Series_Companion.pdf",
+        "path": "D:\\Romane romance\\coperti serii AI books\\manuscripts\\AI_Engineers_Series_Companion.pdf",
+        "exists": true,
+        "bytes": 235369
+      },
+      "site_linked": true,
+      "paywall_unlock": true,
+      "upload_status": "live_on_site_config",
+      "price_notes": null
+    },
+    {
+      "id": "offline_book_copilot",
+      "title": "Offline Book Copilot — Study Any PDF or EPUB on Your Own Machine",
+      "type": "gumroad_app_zip",
+      "gumroad_link": "https://picubiancamaria.gumroad.com/l/pktikn",
+      "slug": "pktikn",
+      "site_cover": "assets/tech/covers/offline-book-copilot-gumroad.jpg",
+      "site_cover_exists": true,
+      "youtube_id": "HAWool_dJRg",
+      "youtube_url": "https://youtu.be/HAWool_dJRg",
+      "folder_assets": {
+        "cover": {
+          "file": "cover copilot gumroad.jpeg",
+          "path": "D:\\Romane romance\\coperti serii AI books\\cover copilot gumroad.jpeg",
+          "exists": true,
+          "bytes": 480334
+        },
+        "thumbnail": {
+          "file": "tumbnail copilot gumroad.jpeg",
+          "path": "D:\\Romane romance\\coperti serii AI books\\tumbnail copilot gumroad.jpeg",
+          "exists": true,
+          "bytes": 428048
+        }
+      },
+      "product_files": [
+        {
+          "file": "AI_Engineers_Series_Companion_Repo_20261110-offline-v2.zip",
+          "path": "D:\\Romane romance\\coperti serii AI books\\copilot gumroad\\AI_Engineers_Series_Companion_Repo_20261110-offline-v2.zip",
+          "bytes": 101128565,
+          "sha256": "fcf60d66aa3b2304a04ba668241e95ebc52c50693a52b86574c20f2bea2b9b92",
+          "built_at": "2026-11-10T17:16:05.099245+00:00",
+          "file_count": 305
+        },
+        {
+          "file": "AI_Engineers_Series_Companion_Repo_FIXED.zip",
+          "path": "D:\\Romane romance\\coperti serii AI books\\copilot gumroad\\AI_Engineers_Series_Companion_Repo_FIXED.zip",
+          "bytes": 101128565,
+          "notes": "Same byte size as offline-v2 — likely duplicate/alias."
+        },
+        {
+          "file": "AI_Engineers_Series_Companion_Repo_20261110-offline-v2.manifest.json",
+          "path": "D:\\Romane romance\\coperti serii AI books\\copilot gumroad\\AI_Engineers_Series_Companion_Repo_20261110-offline-v2.manifest.json",
+          "bytes": 833
+        }
+      ],
+      "site_linked": true,
+      "upload_status": "url_live_in_config_product_files_ready_locally",
+      "price_notes": null,
+      "notes": "Gumroad URL already in GUMROAD_COMPANIONS. Local ZIP (~96 MB) ready for replace-upload if storefront file needs refresh. No price notes in folder."
+    }
+  ],
+  "folder_marketing_assets": [
+    {
+      "file": "cover gumroad.jpeg",
+      "role": "prompt_companion_cover"
+    },
+    {
+      "file": "tumbnail gumroad.jpeg",
+      "role": "prompt_companion_thumbnail",
+      "typo": "tumbnail"
+    },
+    {
+      "file": "cover copilot gumroad.jpeg",
+      "role": "copilot_cover"
+    },
+    {
+      "file": "tumbnail copilot gumroad.jpeg",
+      "role": "copilot_thumbnail",
+      "typo": "tumbnail"
+    }
+  ],
+  "gaps": [
+    "No price notes / price sheet found in source folder.",
+    "Engineering series local formats incomplete (PDF-only or EPUB-only per title).",
+    "Mastering LLMs local EPUB ~14.7 KB — verify/re-export before any re-upload.",
+    "Copilot ZIP ready locally; confirm Gumroad product file is latest offline-v2 (or replace via Gumroad dashboard/API).",
+    "Promo creative for 9D FB/IG/TikTok not generated in this pass — inventory only."
+  ],
+  "wiring_status": {
+    "config_py_complete": true,
+    "tech_books_html_all_asins_present": true,
+    "new_live_urls_found_this_pass": false,
+    "generator_run_needed": false,
+    "commit_needed": false,
+    "notes": "All 14 Kindle ASINs + both Gumroad companions (rgnko, pktikn) already wired in config.py and present on docs/tech-books.html. No invent-links; no generator run."
+  },
+  "promo_next_steps": [
+    "Use 9D Facebook/IG/TikTok only — CTA https://picubiancamaria.com/tech-books.html",
+    "Rotate cover posts: AI Engineer Series (B01–B07) then Engineering Series",
+    "Highlight Offline Book Copilot (pktikn) + demo YouTube HAWool_dJRg on tech page",
+    "Prompt Companion (rgnko) as reader bonus / free unlock CTA",
+    "Never mix Harbor Soft Hour romance assets or ARC CTAs into AI promo",
+    "Optional: refresh Copilot Gumroad file with FIXED/offline-v2 ZIP if storefront file is older"
+  ]
+}

@@ -55,7 +55,8 @@ Do not invent replacements — refresh storefronts from these files.
 - https://picubiancamaria.com/paste/amazon-tech-b0grgr4dhp.html.txt
 - https://picubiancamaria.com/paste/amazon-tech-b0gsc87h47.html.txt
 - https://picubiancamaria.com/paste/amazon-tech-b0gsh9xqf2.html.txt
-- https://picubiancamaria.com/paste/amazon-tech-b0ghpvl52f.html.txt
+- https://picubiancamaria.com/paste/amazon-tech-b0gv9c3zxp.html.txt
+- https://picubiancamaria.com/paste/amazon-tech-b0gv9c3zxp.html.txt
 - https://picubiancamaria.com/paste/amazon-tech-b0gsl5dchn.html.txt
 
 ## Gumroad companions

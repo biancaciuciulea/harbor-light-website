@@ -1,5 +1,6 @@
-# Amazon description — AI Agents in Production: Building Reliable, Scalable, and Secure LLM Agents
-# ASIN: B0GHPVL52F
+# Amazon paperback description — AI Agents in Production: Building Reliable, Scalable, and Secure LLM Agents
+# ASIN: B0GV9C3ZXP
+# Kindle ASIN: B0GV9C3ZXP
 # Series: The 1'st AI Engineering Series
 
 Friday. 4:52 PM. Your agent — the one that looked brilliant in staging — sends the wrong answer to a real customer, calls the wrong tool on live data, and leaves your team reconstructing what happened from incomplete logs. This is how production agent failures actually happen: not spectacular model breakdowns, but quiet engineering failures the system was never designed to survive.

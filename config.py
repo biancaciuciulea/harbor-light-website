@@ -618,7 +618,7 @@ TECH_BOOKS: dict[str, list[dict[str, str]]] = {
             "cover": "assets/tech/covers/ai-side-hustles.jpg",
         },
         {
-            "title": "AI for Teachers: Save 6 Weeks a Year, Plan Faster, Grade Smarter",
+            "title": "AI for Teachers: Save 6 Hours a Week, Plan Faster, Grade Smarter",
             "amazon_link": "https://www.amazon.com/dp/B0HCV6D5ZN",
             "asin": "B0HCV6D5ZN",
             "cover": "assets/tech/covers/ai-for-teachers.jpg",
@@ -657,8 +657,14 @@ TECH_BOOKS: dict[str, list[dict[str, str]]] = {
         },
         {
             "title": "AI Agents in Production: Building Reliable, Scalable, and Secure LLM Agents",
-            "amazon_link": "https://www.amazon.com/dp/B0GHPVL52F",
-            "asin": "B0GHPVL52F",
+            # Kindle B0GHPVL52F BLOCKED 2026-12-10 (KDP "disappointing customer experience").
+            # Primary CTA = live paperback until ebook is unblocked.
+            "amazon_link": "https://www.amazon.com/dp/B0GV9C3ZXP",
+            "asin": "B0GV9C3ZXP",
+            "paperback_asin": "B0GV9C3ZXP",
+            "paperback_link": "https://www.amazon.com/dp/B0GV9C3ZXP",
+            "kindle_asin": "B0GHPVL52F",
+            "kindle_blocked": True,
             "cover": "assets/tech/covers/ai-agents-in-production.jpg",
         },
         {
