@@ -655,9 +655,17 @@ TECH_BOOKS: dict[str, list[dict[str, str]]] = {
             "asin": "B0GSH9XQF2",
             "cover": "assets/tech/covers/prompt-engineering-basics.jpg",
         },
-        # ARCHIVED on KDP 2026-12-11 (Kindle B0GHPVL52F blocked; title archived to
-        # protect account — do not re-list or re-promo until explicitly restored).
-        # Was: AI Agents in Production … Kindle B0GHPVL52F / Paperback B0GV9C3ZXP
+        # KDP archived 2026-12-11 (Kindle blocked + paperback unpublished).
+        # Digital PDF live on Gumroad — do not re-list Amazon ASINs.
+        {
+            "title": "AI Agents in Production: Building Reliable, Scalable, and Secure LLM Agents",
+            "amazon_link": "",
+            "asin": "",
+            "gumroad_link": "https://picubiancamaria.gumroad.com/l/ai-agents-in-production",
+            "gumroad_only": True,
+            "cover": "assets/tech/covers/ai-agents-in-production.jpg",
+            "kdp_archived_asins": ["B0GHPVL52F", "B0GV9C3ZXP"],
+        },
         {
             "title": "LLM Engineering: The Definitive Guide to Building, Scaling, and Monitoring Production-Ready AI Systems",
             "amazon_link": "https://www.amazon.com/dp/B0GSL5DCHN",

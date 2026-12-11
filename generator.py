@@ -1576,7 +1576,15 @@ def enrich_tech_books() -> dict[str, list[dict[str, Any]]]:
         enriched: list[dict[str, Any]] = []
         for book in books:
             row = dict(book)
-            meta = load_tech_amazon_meta(str(book.get("asin") or ""))
+            asin_keys = [str(book.get("asin") or "").strip()]
+            asin_keys.extend(str(x).strip() for x in (book.get("kdp_archived_asins") or []))
+            meta = None
+            for key in asin_keys:
+                if not key:
+                    continue
+                meta = load_tech_amazon_meta(key)
+                if meta:
+                    break
             if meta:
                 plain = (meta.get("description_plain") or "").strip()
                 if plain:
@@ -2924,15 +2932,23 @@ def tech_books_jsonld(site: dict[str, Any]) -> str:
     pos = 1
     for series_name, books in config.TECH_BOOKS.items():
         for book in books:
+            gumroad_only = bool(book.get("gumroad_only"))
+            buy_url = (
+                str(book.get("gumroad_link") or "").strip()
+                if gumroad_only
+                else str(book.get("amazon_link") or "").strip()
+            )
+            if not buy_url:
+                continue
             item: dict[str, Any] = {
                 "@type": "Book",
                 "name": book["title"],
-                "url": book["amazon_link"],
+                "url": buy_url,
                 "bookFormat": "https://schema.org/EBook",
                 "inLanguage": "en",
                 "author": {"@type": "Person", "name": site["author"]},
                 "isPartOf": {"@type": "BookSeries", "name": series_name},
-                "identifier": book.get("asin") or "",
+                "identifier": book.get("asin") or book.get("gumroad_link") or "",
             }
             cover = (book.get("cover") or "").strip()
             if cover:
@@ -2940,6 +2956,13 @@ def tech_books_jsonld(site: dict[str, Any]) -> str:
             meta = load_tech_amazon_meta(str(book.get("asin") or ""))
             if meta and (meta.get("description_plain") or "").strip():
                 item["description"] = meta["description_plain"].strip()
+            elif gumroad_only:
+                # Reuse archived Amazon blurb when present under old paperback ASIN
+                for legacy in book.get("kdp_archived_asins") or []:
+                    meta = load_tech_amazon_meta(str(legacy))
+                    if meta and (meta.get("description_plain") or "").strip():
+                        item["description"] = meta["description_plain"].strip()
+                        break
             elements.append(
                 {
                     "@type": "ListItem",

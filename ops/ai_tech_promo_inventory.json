@@ -447,9 +447,12 @@
           "bytes": 3472794
         }
       ],
-      "site_linked": false,
+      "site_linked": true,
+      "gumroad_link": "https://picubiancamaria.gumroad.com/l/ai-agents-in-production",
+      "gumroad_only": true,
       "gaps": [
         "kdp_archived_2026_12_11",
+        "sold_on_gumroad_pdf",
         "local_epub_missing"
       ],
       "folder_cover_path": "D:\\Romane romance\\coperti serii AI books\\AI Agents in production.jpg",

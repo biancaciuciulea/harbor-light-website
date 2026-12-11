@@ -146,7 +146,8 @@
         {% for book in books %}
         <li class="tech-book{% if book.cover %} tech-book-has-cover{% endif %}">
           {% if book.cover %}
-          <a class="tech-book-cover-link" href="{{ book.amazon_link }}" rel="noopener" target="_blank" aria-label="{{ book.title }} on Amazon">
+          {% set book_cta = book.gumroad_link if book.gumroad_only else book.amazon_link %}
+          <a class="tech-book-cover-link" href="{{ book_cta }}" rel="noopener" target="_blank" aria-label="{{ book.title }}{% if book.gumroad_only %} on Gumroad{% else %} on Amazon{% endif %}">
             <img
               class="tech-book-cover"
               src="{{ base_path }}{{ book.cover }}"
@@ -161,9 +162,11 @@
           <div class="tech-book-body">
             <h3>{{ book.title }}</h3>
             {% if book.blurb %}<p class="section-note">{{ book.blurb }}</p>{% endif %}
-            <p class="fine">{% if book.kindle_blocked %}Paperback {{ book.asin }}{% if book.kindle_asin %} · Kindle {{ book.kindle_asin }} (unavailable){% endif %}{% else %}ASIN {{ book.asin }}{% if book.paperback_asin %} · Paperback {{ book.paperback_asin }}{% endif %}{% endif %}</p>
+            <p class="fine">{% if book.gumroad_only %}Digital PDF on Gumroad{% elif book.kindle_blocked %}Paperback {{ book.asin }}{% if book.kindle_asin %} · Kindle {{ book.kindle_asin }} (unavailable){% endif %}{% else %}ASIN {{ book.asin }}{% if book.paperback_asin %} · Paperback {{ book.paperback_asin }}{% endif %}{% endif %}</p>
             <div class="cta-row">
-              {% if book.kindle_blocked %}
+              {% if book.gumroad_only and book.gumroad_link %}
+              <a class="btn btn-buy btn-compact" href="{{ book.gumroad_link | gumroad_checkout }}" rel="noopener" target="_blank">Get on Gumroad · PDF</a>
+              {% elif book.kindle_blocked %}
               <a class="btn btn-amazon btn-compact" href="{{ book.amazon_link }}" rel="noopener" target="_blank">View on Amazon · Paperback</a>
               {% else %}
               <a class="btn btn-amazon btn-compact" href="{{ book.amazon_link }}" rel="noopener" target="_blank">View on Amazon Kindle</a>
