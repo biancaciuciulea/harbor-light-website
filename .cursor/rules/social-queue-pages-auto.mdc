@@ -1,0 +1,24 @@
+# social_queue → GitHub Pages (auto)
+
+## Law (do not wait to be asked)
+
+Instagram LIVE needs a public HTTPS MP4. Whenever an IG reel is hosted under
+`docs/assets/social_queue/`:
+
+1. **Commit + push** that folder (and `assets/social_queue/` mirror) immediately.
+2. **Wait** until `https://picubiancamaria.com/assets/social_queue/<file>` returns HTTP 200.
+3. Then publish / heal — never leave an open `ig_needs_pages_deploy` human alert if push works.
+
+## Wired
+
+- `ops/social_scheduler/core/heal.py` → `ensure_instagram_https` (host + deploy + wait)
+- `publishers/meta_publisher.py` — calls it before every IG LIVE
+- `scheduler_runner.py` — proactive prehost of next IG rows each LIVE tick
+- CLI: `python ops/social_scheduler/_host_ig_social_queue.py`
+
+## Do not
+
+- Ask the user to “push social_queue pe Pages”
+- Mark IG ready before the public URL is live
+- Commit unrelated dirty worktree files — surgical paths only
+---
