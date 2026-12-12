@@ -141,6 +141,9 @@ SITE = {
         # Book 3 DE Live 2026-12-11 (Kindle + Paperback)
         "https://www.amazon.com/dp/B0HVNHQ31T",
         "https://www.amazon.com/dp/B0HVP2FMXZ",
+        # Book 3 FR Live 2026-12-12 (Kindle + Paperback)
+        "https://www.amazon.com/dp/B0HVR1F41F",
+        "https://www.amazon.com/dp/B0HVTMBFJG",
         "https://www.amazon.com/dp/B0HL4NWK55",
         # Book 1 paperbacks (EN + ES modified editions live)
         "https://www.amazon.com/dp/B0HDL7349V",
@@ -954,10 +957,10 @@ HARBOR_SERIES: list[dict] = [
             "Soft Hour clinic as empire battleground",
             "Established bond · visible cost",
             "Mercy priced in blood and paperwork",
-            "EN Cinematic Soft Hour on Gumroad (24 chapters); Kindle EN + DE + IT (paperback DE + IT). Spotify Soft Hour sample live (trailer + Ch1–Ch2).",
+            "EN Cinematic Soft Hour on Gumroad (24 chapters); Kindle EN + DE + FR + IT (paperback DE + FR + IT). Spotify Soft Hour sample live (trailer + Ch1–Ch2).",
         ],
         "after": (
-            "After Book 3: Spotify sample → Gumroad Soft Hour EN (24 chapters) + Kindle EN/DE/IT, then finish on Kindle with Book 4 "
+            "After Book 3: Spotify sample → Gumroad Soft Hour EN (24 chapters) + Kindle EN/DE/FR/IT, then finish on Kindle with Book 4 "
             "(Soft Gate / Holding squeeze · HEA that still costs)."
         ),
         "editions": [
@@ -976,6 +979,15 @@ HARBOR_SERIES: list[dict] = [
                 "cover": "assets/harbor/book3-de.jpg",
                 "amazon": "https://www.amazon.com/dp/B0HVNHQ31T",
                 "paperback": "https://www.amazon.com/dp/B0HVP2FMXZ",
+                "gumroad": "",
+                "spotify": "",
+            },
+            {
+                "lang": "fr",
+                "label": "Français",
+                "cover": "assets/harbor/book3-fr.jpg",
+                "amazon": "https://www.amazon.com/dp/B0HVR1F41F",
+                "paperback": "https://www.amazon.com/dp/B0HVTMBFJG",
                 "gumroad": "",
                 "spotify": "",
             },
@@ -1045,7 +1057,7 @@ HARBOR_READING_ORDER: list[dict] = [
         "book": 3,
         "label": "Then — Book 3",
         "short_title": "Soft Hour",
-        "formats": "Spotify sample · Gumroad Soft Hour EN · Kindle EN/IT",
+        "formats": "Spotify sample · Gumroad Soft Hour EN · Kindle EN/DE/FR/IT",
         "note": "Soft Hour clinic under empire. Established bond.",
     },
     {
