@@ -1467,6 +1467,10 @@ def hub_template_ctx(**extra: Any) -> dict[str, Any]:
         "faq_path": config.FAQ_PATH,
         "privacy_path": getattr(config, "PRIVACY_PATH", "privacy.html"),
         "terms_path": getattr(config, "TERMS_PATH", "terms.html"),
+        "tiktok_path": getattr(config, "TIKTOK_PATH", "tiktok.html"),
+        "tiktok_callback_path": getattr(
+            config, "TIKTOK_CALLBACK_PATH", "tiktok-callback.html"
+        ),
         "arc_path": getattr(config, "ARC_PATH", "arc.html"),
         "sample_path_en": getattr(config, "HARBOR_SAMPLE_PATH", "harbor-light-sample-chapter-1.html"),
         "glossary_path": getattr(config, "HARBOR_GLOSSARY_PATH", "harbor-light-glossary.html"),
@@ -3129,6 +3133,8 @@ def render_all(shows: list[dict[str, Any]]) -> None:
     faq_path = config.FAQ_PATH
     privacy_path = getattr(config, "PRIVACY_PATH", "privacy.html")
     terms_path = getattr(config, "TERMS_PATH", "terms.html")
+    tiktok_path = getattr(config, "TIKTOK_PATH", "tiktok.html")
+    tiktok_callback_path = getattr(config, "TIKTOK_CALLBACK_PATH", "tiktok-callback.html")
     arc_path = getattr(config, "ARC_PATH", "arc.html")
     book_count = sum(len(v) for v in config.TECH_BOOKS.values())
     hub_paths = hub_template_ctx()
@@ -3226,6 +3232,26 @@ def render_all(shows: list[dict[str, Any]]) -> None:
             **hub_paths,
         ),
         encoding="utf-8",
+    )
+
+    tiktok_ctx = {
+        "site": config.SITE,
+        "year": year,
+        "base_path": "./",
+        "tiktok_client_key": getattr(config, "TIKTOK_CLIENT_KEY", ""),
+        "tiktok_redirect_uri": getattr(
+            config,
+            "TIKTOK_REDIRECT_URI",
+            "https://picubiancamaria.com/tiktok-callback.html",
+        ),
+        "tiktok_scopes": getattr(config, "TIKTOK_SCOPES", "user.info.basic,video.upload"),
+        **hub_paths,
+    }
+    tiktok_tpl = env.get_template("tiktok.html")
+    (OUT / tiktok_path).write_text(tiktok_tpl.render(**tiktok_ctx), encoding="utf-8")
+    tiktok_cb_tpl = env.get_template("tiktok_callback.html")
+    (OUT / tiktok_callback_path).write_text(
+        tiktok_cb_tpl.render(**tiktok_ctx), encoding="utf-8"
     )
 
     # ARC language hubs (/arc.html + /de/arc.html …) + deep links (/arc/bookN-lang.html)
@@ -3957,6 +3983,8 @@ def render_all(shows: list[dict[str, Any]]) -> None:
         "Allow: /",
         "Disallow: /arc-files/",
         "Disallow: /paste/",
+        "Disallow: /tiktok.html",
+        "Disallow: /tiktok-callback.html",
         "",
         "# Generative / AI crawlers — explicit allow for discovery",
         "User-agent: GPTBot",

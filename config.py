@@ -1823,6 +1823,13 @@ FAQ_PATH = "faq.html"
 # (must not equal each other or the site homepage)
 PRIVACY_PATH = "privacy.html"
 TERMS_PATH = "terms.html"
+# PicuContentStudio Login Kit pages (unlisted; App Review + operator connect).
+# Client key is public by TikTok Login Kit design. Never put the client secret here.
+TIKTOK_PATH = "tiktok.html"
+TIKTOK_CALLBACK_PATH = "tiktok-callback.html"
+TIKTOK_CLIENT_KEY = "awtfo2sz2f9zirje"
+TIKTOK_REDIRECT_URI = "https://picubiancamaria.com/tiktok-callback.html"
+TIKTOK_SCOPES = "user.info.basic,video.upload"
 # Advanced Reader Copy hubs — EN + DE/FR/ES/IT (never RO). Edition deep links: arc/bookN-lang.html
 ARC_PATH = "arc.html"
 ARC_DIR = "arc"

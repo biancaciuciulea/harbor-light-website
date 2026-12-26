@@ -2,6 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /arc-files/
 Disallow: /paste/
+Disallow: /tiktok.html
+Disallow: /tiktok-callback.html
 
 # Generative / AI crawlers — explicit allow for discovery
 User-agent: GPTBot
