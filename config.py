@@ -1827,7 +1827,9 @@ TERMS_PATH = "terms.html"
 # Client key is public by TikTok Login Kit design. Never put the client secret here.
 TIKTOK_PATH = "tiktok.html"
 TIKTOK_CALLBACK_PATH = "tiktok-callback.html"
-TIKTOK_CLIENT_KEY = "awtfo2sz2f9zirje"
+# Sandbox PicuReview key — required while Production status is Not approved.
+# Production key stays out of the live Login Kit until TikTok approves the app.
+TIKTOK_CLIENT_KEY = "sbaw11518mph5cfss"
 TIKTOK_REDIRECT_URI = "https://picubiancamaria.com/tiktok-callback.html"
 TIKTOK_SCOPES = "user.info.basic,video.upload"
 # Advanced Reader Copy hubs — EN + DE/FR/ES/IT (never RO). Edition deep links: arc/bookN-lang.html
