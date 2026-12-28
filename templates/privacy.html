@@ -22,20 +22,20 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="{{ base_path }}index.html">
-        <span class="brand-mark">{{ site.author }}</span>
-        <span class="brand-sub">Privacy</span>
-      </a>
+      {% with brand_mark=site.author, brand_sub='Privacy' %}
+      {% include "_brand.html" %}
+      {% endwith %}
       {% include "_nav_hub.html" %}
     </div>
   </header>
 
   <main id="main" class="wrap">
     <section class="hero hero-home">
+      {% include "_app_icon_legal.html" %}
       <div class="hero-copy">
         <p class="eyebrow">Legal</p>
         <h1>Privacy Policy — PicuContentStudio</h1>
-        <p class="lede">This Privacy Policy applies to <strong>PicuContentStudio</strong>. It covers {{ site.custom_domain }}, the Pinterest publishing tool used for Harbor Light, and TikTok Login Kit used to upload promotional teasers for titles on this website.</p>
+        <p class="lede">This Privacy Policy applies to <strong>PicuContentStudio</strong>, the public publishing studio for the catalog on {{ site.custom_domain }}. It covers this website, Pinterest publishing for Harbor Light titles, and TikTok Login Kit used to upload promotional teasers for titles listed here.</p>
       </div>
     </section>
 
@@ -45,7 +45,7 @@
         This site is run by <strong>{{ site.author }}</strong> (independent author).
         Official hub: <a href="{{ site.base_url }}/">{{ site.custom_domain }}</a>.
       </p>
-      <p class="section-note">Last updated: 2026-12-27.</p>
+      <p class="section-note">Last updated: 2026-12-28.</p>
     </section>
 
     <section class="shop" aria-labelledby="site-heading">
@@ -61,15 +61,15 @@
     <section class="shop" aria-labelledby="tiktok-heading">
       <h2 id="tiktok-heading">PicuContentStudio TikTok Login Kit</h2>
       <p class="section-note">
-        PicuContentStudio is the content studio for the public catalog on {{ site.custom_domain }}:
-        Harbor Light books, 9D music, and AI/tech Kindle titles. Brand operators authorize the
-        Harbor Soft Hour TikTok account, and separately the 9D music / AI TikTok account, with
-        Login Kit. After consent, the studio uploads promotional teasers for titles listed on this website.
+        PicuContentStudio is the public publishing studio for the catalog on {{ site.custom_domain }}:
+        Harbor Light books, 9D music, and AI/tech Kindle titles. Catalog TikTok accounts authorize
+        the Harbor Soft Hour account, and separately the 9D music / AI account, with Login Kit.
+        After consent, the studio uploads promotional teasers for titles listed on this website so readers can find those titles.
       </p>
       <ul class="facts-list">
-        <li><strong>What is collected:</strong> after a brand account authorizes Login Kit, TikTok returns an account identifier and OAuth tokens so the studio can upload that brand’s teaser.</li>
-        <li><strong>What is stored:</strong> access and refresh tokens stay on the operator computer. They are not published on this website and not sold.</li>
-        <li><strong>Scopes:</strong> <code>user.info.basic</code> (display name and avatar) and <code>video.upload</code> (inbox draft upload) for the connected brand account only.</li>
+        <li><strong>What is collected:</strong> after a catalog TikTok account authorizes Login Kit, TikTok returns an account identifier and OAuth tokens so the studio can upload that catalog’s teaser.</li>
+        <li><strong>What is stored:</strong> access and refresh tokens stay in the PicuContentStudio publishing environment. They are not published on this website and not sold.</li>
+        <li><strong>Scopes:</strong> <code>user.info.basic</code> (display name and avatar) and <code>video.upload</code> (inbox draft upload) for the connected catalog account only.</li>
         <li>TikTok users interact with TikTok under TikTok’s own terms and privacy policy.</li>
       </ul>
     </section>
@@ -81,7 +81,7 @@
         After the catalog Pinterest account authorizes the tool, pins are created on boards for those titles.
       </p>
       <ul class="facts-list">
-        <li><strong>What is stored:</strong> Pinterest OAuth access and refresh tokens for the connected catalog account, kept on the operator computer.</li>
+        <li><strong>What is stored:</strong> Pinterest OAuth access and refresh tokens for the connected catalog account, kept in the PicuContentStudio publishing environment.</li>
         <li><strong>What is not done:</strong> tokens are not uploaded to this website, not shared with site visitors, and not sold.</li>
         <li><strong>Purpose:</strong> authenticate the catalog account so the studio can create pins for titles on this website.</li>
         <li>Pinterest users interact with Pinterest under Pinterest's own terms and privacy policy.</li>

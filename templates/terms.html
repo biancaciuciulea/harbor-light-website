@@ -22,20 +22,20 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="{{ base_path }}index.html">
-        <span class="brand-mark">{{ site.author }}</span>
-        <span class="brand-sub">Terms</span>
-      </a>
+      {% with brand_mark=site.author, brand_sub='Terms' %}
+      {% include "_brand.html" %}
+      {% endwith %}
       {% include "_nav_hub.html" %}
     </div>
   </header>
 
   <main id="main" class="wrap">
     <section class="hero hero-home">
+      {% include "_app_icon_legal.html" %}
       <div class="hero-copy">
         <p class="eyebrow">Legal · PicuContentStudio</p>
         <h1>Terms of Service — PicuContentStudio</h1>
-        <p class="lede">These Terms of Service apply to <strong>PicuContentStudio</strong> and to {{ site.custom_domain }} and related author products. Distinct from the <a href="{{ base_path }}{{ privacy_path | default('privacy.html') }}">Privacy Policy</a>.</p>
+        <p class="lede">These Terms of Service apply to <strong>PicuContentStudio</strong>, the public publishing studio for {{ site.custom_domain }} and related author products. Distinct from the <a href="{{ base_path }}{{ privacy_path | default('privacy.html') }}">Privacy Policy</a>.</p>
       </div>
     </section>
 
@@ -45,7 +45,7 @@
         This site is run by <strong>{{ site.author }}</strong> (independent author).
         Official hub: <a href="{{ site.base_url }}/">{{ site.custom_domain }}</a>.
       </p>
-      <p class="section-note">Last updated: 2026-12-27.</p>
+      <p class="section-note">Last updated: 2026-12-28.</p>
     </section>
 
     <section class="shop" aria-labelledby="use-heading">
@@ -55,7 +55,7 @@
         <li>Do not scrape, mirror, or redistribute site content (including sample chapters, blurbs, and covers) without written permission.</li>
         <li>Forms (chapter alerts, ARC signup) must be used honestly. Fake or abusive submissions may be discarded.</li>
         <li>This site is for adults (18+). Harbor Light is dark romance with mature themes.</li>
-        <li>PicuContentStudio TikTok connect pages authorize the Harbor Soft Hour and 9D brand accounts so promotional teasers for titles on this website can be uploaded. Connecting a TikTok account is subject to TikTok’s terms.</li>
+        <li>PicuContentStudio TikTok connect pages authorize the Harbor Soft Hour and 9D catalog accounts so promotional teasers for titles on this website can be uploaded for the public catalog. Connecting a TikTok account is subject to TikTok’s terms.</li>
       </ul>
     </section>
 

@@ -20,6 +20,10 @@ Review-ul cere:
 
 **Lege:** nu mai filma `ops/tiktok_demo/index.html` și nu mai deschide `127.0.0.1` în clipul de review.
 
+**Lege App Review (2026-12-27):** Privacy și Terms de pe site-ul live nu trebuie să descrie PicuContentStudio ca uz personal / privat / „not a public multi-user product”. TikTok respinge aplicațiile pentru private or personal use.
+
+**Lege App Review (2026-12-28):** aceeași iconiță trimisă la review trebuie să fie vizibilă pe site (header + homepage), ca favicon în tab, și în header sau în top pe **Privacy** și **Terms**. Vezi `.cursor/rules/tiktok-app-review-icon.mdc`.
+
 ## Portal (înainte de filmare)
 
 1. App **PicuContentStudio** → **Sandbox**.

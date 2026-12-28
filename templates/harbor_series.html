@@ -29,10 +29,9 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="{{ base_path }}index.html">
-        <span class="brand-mark">Harbor Light</span>
-        <span class="brand-sub">Full series</span>
-      </a>
+      {% with brand_mark='Harbor Light', brand_sub='Full series' %}
+      {% include "_brand.html" %}
+      {% endwith %}
       {% include "_nav_hub.html" %}
     </div>
   </header>

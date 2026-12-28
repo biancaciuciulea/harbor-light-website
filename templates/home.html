@@ -44,10 +44,9 @@
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="{{ base_path }}index.html">
-        <span class="brand-mark">{{ site.author }}</span>
-        <span class="brand-sub">Author hub</span>
-      </a>
+      {% with brand_mark=site.author, brand_sub='Author hub' %}
+      {% include "_brand.html" %}
+      {% endwith %}
       {% include "_nav_hub.html" %}
     </div>
   </header>
@@ -183,6 +182,31 @@
         <h2>AI &amp; Tech Books</h2>
         <p class="card-desc">14 published titles + prompt companion and production repo kits.</p>
       </a>
+    </section>
+
+    <section class="shop" aria-labelledby="studio-heading">
+      <div class="studio-card">
+        <img
+          src="{{ base_path }}assets/picucontentstudio-icon.png"
+          width="88"
+          height="88"
+          alt="PicuContentStudio app icon"
+          decoding="async"
+        >
+        <div>
+          <p class="badge">PicuContentStudio</p>
+          <h2 id="studio-heading">Public catalog publishing studio</h2>
+          <p class="section-note">
+            PicuContentStudio publishes promotional teasers and pins for the Harbor Light, 9D House, and AI Kindle titles listed on this website.
+            Privacy Policy and Terms of Service use this same app icon.
+          </p>
+          <p class="section-note">
+            <a href="{{ base_path }}privacy.html">Privacy Policy</a>
+            ·
+            <a href="{{ base_path }}terms.html">Terms of Service</a>
+          </p>
+        </div>
+      </div>
     </section>
 
     <p class="lang-jump section-note">

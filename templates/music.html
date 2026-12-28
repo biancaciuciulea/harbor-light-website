@@ -35,10 +35,9 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="{{ base_path }}index.html">
-        <span class="brand-mark">{{ site.author }}</span>
-        <span class="brand-sub">Music</span>
-      </a>
+      {% with brand_mark=site.author, brand_sub='Music' %}
+      {% include "_brand.html" %}
+      {% endwith %}
       {% include "_nav_hub.html" %}
     </div>
   </header>

@@ -1,0 +1,35 @@
+---
+description: TikTok App Review — same app icon on site, favicon, Privacy, Terms. No personal-use wording.
+alwaysApply: true
+---
+
+# TikTok App Review — icon + public studio (law)
+
+## Why (FAIL 2026-12-28)
+
+Reviewer rejected PicuContentStudio Production:
+
+- App icon missing / not clearly displayed on the website, browser tab (favicon), Privacy Policy, or Terms of Service
+- Same icon submitted for review must appear on the website, as favicon, and in the header or at the top of **both** Privacy and Terms
+- Apps intended for personal use or internal company use are not eligible
+
+Root source: templates had no favicon (`/favicon.ico` 404) and no PicuContentStudio icon on home / Privacy / Terms. Copy also used “operator” language.
+
+## Law (do not wait to be asked)
+
+The **same** submitted icon (`ops/tiktok_app_icon_1024.png` → `assets/picucontentstudio-icon.png`) MUST stay live at:
+
+1. Site header on public pages (`templates/_brand.html`)
+2. Browser tab favicon (`static_root/favicon.ico` + `templates/_analytics.html`)
+3. Top of `privacy.html` and `terms.html` (`templates/_app_icon_legal.html`)
+4. Homepage PicuContentStudio card (`templates/home.html`)
+
+Privacy / Terms / TikTok pages describe PicuContentStudio as the **public catalog publishing studio**. Forbidden: personal use, private use, internal company use, “not a public product”.
+
+After any icon or legal-page change: `python generator.py`, commit + push so GitHub Pages deploys before the next App Review submit.
+
+## Do not
+
+- Ship a new TikTok app icon that is not the file on the live site
+- Leave `/favicon.ico` 404
+- Hand-edit `docs/privacy.html` / `docs/terms.html` and skip the templates

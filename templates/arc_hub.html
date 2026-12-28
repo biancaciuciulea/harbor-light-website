@@ -23,10 +23,9 @@
 <body class="page-arc">
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="{{ base_path }}index.html">
-        <span class="brand-mark">{{ site.author }}</span>
-        <span class="brand-sub">{{ page.brand_sub }}</span>
-      </a>
+      {% with brand_mark=site.author, brand_sub=page.brand_sub %}
+      {% include "_brand.html" %}
+      {% endwith %}
       {% include "_nav_hub.html" %}
     </div>
   </header>

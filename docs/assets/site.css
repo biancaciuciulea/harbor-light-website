@@ -52,12 +52,40 @@ a:hover { color: var(--ink); }
   position: relative;
   flex-wrap: nowrap;
 }
-.brand { text-decoration: none; color: inherit; display: grid; gap: 0.1rem; }
+.brand {
+  text-decoration: none; color: inherit;
+  display: flex; align-items: center; gap: 0.7rem;
+}
+.brand-icon {
+  width: 40px; height: 40px; border-radius: 9px;
+  object-fit: cover; flex: 0 0 auto;
+  box-shadow: 0 0 0 1px rgba(212, 175, 95, 0.45);
+}
+.brand-text { display: grid; gap: 0.1rem; }
 .brand-mark {
   font-family: var(--font-display);
   font-size: 1.55rem; font-weight: 700; letter-spacing: 0.02em;
 }
 .brand-sub { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; }
+.app-icon-hero {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem;
+  margin: 0 0 1.1rem;
+}
+.app-icon-hero img {
+  width: 112px; height: 112px; border-radius: 22px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(212, 175, 95, 0.5);
+}
+.app-icon-caption {
+  margin: 0; font-family: var(--font-display); font-size: 1.15rem; letter-spacing: 0.04em;
+}
+.studio-card {
+  display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+}
+.studio-card img {
+  width: 88px; height: 88px; border-radius: 18px; object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(212, 175, 95, 0.5);
+}
 
 .nav-toggle {
   display: none;

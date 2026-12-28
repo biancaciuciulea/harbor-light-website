@@ -16,10 +16,9 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="{{ base_path }}index.html">
-        <span class="brand-mark">{{ site.author }}</span>
-        <span class="brand-sub">PicuContentStudio</span>
-      </a>
+      {% with brand_mark=site.author, brand_sub='PicuContentStudio' %}
+      {% include "_brand.html" %}
+      {% endwith %}
       {% include "_nav_hub.html" %}
     </div>
   </header>
@@ -27,7 +26,8 @@
   <main id="main" class="wrap">
     <section class="hero hero-home">
       <div class="hero-copy">
-        <p class="eyebrow">Studio operator · OAuth callback</p>
+        {% include "_app_icon_legal.html" %}
+        <p class="eyebrow">PicuContentStudio · OAuth callback</p>
         <h1 id="cb-title">TikTok authorization</h1>
         <p class="lede" id="cb-lede">Checking the Login Kit response…</p>
       </div>
@@ -75,7 +75,7 @@
       var stateOk = !expected || expected === state;
       document.getElementById("cb-title").textContent = stateOk ? "TikTok account authorized" : "State mismatch";
       document.getElementById("cb-lede").textContent = stateOk
-        ? "Login Kit returned to picubiancamaria.com. PicuContentStudio can now exchange this code on the operator machine and call the Content Posting API."
+        ? "Login Kit returned to picubiancamaria.com. PicuContentStudio can now exchange this code and call the Content Posting API."
         : "The returned state did not match this browser session. Start Connect again.";
       add("Brand slot: " + (brand === "nine_d" ? "9D music + AI" : "Harbor Soft Hour"));
       add("Granted scopes: " + (scopes || "(not returned)"));

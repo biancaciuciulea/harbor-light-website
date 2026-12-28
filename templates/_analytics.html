@@ -1,4 +1,7 @@
 {# Site-wide head extras (all pages include this partial) #}
+<link rel="icon" href="{{ base_path | default('./') }}favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ base_path | default('./') }}assets/favicon-32.png">
+<link rel="apple-touch-icon" href="{{ base_path | default('./') }}assets/apple-touch-icon.png">
 <meta name="p:domain_verify" content="965e64488856c06c29aba08dd02fe940"/>
 {# One Google tag per page: GTM container loads gtm.js; GA4 measurement ID via gtag('config') #}
 {% if site.gtm_id %}
