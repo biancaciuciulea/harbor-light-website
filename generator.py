@@ -2008,6 +2008,7 @@ def write_paste_bundle(site: dict[str, Any]) -> list[str]:
     )
     (paste_dir / "README.txt").write_text("\n".join(index_lines), encoding="utf-8")
     written.append(f"{site['base_url']}/paste/README.txt")
+    (paste_dir / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     return written
 
 
@@ -2022,6 +2023,8 @@ def build_llms_txt(site: dict[str, Any]) -> str:
         f"- Official site: {base}/",
         f"- About: {base}/{config.ABOUT_PATH}",
         f"- FAQ: {base}/{config.FAQ_PATH}",
+        f"- Privacy Policy: {base}/{getattr(config, 'PRIVACY_PATH', 'privacy.html')}",
+        f"- Terms of Service: {base}/{getattr(config, 'TERMS_PATH', 'terms.html')}",
         f"- ARC team hubs (Harbor Light; no RO): {base}/arc.html · {base}/de/arc.html · {base}/fr/arc.html · {base}/es/arc.html · {base}/it/arc.html",
         f"- ARC deep links: {base}/arc/book1-en.html … bookN-lang.html",
         f"- Harbor Light romance series: {base}/{config.HARBOR_SERIES_PATH}",
@@ -3990,24 +3993,31 @@ def render_all(shows: list[dict[str, Any]]) -> None:
         "User-agent: GPTBot",
         "Allow: /",
         "Disallow: /arc-files/",
+        "Disallow: /paste/",
         "User-agent: ChatGPT-User",
         "Allow: /",
         "Disallow: /arc-files/",
+        "Disallow: /paste/",
         "User-agent: Google-Extended",
         "Allow: /",
         "Disallow: /arc-files/",
+        "Disallow: /paste/",
         "User-agent: anthropic-ai",
         "Allow: /",
         "Disallow: /arc-files/",
+        "Disallow: /paste/",
         "User-agent: ClaudeBot",
         "Allow: /",
         "Disallow: /arc-files/",
+        "Disallow: /paste/",
         "User-agent: PerplexityBot",
         "Allow: /",
         "Disallow: /arc-files/",
+        "Disallow: /paste/",
         "User-agent: Bytespider",
         "Allow: /",
         "Disallow: /arc-files/",
+        "Disallow: /paste/",
         "",
         f"Sitemap: {config.SITE['base_url']}/sitemap.xml",
         "",
@@ -4022,8 +4032,10 @@ def render_all(shows: list[dict[str, Any]]) -> None:
         for u in all_urls
         if "/paste/" not in u and "/arc-files/" not in u
     ]
+    lastmod = datetime.now(timezone.utc).date().isoformat()
     url_xml = "\n".join(
-        f"  <url><loc>{html.escape(u)}</loc></url>" for u in public_urls
+        f"  <url><loc>{html.escape(u)}</loc><lastmod>{lastmod}</lastmod></url>"
+        for u in public_urls
     )
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
