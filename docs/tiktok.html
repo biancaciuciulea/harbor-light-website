@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PicuContentStudio — Connect TikTok</title>
-  <meta name="description" content="PicuContentStudio: connect a catalog TikTok account with Login Kit, then publish teasers with the Content Posting API.">
+  <title>Picu Bianca-Maria Studio — Connect TikTok</title>
+  <meta name="description" content="Picu Bianca-Maria Studio: connect a catalog TikTok account with Login Kit, then upload drafts with the Content Posting API.">
   <link rel="canonical" href="https://picubiancamaria.com/tiktok.html">
   <meta name="robots" content="noindex,nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,6 +30,7 @@
 <script defer src="./assets/ga-events.js"></script>
 
 
+<style>#brand-heading,#preview{scroll-margin-top:110px}.hero-copy .app-icon-caption{display:none}</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -42,12 +43,12 @@
     src="./assets/picucontentstudio-icon.png"
     width="40"
     height="40"
-    alt="PicuContentStudio"
+    alt="Picu Bianca-Maria Studio"
     decoding="async"
   >
   <span class="brand-text">
     <span class="brand-mark">Picu Bianca-Maria</span>
-    <span class="brand-sub">PicuContentStudio</span>
+    <span class="brand-sub">Picu Bianca-Maria Studio</span>
   </span>
 </a>
       
@@ -116,30 +117,26 @@
   <main id="main" class="wrap">
     <section class="hero hero-home">
       <div class="hero-copy">
-        <div class="app-icon-hero" aria-label="PicuContentStudio app icon">
+        <div class="app-icon-hero" aria-label="Picu Bianca-Maria Studio app icon">
   <img
     src="./assets/picucontentstudio-icon.png"
     width="112"
     height="112"
-    alt="PicuContentStudio app icon"
+    alt="Picu Bianca-Maria Studio app icon"
     decoding="async"
   >
-  <p class="app-icon-caption">PicuContentStudio</p>
+  <p class="app-icon-caption">Picu Bianca-Maria Studio</p>
 </div>
-        <p class="eyebrow">PicuContentStudio · Login Kit</p>
-        <h1>Connect a catalog TikTok account</h1>
-        <p class="lede">
-          PicuContentStudio authorizes <strong>one catalog account at a time</strong>.
-          Harbor Soft Hour posts stay on the Harbor TikTok. 9D music and AI/tech posts stay on the 9D TikTok.
-          After TikTok consent, this site returns to
-          <a href="./tiktok-callback.html">tiktok-callback.html</a>.
-        </p>
+        <h1>Picu Bianca-Maria Studio</h1>
+        <p class="lede">Preview a book trailer or music video. The author connects one catalog account at a time and sends drafts using a separate upload tool. Final editing and posting happen in TikTok.</p>
+        <p><a class="btn btn-primary" href="#brand-heading">Log in with TikTok</a> <a class="btn btn-ghost" href="#preview">Preview a video</a></p>
+        <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a>
       </div>
     </section>
 
     <section class="shop" aria-labelledby="brand-heading">
       <h2 id="brand-heading">1 · Choose brand</h2>
-      <p class="section-note">Never mix romance and music/AI on the same TikTok account or post.</p>
+      <p class="section-note">Select the catalog that matches the account you will authorize.</p>
       <p>
         <button type="button" class="btn btn-primary" id="brand-harbor" data-brand="harbor">Harbor Soft Hour</button>
         <button type="button" class="btn btn-ghost" id="brand-nine-d" data-brand="nine_d">9D music + AI</button>
@@ -148,10 +145,10 @@
     </section>
 
     <section class="shop" aria-labelledby="login-heading">
-      <h2 id="login-heading">2 · TikTok Login Kit</h2>
+      <h2 id="login-heading">2 · Authorize on TikTok</h2>
       <p class="section-note">
-        Continue with TikTok opens the real TikTok authorization page.
-        Sandbox target users are allowed for App Review.
+        Connect TikTok account opens TikTok for consent.
+        Sandbox access is limited to registered testers.
         Requested scopes: <code>user.info.basic,video.upload</code>.
       </p>
       <p>
@@ -160,6 +157,32 @@
       <p class="section-note" id="login-status" role="status"></p>
     </section>
 
+    <section class="shop" id="preview">
+      <h2>Video preview</h2>
+      <p>Check framing and playback before transfer. This preview stays on your device. Selecting a file does not upload it.</p>
+      <label for="clip">MP4 video</label>
+      <input id="clip" type="file" accept="video/mp4" style="max-width:100%">
+      <p id="details" role="status"></p>
+      <video id="player" style="width:100%;max-height:48vh" controls playsinline hidden></video>
+      <script>
+      (() => {
+        const input=document.getElementById('clip'), v=document.getElementById('player'), info=document.getElementById('details');
+        let url;
+        input.onchange=()=>{
+          v.pause(); v.hidden=true; info.textContent='';
+          if(url) URL.revokeObjectURL(url);
+          const file=input.files[0];
+          if(!file) return;
+          v.onloadedmetadata=()=>{
+            info.textContent=v.videoWidth+' × '+v.videoHeight+' px · '+v.duration.toFixed(1)+' s · '+(file.size/1000000).toFixed(1)+' MB';
+            v.hidden=false;
+          };
+          v.onerror=()=>{info.textContent='Cannot preview this file. Choose a playable MP4.'};
+          url=URL.createObjectURL(file); v.src=url;
+        };
+      })();
+      </script>
+    </section>
     <section class="shop" aria-labelledby="legal-heading">
       <h2 id="legal-heading">Legal</h2>
       <p class="section-note">

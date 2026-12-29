@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PicuContentStudio — TikTok authorization</title>
+  <title>Picu Bianca-Maria Studio — TikTok authorization</title>
   <meta name="robots" content="noindex,nofollow">
   <link rel="canonical" href="https://picubiancamaria.com/tiktok-callback.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,6 +29,7 @@
 <script defer src="./assets/ga-events.js"></script>
 
 
+<style>#copy-code[hidden]{display:none!important}</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -41,12 +42,12 @@
     src="./assets/picucontentstudio-icon.png"
     width="40"
     height="40"
-    alt="PicuContentStudio"
+    alt="Picu Bianca-Maria Studio"
     decoding="async"
   >
   <span class="brand-text">
     <span class="brand-mark">Picu Bianca-Maria</span>
-    <span class="brand-sub">PicuContentStudio</span>
+    <span class="brand-sub">Picu Bianca-Maria Studio</span>
   </span>
 </a>
       
@@ -115,17 +116,17 @@
   <main id="main" class="wrap">
     <section class="hero hero-home">
       <div class="hero-copy">
-        <div class="app-icon-hero" aria-label="PicuContentStudio app icon">
+        <div class="app-icon-hero" aria-label="Picu Bianca-Maria Studio app icon">
   <img
     src="./assets/picucontentstudio-icon.png"
     width="112"
     height="112"
-    alt="PicuContentStudio app icon"
+    alt="Picu Bianca-Maria Studio app icon"
     decoding="async"
   >
-  <p class="app-icon-caption">PicuContentStudio</p>
+  <p class="app-icon-caption">Picu Bianca-Maria Studio</p>
 </div>
-        <p class="eyebrow">PicuContentStudio · OAuth callback</p>
+        <p class="eyebrow">Picu Bianca-Maria Studio · OAuth callback</p>
         <h1 id="cb-title">TikTok authorization</h1>
         <p class="lede" id="cb-lede">Checking the Login Kit response…</p>
       </div>
@@ -191,6 +192,7 @@
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
+      if (location.search) history.replaceState(null, "", location.pathname);
       var code = params.get("code") || "";
       var state = params.get("state") || "";
       var scopes = params.get("scopes") || params.get("scope") || "";
@@ -215,16 +217,17 @@
         document.getElementById("cb-lede").textContent = "Start again from the Connect page so TikTok can return a code to this live URL.";
         return;
       }
-      var stateOk = !expected || expected === state;
-      document.getElementById("cb-title").textContent = stateOk ? "TikTok account authorized" : "State mismatch";
+      var stateOk = !!expected && expected === state;
+      document.getElementById("cb-title").textContent = stateOk ? "Authorization code received" : "State mismatch";
       document.getElementById("cb-lede").textContent = stateOk
-        ? "Login Kit returned to picubiancamaria.com. PicuContentStudio can now exchange this code and call the Content Posting API."
+        ? "Login Kit returned to picubiancamaria.com. Picu Bianca-Maria Studio can now exchange this code and call the Content Posting API."
         : "The returned state did not match this browser session. Start Connect again.";
       add("Brand slot: " + (brand === "nine_d" ? "9D music + AI" : "Harbor Soft Hour"));
       add("Granted scopes: " + (scopes || "(not returned)"));
       add("Authorization code received: yes");
       add("Redirect URI: https://picubiancamaria.com/tiktok-callback.html");
       if (stateOk) {
+        sessionStorage.removeItem("pcs_tiktok_state");
         sessionStorage.setItem("pcs_tiktok_code", code);
         var btn = document.getElementById("copy-code");
         btn.hidden = false;
@@ -232,7 +235,7 @@
           navigator.clipboard.writeText(code).then(function () {
             document.getElementById("cb-status").textContent = "Authorization code copied. Paste it into the studio token exchange.";
           }).catch(function () {
-            document.getElementById("cb-status").textContent = "Copy failed. Select the code from the address bar query string.";
+            document.getElementById("cb-status").textContent = "Copy failed. Allow clipboard access and retry, or restart from the Connect page.";
           });
         });
       }
